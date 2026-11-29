@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261129b">
+<link rel="stylesheet" href="assets/style.css?v=20261129c">
 </head>
 <body data-active="community">
 
@@ -73,15 +73,15 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261129b"></script>
-<script src="assets/db.js?v=20261129b"></script>
-<script src="assets/notify.js?v=20261129b"></script>
-<script src="assets/seed-trade.js?v=20261129b"></script>
-<script src="assets/seed-extra.js?v=20261129b"></script>
-<script src="assets/festivals-data.js?v=20261129b"></script>
-<script src="assets/seed-new.js?v=20261129b"></script>
-<script src="assets/seed-comments.js?v=20261129b"></script>
-<script src="assets/admin-data.js?v=20261129b"></script>
+<script src="assets/common.js?v=20261129c"></script>
+<script src="assets/db.js?v=20261129c"></script>
+<script src="assets/notify.js?v=20261129c"></script>
+<script src="assets/seed-trade.js?v=20261129c"></script>
+<script src="assets/seed-extra.js?v=20261129c"></script>
+<script src="assets/festivals-data.js?v=20261129c"></script>
+<script src="assets/seed-new.js?v=20261129c"></script>
+<script src="assets/seed-comments.js?v=20261129c"></script>
+<script src="assets/admin-data.js?v=20261129c"></script>
 <script>
 var params = new URLSearchParams(location.search);
 var board = params.get("board");
@@ -196,7 +196,19 @@ function setMode(el, m){
 }
 
 render();
-window.onJIData = render;   // 서버에서 새 글을 받아오면 목록을 다시 그림
+/* 왼쪽 게시판 이름 옆: 24시간 안에 새 글이 올라온 게시판에 작은 'N' 표시 (게시판 목록의 '새 글' 굵은 제목과 같은 기준) */
+function markSideNew(){
+  var fresh = {};
+  allPosts().forEach(function(p){ if (p && p.board && !p.hidden && isFresh(p)) fresh[p.board] = 1; });
+  try { (typeof allNotices === "function" ? allNotices() : []).forEach(function(n){ if (!n.off && isFresh(n)) fresh["공지"] = 1; }); } catch (e) {}
+  document.querySelectorAll("#side-nav a").forEach(function(a){
+    var b = decodeURIComponent((a.getAttribute("href") || "").replace("?board=", "")), old = a.querySelector(".side-new");
+    if (fresh[b] && !old) a.insertAdjacentHTML("beforeend", '<span class="side-new" title="24시간 안에 새 글이 있어요">N</span>');
+    else if (!fresh[b] && old) old.remove();
+  });
+}
+markSideNew();
+window.onJIData = function(){ render(); markSideNew(); };   // 서버에서 새 글을 받아오면 목록을 다시 그림
 </script>
 </body>
 </html>

@@ -322,7 +322,7 @@ a.item-card:hover h3{color:var(--sea-700)}
 /* ── 커뮤니티 2단 ─────────────────────────── */
 .layout{display:grid;grid-template-columns:224px 1fr;gap:24px;align-items:start}
 .side{background:var(--surface);border:1px solid rgba(14,22,33,.05);border-radius:var(--r-lg);padding:14px;position:sticky;top:132px;box-shadow:var(--sh-2)}
-.side h3{font-size:11px;font-weight:800;color:var(--ink-4);letter-spacing:.12em;margin:14px 10px 8px}
+.side h3{font-size:11px;font-weight:800;color:#3f78b5;letter-spacing:.12em;margin:14px 10px 8px}
 .side h3:first-child{margin-top:4px}
 .side a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--r-sm);font-size:15px;font-weight:600;color:var(--ink-2);transition:all .14s var(--ease)}
 .side a::after{content:"→";opacity:0;transform:translateX(-4px);transition:all .15s var(--ease);font-size:13px}
@@ -2458,3 +2458,9 @@ main.wrap > section > ul.dots a:hover{background:var(--sea-50);color:var(--sea-7
 .dc-items{gap:6px;margin-top:10px}
 .dc-items i{font-size:13.5px;padding:6px 11px;color:var(--ink-2)}
 .dropdown:has(.dd-cards){width:820px}
+
+/* 동네 커뮤니티 왼쪽 게시판: 새 글 표시 (작고 차분하게) */
+.side a .side-new{margin-left:6px;margin-right:auto;display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#fdeedd;color:#d9741c;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:0}
+.side a.on .side-new{background:rgba(255,255,255,.22);color:#fff}
+.side a:has(.side-new)::after{margin-left:8px}
+body[data-active="community"] .side a .side-new{margin-left:3px;min-width:14px;height:14px;font-size:9.5px;padding:0 3px}
