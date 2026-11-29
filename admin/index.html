@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../assets/icons/favicon.png?v=2">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=20261129e">
+<link rel="stylesheet" href="../assets/style.css?v=20261129f">
 <style>
 body{background:#f3f5f8;margin:0}
 .adm{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
@@ -597,18 +597,18 @@ document.addEventListener("touchmove", function(e){ if (e.touches && e.touches.l
 (function(){ var last = 0; document.addEventListener("touchend", function(e){ var n = Date.now(); if (n - last < 300 && !e.target.closest("input,textarea,select,button,a")) e.preventDefault(); last = n; }, { passive: false }); })();
 </script>
 <script>window.JI_AUTH_NS = "admin";   // 관리자 로그인은 사이트와 따로</script>
-<script src="../assets/common.js?v=20261129e"></script>
-<script src="../assets/db.js?v=20261129e"></script>
-<script src="../assets/notify.js?v=20261129e"></script>
-<script src="../assets/seed-trade.js?v=20261129e"></script>
-<script src="../assets/seed-extra.js?v=20261129e"></script>
-<script src="../assets/festivals-data.js?v=20261129e"></script>
-<script src="../assets/seed-new.js?v=20261129e"></script>
-<script src="../assets/seed-comments.js?v=20261129e"></script>
-<script src="../assets/photos.js?v=20261129e"></script>
-<script src="../assets/admin-data.js?v=20261129e"></script>
-<script src="../assets/kmap.js?v=20261129e"></script>
-<script src="../assets/op-posts.js?v=20261129e"></script>
+<script src="../assets/common.js?v=20261129f"></script>
+<script src="../assets/db.js?v=20261129f"></script>
+<script src="../assets/notify.js?v=20261129f"></script>
+<script src="../assets/seed-trade.js?v=20261129f"></script>
+<script src="../assets/seed-extra.js?v=20261129f"></script>
+<script src="../assets/festivals-data.js?v=20261129f"></script>
+<script src="../assets/seed-new.js?v=20261129f"></script>
+<script src="../assets/seed-comments.js?v=20261129f"></script>
+<script src="../assets/photos.js?v=20261129f"></script>
+<script src="../assets/admin-data.js?v=20261129f"></script>
+<script src="../assets/kmap.js?v=20261129f"></script>
+<script src="../assets/op-posts.js?v=20261129f"></script>
 <script>
 /* ─────────────────────────────────────────────
    제주이음 관리자 콘솔
@@ -1965,8 +1965,21 @@ if (SRV) {
     document.getElementById("sp-none").onclick = function(){ if (confirm("기한 없이 계속 보이게 할까요?")) save({ until: null, kind: "기한 없음" }, "기한 없음으로 정했어요"); };
     document.getElementById("sp-stop").onclick = function(){ if (confirm("오늘로 끝내고 판매 글을 가릴까요?")) save({ until: addDays(today, -1), kind: "종료" }, "입점 기간을 끝냈어요 — 판매 글이 가려져요"); };
   };
-  window.memGroup = function(k){ MEM_GRP = k; if (window.BSEL) BSEL.mem = {}; drawMembers(); };
-  window.sortMembers = function(k){ if ((window.MEM_SORT || "created") === k) MEM_DIR = -(window.MEM_DIR || -1); else { MEM_SORT = k; MEM_DIR = -1; } drawMembers(); };
+  window.memGroup = function(k){ MEM_GRP = k; MEM_P = 1; if (window.BSEL) BSEL.mem = {}; drawMembers(); };
+  window.sortMembers = function(k){ if ((window.MEM_SORT || "created") === k) MEM_DIR = -(window.MEM_DIR || -1); else { MEM_SORT = k; MEM_DIR = -1; } MEM_P = 1; drawMembers(); };
+  /* 회원 목록: 한 페이지에 15명 */
+  var MEM_P = 1, MEM_PER = 15;
+  window.memPage = function(n){ MEM_P = n; drawMembers(); var t = document.querySelector(".mem-grp") || M(); t.scrollIntoView({ block: "start", behavior: "smooth" }); };
+  function memPager(pages){
+    if (pages < 2) return "";
+    var nums = [], lo = Math.max(1, MEM_P - 2), hi = Math.min(pages, MEM_P + 2);
+    if (lo > 1) { nums.push(1); if (lo > 2) nums.push("…"); }
+    for (var n = lo; n <= hi; n++) nums.push(n);
+    if (hi < pages) { if (hi < pages - 1) nums.push("…"); nums.push(pages); }
+    return '<div class="rx-pg"><button onclick="memPage(' + (MEM_P - 1) + ')"' + (MEM_P === 1 ? ' disabled' : '') + ' aria-label="이전 페이지">‹</button>' +
+      nums.map(function(v){ return v === "…" ? '<span>…</span>' : '<button onclick="memPage(' + v + ')"' + (v === MEM_P ? ' class="on" aria-current="page"' : '') + '>' + v + '</button>'; }).join("") +
+      '<button onclick="memPage(' + (MEM_P + 1) + ')"' + (MEM_P === pages ? ' disabled' : '') + ' aria-label="다음 페이지">›</button></div>';
+  }
   window.drawMembers = function(){
     var R = { user: "일반", realtor: "부동산 중개인", shop: "상점판매자", dealer: "공구판매자", staff: "스텝" };
     var me = JIDB.me(), boss = me && me.role === "admin";
@@ -1986,6 +1999,9 @@ if (SRV) {
     var mg = window.MEM_GRP || "all", mgOf = function(k){ for (var i = 0; i < MG.length; i++) if (MG[i][0] === k) return MG[i]; return MG[0]; };
     var inG = function(u, g){ return !g[2] || g[2].indexOf(u.role) > -1; };
     var ALL_N = LIST.length; LIST = LIST.filter(function(u){ return inG(u, mgOf(mg)); });
+    var MEM_PAGES = Math.max(1, Math.ceil(LIST.length / MEM_PER)); if (MEM_P > MEM_PAGES) MEM_P = MEM_PAGES; if (MEM_P < 1) MEM_P = 1;
+    var MEM_FROM = LIST.length ? (MEM_P - 1) * MEM_PER + 1 : 0, MEM_TOTAL = LIST.length;
+    LIST = LIST.slice((MEM_P - 1) * MEM_PER, MEM_P * MEM_PER);
     var MTABS = '<div class="op-tabs mem-grp">' + MG.map(function(g){ var n = USERS.filter(function(u){ return inG(u, g); }).length; return '<button class="' + (mg === g[0] ? 'on' : '') + '" onclick="memGroup(\'' + g[0] + '\')">' + g[1] + '<b>' + n + '</b></button>'; }).join("") + '</div>';
     var TH = function(l, k){ return thSort(l, k, srt, dir, "sortMembers"); };
     M().innerHTML = '<h1>회원 관리</h1><div class="mem-tools"><button class="mb" onclick="dlMembers()">⬇ 엑셀로 받기</button><button class="mb" onclick="showSuspLog()">⛔ 활동정지 기록</button></div><p class="sub">가입한 회원 ' + USERS.length + '명 · ' + Object.keys(ROLE_LABEL).filter(function(k){ return cnt[k]; }).map(function(k){ return ROLE_LABEL[k] + ' ' + cnt[k]; }).join(" · ") + '</p>' +
@@ -2022,7 +2038,8 @@ if (SRV) {
               '<span>댓글 ' + (u.comments ? '<button class="cnt-link" onclick="showActivity(\'' + u.id + '\',\'comments\')">' + u.comments + '</button>' : '0') + '</span></div>' +
             '<div class="mc-foot"><small>가입 ' + esc((u.created_at||"").slice(0,10)) + ' · 최근 ' + esc((u.last_login||"").slice(0,10) || "-") + '</small>' +
               '<span class="mc-btns">' + suspBtn(u, me) + (me && u.id === me.id ? '' : '<button class="mb" onclick="msgTo(\'' + u.id + '\',\'' + esc(u.nick).replace(/'/g, "") + '\')">✉️ 쪽지</button>') + '</span></div></div>';
-        }).join("") + '</div>'
+        }).join("") + '</div>' + memPager(MEM_PAGES) +
+        (MEM_PAGES > 1 ? '<p class="sub" style="text-align:center;margin:8px 0 0">' + MEM_TOTAL + '명 중 ' + MEM_FROM + '~' + (MEM_FROM + LIST.length - 1) + '번째</p>' : '')
         : (ALL_N ? '' : '<div class="empty">아직 가입한 회원이 없습니다.</div>')) + '</div>';
 
     paintBulk("mem");
