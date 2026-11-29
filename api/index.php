@@ -1191,6 +1191,64 @@ case 'push_reg': {   // 이 기기(dev)의 최근 푸시 구독 id 를 기억 �
   q("REPLACE INTO ji_settings (k, v, updated_at) VALUES (?,?,?)", ['ps:' . $u['id'], json_encode($m), now()]);
   out(count($m));
 }
+case 'link_preview': {   // 글쓰기: 링크 미리보기 상자(제목·설명·사진)를 만들려고 그 주소의 og 정보를 읽어 옴
+  $u = me($R);
+  $url = trim((string)($R['url'] ?? ''));
+  if (!preg_match('~^https?://~i', $url) || strlen($url) > 1000) fail('링크 주소를 확인해 주세요');
+  // 너무 자주 부르지 않게: 한 사람당 1분에 20번
+  $rk = 'lpr:' . $u['id']; $rl = (array)setting($rk, []); $now = time();
+  $rl = array_values(array_filter($rl, function ($t) use ($now) { return $now - $t < 60; }));
+  if (count($rl) >= 20) fail('잠시 뒤에 다시 시도해 주세요');
+  $rl[] = $now; q("REPLACE INTO ji_settings (k, v, updated_at) VALUES (?,?,?)", [$rk, json_encode($rl), now()]);
+  $dev = in_array($_SERVER['SERVER_NAME'] ?? '', ['127.0.0.1', 'localhost'], true);
+  $safe = function ($link) use ($dev) {   // 내부망 주소로 가는 요청은 막음
+    $h = parse_url($link, PHP_URL_HOST); if (!$h) return false;
+    if ($dev) return true;
+    $ips = @gethostbynamel($h); if (!$ips) return false;
+    foreach ($ips as $ip) if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return false;
+    return true;
+  };
+  $html = ''; $final = $url;
+  for ($hop = 0; $hop < 4; $hop++) {
+    if (!$safe($final)) fail('열 수 없는 주소예요');
+    $buf = ''; $hdr = [];
+    $ch = curl_init($final);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => false, CURLOPT_FOLLOWLOCATION => false, CURLOPT_TIMEOUT => 6, CURLOPT_CONNECTTIMEOUT => 4,
+      CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_ENCODING => '',
+      CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 JejuieumLinkPreview',
+      CURLOPT_HTTPHEADER => ['Accept: text/html,application/xhtml+xml', 'Accept-Language: ko-KR,ko;q=0.9'],
+      CURLOPT_HEADERFUNCTION => function ($c, $l) use (&$hdr) { $p = strpos($l, ':'); if ($p) $hdr[strtolower(trim(substr($l, 0, $p)))] = trim(substr($l, $p + 1)); return strlen($l); },
+      CURLOPT_WRITEFUNCTION => function ($c, $d) use (&$buf) { $buf .= $d; return strlen($buf) > 600000 ? 0 : strlen($d); }]);
+    curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE); curl_close($ch);
+    if ($code >= 300 && $code < 400 && !empty($hdr['location'])) {
+      $loc = $hdr['location'];
+      if (!preg_match('~^https?://~i', $loc)) { $b = parse_url($final); $loc = $b['scheme'] . '://' . $b['host'] . (isset($b['port']) ? ':' . $b['port'] : '') . ($loc[0] === '/' ? $loc : '/' . $loc); }
+      $final = $loc; continue;
+    }
+    $html = $buf; break;
+  }
+  if ($html === '') out(['url' => $url, 'title' => '', 'desc' => '', 'img' => '', 'site' => parse_url($url, PHP_URL_HOST)]);
+  $head = substr($html, 0, 300000);
+  if (preg_match('~<meta[^>]+charset=["\']?\s*(euc-kr|ks_c_5601-1987|cp949)~i', $head) && function_exists('mb_convert_encoding')) $head = mb_convert_encoding($head, 'UTF-8', 'CP949');
+  $meta = function ($names) use ($head) {
+    foreach ($names as $n) {
+      if (preg_match('~<meta[^>]+(?:property|name)=["\']' . preg_quote($n, '~') . '["\'][^>]*content=["\']([^"\']*)~i', $head, $m)) return $m[1];
+      if (preg_match('~<meta[^>]+content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']' . preg_quote($n, '~') . '["\']~i', $head, $m)) return $m[1];
+    }
+    return '';
+  };
+  $clean = function ($t, $n) { $t = trim(preg_replace('/\s+/u', ' ', html_entity_decode($t, ENT_QUOTES | ENT_HTML5, 'UTF-8'))); return mb_substr($t, 0, $n); };
+  $title = $meta(['og:title', 'twitter:title']);
+  if ($title === '' && preg_match('~<title[^>]*>(.*?)</title>~is', $head, $m)) $title = $m[1];
+  $img = $meta(['og:image', 'og:image:url', 'twitter:image']);
+  if ($img !== '' && !preg_match('~^https?://~i', $img)) {
+    $b = parse_url($final);
+    $img = strpos($img, '//') === 0 ? $b['scheme'] . ':' . $img : $b['scheme'] . '://' . $b['host'] . (isset($b['port']) ? ':' . $b['port'] : '') . ($img[0] === '/' ? $img : '/' . $img);
+  }
+  if (!preg_match('~^https?://~i', $img)) $img = '';
+  out(['url' => $url, 'title' => $clean($title, 120), 'desc' => $clean($meta(['og:description', 'description', 'twitter:description']), 200),
+       'img' => mb_substr($img, 0, 600), 'site' => $clean($meta(['og:site_name']), 40) ?: parse_url($final, PHP_URL_HOST)]);
+}
 case 'push_devices': {   // 관리자 알림 설정: 내 계정에 연결된 기기(브라우저·앱) 목록
   $u = me($R); if (!is_mod($u)) fail('권한이 없어요');
   $m = (array)setting('ps:' . $u['id'], []); $L = [];
