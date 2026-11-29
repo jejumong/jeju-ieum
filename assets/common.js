@@ -265,6 +265,15 @@ var LINE_ICO = {
 function lineIco(k, size) {
   return '<svg class="lico" viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LINE_ICO[k] || LINE_ICO.book) + '</svg>';
 }
+/* 글 본문 링크: [보여 줄 글자](https://주소) 는 글자만 링크로, 그냥 적은 https:// 주소도 링크로 (http·https 만 허용) */
+function contentHtml(text) {
+  var d = document.createElement("div"); d.textContent = text || ""; var h = d.innerHTML;
+  return h.replace(/\[([^\]\n]{1,80})\]\((https?:\/\/[^\s)<]+)\)|(https?:\/\/[^\s<]+)/g, function (m, label, url, bare) {
+    var u = url || bare, t = label || bare;
+    var ext = !/^https?:\/\/(www\.)?jejuieum\.com/i.test(u);
+    return '<a class="pv-link" href="' + u.replace(/"/g, "&quot;") + '"' + (ext ? ' target="_blank" rel="noopener nofollow ugc"' : '') + '>' + t + (ext && label ? '<span class="pv-ext" aria-hidden="true">↗</span>' : '') + '</a>';
+  });
+}
 function payText(p) {
   if (!p || !p.payType) return "";
   if (p.payType === "협의" || !p.pay) return p.payType === "협의" ? "급여 협의" : p.payType + " 협의";
