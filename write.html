@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261129d">
+<link rel="stylesheet" href="assets/style.css?v=20261129e">
 </head>
 <body data-active="">
 
@@ -169,14 +169,14 @@
     <div class="field">
       <label for="content">내용 <span class="req">*</span></label>
       <div class="ed-tools"><button type="button" class="ed-btn" id="ed-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg> 링크 넣기</button>
-        <span class="ed-hint">주소를 그냥 붙여 넣어도 링크가 돼요</span></div>
+        <span class="ed-hint">주소를 본문에 붙여 넣어도 링크 상자가 돼요 · 상자는 끌어서 옮길 수 있어요</span></div>
       <div class="ed-pop" id="ed-pop" hidden>
-        <div class="ed-row"><label for="ed-text">보여 줄 글자 <small>(선택)</small></label><input type="text" id="ed-text" maxlength="80" placeholder="예: 구좌읍 행사 안내 보기"></div>
         <div class="ed-row"><label for="ed-url">링크 주소</label><input type="url" id="ed-url" placeholder="https://"></div>
         <p class="ed-err" id="ed-err"></p>
         <div class="ed-act"><button type="button" class="btn ghost" id="ed-cancel">취소</button><button type="button" class="btn primary" id="ed-ok">넣기</button></div>
       </div>
-      <textarea id="content" placeholder="이웃에게 전하고 싶은 내용을 자유롭게 적어주세요.&#10;&#10;· 거래 글은 상태·구매 시기·직거래 가능 지역을 함께 적으면 빨리 나가요.&#10;· 개인정보(전화번호 등)는 쪽지로 주고받는 것을 권장합니다."></textarea>
+      <div class="ed-box" id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="내용"></div>
+      <textarea id="content" hidden placeholder="이웃에게 전하고 싶은 내용을 자유롭게 적어주세요.&#10;&#10;· 거래 글은 상태·구매 시기·직거래 가능 지역을 함께 적으면 빨리 나가요.&#10;· 개인정보(전화번호 등)는 쪽지로 주고받는 것을 권장합니다."></textarea>
     </div>
 
     <div class="field">
@@ -194,16 +194,16 @@
   </div>
 </main>
 
-<script src="assets/kmap.js?v=20261129d"></script>
-<script src="assets/common.js?v=20261129d"></script>
-<script src="assets/db.js?v=20261129d"></script>
-<script src="assets/notify.js?v=20261129d"></script>
-<script src="assets/seed-trade.js?v=20261129d"></script>
-<script src="assets/seed-extra.js?v=20261129d"></script>
-<script src="assets/festivals-data.js?v=20261129d"></script>
-<script src="assets/seed-new.js?v=20261129d"></script>
-<script src="assets/seed-comments.js?v=20261129d"></script>
-<script src="assets/admin-data.js?v=20261129d"></script>
+<script src="assets/kmap.js?v=20261129e"></script>
+<script src="assets/common.js?v=20261129e"></script>
+<script src="assets/db.js?v=20261129e"></script>
+<script src="assets/notify.js?v=20261129e"></script>
+<script src="assets/seed-trade.js?v=20261129e"></script>
+<script src="assets/seed-extra.js?v=20261129e"></script>
+<script src="assets/festivals-data.js?v=20261129e"></script>
+<script src="assets/seed-new.js?v=20261129e"></script>
+<script src="assets/seed-comments.js?v=20261129e"></script>
+<script src="assets/admin-data.js?v=20261129e"></script>
 <script>
 var user = currentUser();
 var editId = new URLSearchParams(location.search).get("edit");
@@ -274,6 +274,7 @@ function fillEdit(editing) {
     }
     document.getElementById("title").value = editing.title || "";
     document.getElementById("content").value = editing.content || "";
+    if (window.edReload) setTimeout(edReload, 0);
     document.getElementById("price").value = editing.price || "";
     document.getElementById("loc").value = editing.loc || "";
     if (editing.htype) document.getElementById("htype").value = editing.htype;
@@ -541,7 +542,7 @@ function submitPost() {
   var title = document.getElementById("title").value.trim();
   var content = document.getElementById("content").value.trim();
   if (!title) { alert("제목을 입력해주세요."); document.getElementById("title").focus(); return; }
-  if (!content) { alert("내용을 입력해주세요."); document.getElementById("content").focus(); return; }
+  if (!content) { alert("내용을 입력해주세요."); (document.getElementById("ed") || document.getElementById("content")).focus(); return; }
 
   var price = (document.getElementById("price").value || "").trim();
   var loc = (document.getElementById("loc").value || "").trim();
@@ -601,6 +602,7 @@ function submitPost() {
     }
     var btn = document.getElementById("submit-btn"); btn.disabled = true;
     extra.htype = htype; extra.addr = addr; extra.payType = payType; extra.pay = pay;
+    if (window.edLinks) { var lks = edLinks(); if (Object.keys(lks).length) extra.links = lks; else delete extra.links; }
     if (board === "구인구직") extra.deadline = document.getElementById("deadline").value || ""; else delete extra.deadline;
     if (board === "제주상점") { extra.hours = document.getElementById("s-hours").value.trim(); extra.tel = document.getElementById("s-tel").value.trim(); extra.menu = document.getElementById("s-menu").value.trim(); extra.benefit = document.getElementById("s-benefit").value.trim(); if (SHOP_POS) { extra.lat = SHOP_POS.lat; extra.lng = SHOP_POS.lng; } }
     if (board === "축제정보") { extra.start = fs; extra.end = fe; if (FEST_POS) { extra.lat = FEST_POS.lat; extra.lng = FEST_POS.lng; } } else { delete extra.start; delete extra.end; delete extra.lat; delete extra.lng; }
@@ -651,27 +653,114 @@ function submitPost() {
   location.href = "view.html?id=" + id;
 }
 
-/* 글쓰기: 링크 넣기 — 고른 글자가 있으면 '보여 줄 글자'로 채움, 넣으면 [글자](주소) 로 들어가고 글 보기에서는 글자만 파랗게 */
+/* 글쓰기 편집기: 줄마다 한 칸(div), 링크는 미리보기 상자(제목·설명·사진)로.
+   저장은 지금처럼 글자로 — 링크 상자는 '주소만 있는 한 줄'로 저장되고, 상자 정보(제목·사진)는 extra.links 에 함께 저장 */
 (function(){
-  var ta = document.getElementById("content"), pop = document.getElementById("ed-pop"); if (!ta || !pop) return;
-  var tx = document.getElementById("ed-text"), ur = document.getElementById("ed-url"), er = document.getElementById("ed-err"), sel = [0, 0];
-  document.getElementById("ed-link").onclick = function(){
-    sel = [ta.selectionStart || 0, ta.selectionEnd || 0];
-    tx.value = ta.value.slice(sel[0], sel[1]).replace(/\n/g, " ").slice(0, 80); ur.value = ""; er.textContent = "";
-    pop.hidden = false; (tx.value ? ur : tx).focus();
-  };
-  document.getElementById("ed-cancel").onclick = function(){ pop.hidden = true; ta.focus(); };
+  var ta = document.getElementById("content"), ed = document.getElementById("ed"), pop = document.getElementById("ed-pop"); if (!ta || !ed) return;
+  var ur = document.getElementById("ed-url"), er = document.getElementById("ed-err"), saved = null, dragEl = null;
+  var LP = (window.editing && editing.links) || {};
+  try { document.execCommand("defaultParagraphSeparator", false, "div"); } catch (e) {}
+  var URL_LINE = /^https?:\/\/[^\s]+$/i;
+  function escT(t){ var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function card(url){
+    var el = document.createElement("div"); el.className = "lk-card ed-card"; el.contentEditable = "false"; el.draggable = true; el.dataset.url = url;
+    fillCard(el, LP[url]);
+    if (!LP[url]) JIDB.call("link_preview", { url: url }).then(function(r){ LP[url] = r; document.querySelectorAll('.ed-card').forEach(function(c){ if (c.dataset.url === url) fillCard(c, r); }); sync(); }, function(){ LP[url] = { url: url, title: "", desc: "", img: "", site: "" }; fillCard(el, LP[url]); });
+    return el;
+  }
+  function fillCard(el, info){
+    el.innerHTML = linkCardInner(el.dataset.url, info, !info) +
+      '<span class="ed-ctl"><button type="button" data-a="up" title="위로">▲</button><button type="button" data-a="down" title="아래로">▼</button><button type="button" data-a="del" title="지우기">✕</button></span>';
+  }
+  function line(t){ var d = document.createElement("div"); if (t) d.textContent = t; else d.appendChild(document.createElement("br")); return d; }
+  function load(text){
+    ed.innerHTML = "";
+    String(text || "").split("\n").forEach(function(l){ ed.appendChild(URL_LINE.test(l.trim()) ? card(l.trim()) : line(l)); });
+    if (!ed.lastChild || ed.lastChild.classList.contains("ed-card")) ed.appendChild(line(""));
+  }
+  // 편집기 내용 → 저장할 글자
+  function serialize(){
+    var out = [];
+    function walk(n, top){
+      if (n.nodeType === 3) { out[out.length - 1] += n.nodeValue; return; }
+      if (n.nodeType !== 1) return;
+      if (n.classList.contains("ed-card")) { out.push(n.dataset.url); out.push(""); return; }
+      if (n.tagName === "BR") { if (!top) out.push(""); return; }
+      var block = /^(DIV|P)$/.test(n.tagName);
+      if (block) out.push("");
+      n.childNodes.forEach(function(c){ walk(c, false); });
+    }
+    out.push("");
+    ed.childNodes.forEach(function(c){
+      if (c.nodeType === 1 && (c.classList.contains("ed-card") || /^(DIV|P)$/.test(c.tagName))) {
+        if (c.classList.contains("ed-card")) out.push(c.dataset.url);
+        else { out.push(""); c.childNodes.forEach(function(x){ if (x.nodeType === 1 && x.tagName === "BR") return; walk(x, false); }); }
+      } else walk(c, true);
+    });
+    var lines = out.slice(1);
+    return lines.join("\n").replace(/ /g, " ").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
+  }
+  function sync(){ ta.value = serialize(); ed.classList.toggle("empty", !ta.value.trim() && !ed.querySelector(".ed-card")); ed.dataset.ph = ta.placeholder; }
+  window.edLinks = function(){ var m = {}; ed.querySelectorAll(".ed-card").forEach(function(c){ var i = LP[c.dataset.url]; if (i && (i.title || i.img)) m[c.dataset.url] = i; }); return m; };
+  // 커서 자리에 노드 넣기 (줄 단위: 커서가 있는 줄 다음에)
+  function blockAt(node){ while (node && node.parentNode !== ed) node = node.parentNode; return node; }
+  function insertCardAt(range, url){
+    var c = card(url), b = range ? blockAt(range.startContainer) : null;
+    if (b && b !== ed) {
+      // 커서 뒤의 글자는 다음 줄로 나눔
+      if (range && b.nodeType === 1 && !b.classList.contains("ed-card")) {
+        var r2 = document.createRange(); r2.setStart(range.startContainer, range.startOffset); r2.setEndAfter(b.lastChild || b);
+        var rest = r2.extractContents(); var tail = document.createElement("div"); tail.appendChild(rest);
+        if (!b.textContent && !b.querySelector("br")) b.appendChild(document.createElement("br"));
+        b.after(c);
+        if (tail.textContent) c.after(tail);
+      } else b.after(c);
+    } else ed.appendChild(c);
+    if (!c.nextSibling) c.after(line(""));
+    var nx = c.nextSibling, sel = window.getSelection(), r = document.createRange(); r.setStart(nx, 0); r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
+    sync();
+  }
+  function curRange(){ var s = window.getSelection(); return s.rangeCount && ed.contains(s.getRangeAt(0).startContainer) ? s.getRangeAt(0).cloneRange() : null; }
+  load(ta.value); sync();
+  ed.addEventListener("input", sync);
+  ed.addEventListener("focus", function(){ ed.dataset.ph = ta.placeholder; });
+  // 붙여 넣기: 글자만. 주소 하나만 붙여 넣으면 링크 상자로
+  ed.addEventListener("paste", function(e){
+    var t = (e.clipboardData || window.clipboardData).getData("text/plain"); if (t == null) return;
+    e.preventDefault();
+    var tt = t.trim();
+    if (URL_LINE.test(tt)) { insertCardAt(curRange(), tt); return; }
+    document.execCommand("insertText", false, t.replace(/\r/g, ""));
+  });
+  // 상자 버튼: 위로·아래로·지우기
+  ed.addEventListener("click", function(e){
+    var b = e.target.closest(".ed-ctl button"); if (!b) { if (e.target.closest(".ed-card")) e.preventDefault(); return; }
+    e.preventDefault(); var c = b.closest(".ed-card");
+    if (b.dataset.a === "del") { var n = c.nextSibling; c.remove(); if (n && n.nodeType === 1 && !n.textContent && ed.childNodes.length > 1 && n.previousSibling && !n.previousSibling.textContent) n.remove(); }
+    else if (b.dataset.a === "up" && c.previousSibling) c.previousSibling.before(c);
+    else if (b.dataset.a === "down" && c.nextSibling) c.nextSibling.after(c);
+    if (!ed.lastChild || ed.lastChild.classList && ed.lastChild.classList.contains("ed-card")) ed.appendChild(line(""));
+    sync();
+  });
+  // 끌어서 옮기기: 놓은 곳의 줄 위·아래로
+  ed.addEventListener("dragstart", function(e){ var c = e.target.closest && e.target.closest(".ed-card"); if (!c) return; dragEl = c; c.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", ""); } catch (x) {} });
+  ed.addEventListener("dragend", function(){ if (dragEl) dragEl.classList.remove("dragging"); dragEl = null; ed.querySelectorAll(".drop-before,.drop-after").forEach(function(x){ x.classList.remove("drop-before", "drop-after"); }); });
+  function target(e){ var n = document.elementFromPoint(e.clientX, e.clientY); var b = blockAt(n); if (!b || b === ed || b === dragEl) return null; var r = b.getBoundingClientRect(); return { b: b, after: e.clientY > r.top + r.height / 2 }; }
+  ed.addEventListener("dragover", function(e){ if (!dragEl) return; e.preventDefault(); ed.querySelectorAll(".drop-before,.drop-after").forEach(function(x){ x.classList.remove("drop-before", "drop-after"); }); var t = target(e); if (t && t.b.classList) t.b.classList.add(t.after ? "drop-after" : "drop-before"); });
+  ed.addEventListener("drop", function(e){ if (!dragEl) return; e.preventDefault(); var t = target(e); if (t) { if (t.after) t.b.after(dragEl); else t.b.before(dragEl); } if (!ed.lastChild.classList || ed.lastChild.classList.contains("ed-card")) ed.appendChild(line("")); sync(); });
+  // 링크 넣기 버튼
+  document.getElementById("ed-link").onclick = function(){ saved = curRange(); ur.value = ""; er.textContent = ""; pop.hidden = false; ur.focus(); };
+  document.getElementById("ed-cancel").onclick = function(){ pop.hidden = true; ed.focus(); };
   function ok(){
-    var u = ur.value.trim(), t = tx.value.trim().replace(/[\[\]]/g, "");
+    var u = ur.value.trim();
     if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
     if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)) { er.textContent = "링크 주소를 확인해 주세요. (예: https://jejuieum.com)"; ur.focus(); return; }
-    var ins = t ? "[" + t + "](" + u + ")" : u;
-    ta.value = ta.value.slice(0, sel[0]) + ins + ta.value.slice(sel[1]);
-    pop.hidden = true; ta.focus(); var c = sel[0] + ins.length; ta.setSelectionRange(c, c);
-    ta.dispatchEvent(new Event("input"));
+    pop.hidden = true; ed.focus(); insertCardAt(saved, u);
   }
   document.getElementById("ed-ok").onclick = ok;
-  [tx, ur].forEach(function(el){ el.onkeydown = function(e){ if (e.key === "Enter") { e.preventDefault(); ok(); } if (e.key === "Escape") document.getElementById("ed-cancel").click(); }; });
+  ur.onkeydown = function(e){ if (e.key === "Enter") { e.preventDefault(); ok(); } if (e.key === "Escape") document.getElementById("ed-cancel").click(); };
+  // 다른 곳에서 내용 칸을 다시 채우면(수정 글 불러오기 등) 편집기도 맞춤
+  window.edReload = function(){ LP = (window.editing && editing.links) || LP; load(ta.value); sync(); };
 })();
 </script>
 </body>

@@ -266,7 +266,32 @@ function lineIco(k, size) {
   return '<svg class="lico" viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LINE_ICO[k] || LINE_ICO.book) + '</svg>';
 }
 /* 글 본문 링크: [보여 줄 글자](https://주소) 는 글자만 링크로, 그냥 적은 https:// 주소도 링크로 (http·https 만 허용) */
-function contentHtml(text) {
+/* 링크 미리보기 상자 (글쓰기·글 보기 같이 씀) */
+var LINK_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
+function linkCardInner(url, info, loading) {
+  var e = function (t) { var d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; };
+  var host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (x) {}
+  info = info || {};
+  var img = info.img ? '<span class="lk-img"><img src="' + e(info.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'none\');this.parentNode.innerHTML=LINK_SVG"></span>'
+    : '<span class="lk-img none"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></span>';
+  return img + '<span class="lk-txt"><b>' + e(loading ? "링크 정보를 불러오는 중…" : (info.title || host || url)) + '</b>' +
+    (info.desc ? '<small>' + e(info.desc) + '</small>' : '') + '<em>' + e(host || url) + '</em></span>';
+}
+function linkCardHtml(url, info) {
+  var ext = !/^https?:\/\/(www\.)?jejuieum\.com/i.test(url);
+  return '<a class="lk-card" href="' + url.replace(/"/g, "&quot;") + '"' + (ext ? ' target="_blank" rel="noopener nofollow ugc"' : '') + '>' + linkCardInner(url, info) + '</a>';
+}
+function contentHtml(text, links) {
+  // 주소만 있는 줄은 링크 상자로
+  var lines = String(text || "").split("\n"), out = "";
+  lines.forEach(function (l, i) {
+    var t = l.trim();
+    if (/^https?:\/\/[^\s]+$/i.test(t)) { out += linkCardHtml(t, links && links[t]); return; }
+    out += inlineLinks(l) + (i < lines.length - 1 ? "\n" : "");
+  });
+  return out;
+}
+function inlineLinks(text) {
   var d = document.createElement("div"); d.textContent = text || ""; var h = d.innerHTML;
   return h.replace(/\[([^\]\n]{1,80})\]\((https?:\/\/[^\s)<]+)\)|(https?:\/\/[^\s<]+)/g, function (m, label, url, bare) {
     var u = url || bare, t = label || bare;
