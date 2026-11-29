@@ -2504,3 +2504,5 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 @media (hover:none){.ed-ctl{opacity:1}}
 .ed-box .drop-before{box-shadow:0 -3px 0 var(--sea)}
 .ed-box .drop-after{box-shadow:0 3px 0 var(--sea)}
+/* 글쓰기 상자: PC에서 더 넉넉하게 (링크 상자가 들어가도 답답하지 않게) */
+@media (min-width:681px){.ed-box{min-height:440px;padding:20px 22px;font-size:16px}.ed-box .lk-card{max-width:520px}}
