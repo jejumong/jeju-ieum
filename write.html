@@ -168,6 +168,14 @@
 
     <div class="field">
       <label for="content">내용 <span class="req">*</span></label>
+      <div class="ed-tools"><button type="button" class="ed-btn" id="ed-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg> 링크 넣기</button>
+        <span class="ed-hint">주소를 그냥 붙여 넣어도 링크가 돼요</span></div>
+      <div class="ed-pop" id="ed-pop" hidden>
+        <div class="ed-row"><label for="ed-text">보여 줄 글자 <small>(선택)</small></label><input type="text" id="ed-text" maxlength="80" placeholder="예: 구좌읍 행사 안내 보기"></div>
+        <div class="ed-row"><label for="ed-url">링크 주소</label><input type="url" id="ed-url" placeholder="https://"></div>
+        <p class="ed-err" id="ed-err"></p>
+        <div class="ed-act"><button type="button" class="btn ghost" id="ed-cancel">취소</button><button type="button" class="btn primary" id="ed-ok">넣기</button></div>
+      </div>
       <textarea id="content" placeholder="이웃에게 전하고 싶은 내용을 자유롭게 적어주세요.&#10;&#10;· 거래 글은 상태·구매 시기·직거래 가능 지역을 함께 적으면 빨리 나가요.&#10;· 개인정보(전화번호 등)는 쪽지로 주고받는 것을 권장합니다."></textarea>
     </div>
 
@@ -642,6 +650,29 @@ function submitPost() {
   alert("게시글이 등록되었습니다.");
   location.href = "view.html?id=" + id;
 }
+
+/* 글쓰기: 링크 넣기 — 고른 글자가 있으면 '보여 줄 글자'로 채움, 넣으면 [글자](주소) 로 들어가고 글 보기에서는 글자만 파랗게 */
+(function(){
+  var ta = document.getElementById("content"), pop = document.getElementById("ed-pop"); if (!ta || !pop) return;
+  var tx = document.getElementById("ed-text"), ur = document.getElementById("ed-url"), er = document.getElementById("ed-err"), sel = [0, 0];
+  document.getElementById("ed-link").onclick = function(){
+    sel = [ta.selectionStart || 0, ta.selectionEnd || 0];
+    tx.value = ta.value.slice(sel[0], sel[1]).replace(/\n/g, " ").slice(0, 80); ur.value = ""; er.textContent = "";
+    pop.hidden = false; (tx.value ? ur : tx).focus();
+  };
+  document.getElementById("ed-cancel").onclick = function(){ pop.hidden = true; ta.focus(); };
+  function ok(){
+    var u = ur.value.trim(), t = tx.value.trim().replace(/[\[\]]/g, "");
+    if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+    if (!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u)) { er.textContent = "링크 주소를 확인해 주세요. (예: https://jejuieum.com)"; ur.focus(); return; }
+    var ins = t ? "[" + t + "](" + u + ")" : u;
+    ta.value = ta.value.slice(0, sel[0]) + ins + ta.value.slice(sel[1]);
+    pop.hidden = true; ta.focus(); var c = sel[0] + ins.length; ta.setSelectionRange(c, c);
+    ta.dispatchEvent(new Event("input"));
+  }
+  document.getElementById("ed-ok").onclick = ok;
+  [tx, ur].forEach(function(el){ el.onkeydown = function(e){ if (e.key === "Enter") { e.preventDefault(); ok(); } if (e.key === "Escape") document.getElementById("ed-cancel").click(); }; });
+})();
 </script>
 </body>
 </html>

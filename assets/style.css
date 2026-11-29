@@ -2464,3 +2464,19 @@ main.wrap > section > ul.dots a:hover{background:var(--sea-50);color:var(--sea-7
 .side a.on .side-new{background:rgba(255,255,255,.22);color:#fff}
 .side a:has(.side-new)::after{margin-left:8px}
 body[data-active="community"] .side a .side-new{margin-left:3px;min-width:14px;height:14px;font-size:9.5px;padding:0 3px}
+
+/* 글쓰기 링크 넣기 */
+.ed-tools{display:flex;align-items:center;gap:10px;margin:2px 0 8px;flex-wrap:wrap}
+.ed-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.ed-btn:hover{border-color:var(--sea);color:var(--sea-700)}
+.ed-hint{font-size:12.5px;color:var(--ink-4)}
+.ed-pop{border:1px solid var(--sea-200,#bcd8f5);background:#f5f9fe;border-radius:14px;padding:14px;margin-bottom:10px;display:grid;gap:10px}
+.ed-pop[hidden]{display:none}
+.ed-row{display:grid;gap:4px}.ed-row label{font-size:13px;font-weight:700;color:var(--ink-2)}.ed-row small{font-weight:600;color:var(--ink-4)}
+.ed-row input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14.5px;background:#fff}
+.ed-err{margin:0;font-size:12.5px;color:#c2410c;min-height:0}.ed-err:empty{display:none}
+.ed-act{display:flex;justify-content:flex-end;gap:8px}
+/* 글 보기 링크 */
+.pv-content a.pv-link{color:var(--sea-700);text-decoration:underline;text-underline-offset:3px;word-break:break-all;font-weight:600}
+.pv-content a.pv-link:hover{background:#eaf3fb}
+.pv-ext{font-size:.8em;margin-left:2px;text-decoration:none;display:inline-block}
