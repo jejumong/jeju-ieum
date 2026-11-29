@@ -50,6 +50,19 @@ function react_items($me) {
     $items[] = ['kind' => $c['parent_id'] ? 'reply' : 'comment', 'key' => 'c:' . $c['id'], 'comment_id' => $c['id'], 'post_id' => $c['post_id'], 'title' => $c['title'], 'board' => $c['board'],
       'nick' => $c['author_nick'], 'user_id' => $c['author'], 'text' => $c['text'], 'reply_nick' => $c['reply_nick'], 'at' => $c['created_at'], 'replied' => $replied];
   }
+  // 회원 글에 내가 단 댓글에 회원이 답글을 단 것 (내 댓글 바로 아래 답글이거나 @내 닉네임으로 단 답글)
+  $anicks = array_column(all("SELECT nick FROM ji_users WHERE role = 'admin'"), 'nick');
+  $nin = $anicks ? implode(',', array_fill(0, count($anicks), '?')) : "''";
+  $mr = all("SELECT c.id, c.post_id, c.author, c.author_nick, c.text, c.created_at, c.parent_id, c.reply_nick, p.title, p.board FROM ji_comments c
+    JOIN ji_posts p ON p.id = c.post_id JOIN ji_comments t ON t.id = c.parent_id
+    WHERE p.author NOT IN ($in) AND c.author NOT IN ($in) AND c.deleted = 0
+      AND (t.author IN ($in) OR c.reply_nick IN ($nin))
+    ORDER BY c.created_at DESC LIMIT 1000", array_merge($aids, $aids, $aids, $anicks));
+  foreach ($mr as $c) {
+    $replied = (bool)one("SELECT id FROM ji_comments WHERE parent_id = ? AND author IN ($in) AND created_at >= ? LIMIT 1", array_merge([$c['parent_id']], $aids, [$c['created_at']]));
+    $items[] = ['kind' => 'myreply', 'key' => 'c:' . $c['id'], 'comment_id' => $c['id'], 'post_id' => $c['post_id'], 'title' => $c['title'], 'board' => $c['board'],
+      'nick' => $c['author_nick'], 'user_id' => $c['author'], 'text' => $c['text'], 'reply_nick' => $c['reply_nick'], 'at' => $c['created_at'], 'replied' => $replied];
+  }
   $lk = all("SELECT l.post_id, l.user_id, l.created_at, u.nick, p.title, p.board FROM ji_likes l JOIN ji_posts p ON p.id = l.post_id LEFT JOIN ji_users u ON u.id = l.user_id
     WHERE p.author IN ($in) AND l.active = 1 AND l.user_id NOT IN ($in) ORDER BY l.created_at DESC LIMIT 1000", array_merge($aids, $aids));
   foreach ($lk as $l) $items[] = ['kind' => 'like', 'key' => 'l:' . $l['post_id'] . ':' . $l['user_id'], 'post_id' => $l['post_id'], 'title' => $l['title'], 'board' => $l['board'],
