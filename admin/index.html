@@ -1484,8 +1484,8 @@ if (SRV) {
       (V.length ? '<div class="rx-list">' + V.map(function(x){
         var i = RX.indexOf(x), cm = isC(x);
         return '<div class="rx-row' + (x.seen ? ' seen' : '') + '">' +
-          '<div class="rx-ic rx-' + x.kind + '">' + ICON[x.kind] + '</div><div class="rx-body">' +
-          '<div class="rx-hd"><b>' + esc(x.nick) + '</b>' + ACT[x.kind] + ((x.kind === "reply" || x.kind === "myreply") && x.reply_nick ? ' <span class="rx-to">@' + esc(x.reply_nick) + '</span>' : '') + '<span class="rx-when">' + rxWhen(x.at) + '</span></div>' +
+          '<div class="rx-ic rx-' + x.kind + '">' + (ICON[x.kind] || "💬") + '</div><div class="rx-body">' +
+          '<div class="rx-hd"><b>' + esc(x.nick) + '</b>' + (ACT[x.kind] || "님이 반응을 남겼어요") + ((x.kind === "reply" || x.kind === "myreply") && x.reply_nick ? ' <span class="rx-to">@' + esc(x.reply_nick) + '</span>' : '') + '<span class="rx-when">' + rxWhen(x.at) + '</span></div>' +
           '<div class="rx-post"><span class="bd">' + esc(x.board || "") + '</span> ' + esc(x.title || "") + '</div>' +
           (x.my_text ? '<div class="rx-mine"><span>내 댓글</span>' + esc(x.my_text) + '</div>' : '') +
           (x.text ? '<div class="rx-text' + (x.kind === "clike" ? ' q' : '') + '">' + esc(x.text) + '</div>' : '') +
