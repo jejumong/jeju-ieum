@@ -6,7 +6,7 @@
    - cat: 체류 체험 / 워케이션 / 귀농·귀촌 / 정착 지원 / 청년
    ============================================================ */
 
-var PROGRAMS_CHECKED = "2026-11-30";
+var PROGRAMS_CHECKED = "2026-12-01";
 
 var PROGRAM_CATS = [
   { id: "체류 체험", ico: "🧳", desc: "먼저 살아보기 — 숙박비·체험비 지원" },
@@ -64,11 +64,11 @@ var PROGRAMS = [
     who: "제주 외 지역 초등학생과 함께 이주하는 부모 1명 이상 (농어촌 읍면 거주 학생 제외)",
     what: "자녀 수에 따라 가구당 월 60만~120만 원 주거·생활비 지원, 6개월 단위로 읍면 작은 학교에 다님",
     cond: "배정 후 전입 완료해야 확정, 학교 동의 시 6개월·1년 단위 연장 — 집은 가정이 직접 구함",
-    when: "2027 1학기 제주도교육청 모집 11.26~12.2 — 초등학교 10곳 34가구 선발 (운영학교 14→17곳, 덕수초·예래초·하례초 신규). 모집 내용·신청 서식은 도교육청 농어촌유학 누리집 확인. 서울 학생은 서울시교육청 2027 1학기 농촌유학(제주 포함)으로 같은 기간 재학 학교에 신청 가능 (12.22 최종 확정). 지난 일정: 2026 2학기 6.15까지 22가구 모집 (마감)",
+    when: "2027 1학기 제주도교육청 모집 11.26~12.2 — 초등학교 10곳 34가구 선발 (운영학교 14→17곳, 덕수초·예래초·하례초 신규), 면담 등을 거쳐 12.22 최종 학교 배정, 체류 기간 2027.3~2028.2. 모집 내용·신청 서식은 도교육청 농어촌유학 누리집 확인. 서울 학생은 서울시교육청 2027 1학기 농촌유학(제주 포함)으로 같은 기간 재학 학교에 신청 가능 (12.22 최종 확정). 지난 일정: 2026 2학기 6.15까지 22가구 모집 (마감)",
     contact: "제주도교육청 정책기획과 064-710-0173",
     url: "https://www.mediajeju.com/news/articleView.html?idxno=367521",
     school: "2027 1학기 모집교: 귀덕초 · 하도초 · 한동초 · 대정서초 · 덕수초 · 무릉초 · 신례초 · 예래초 · 하례초 · 흥산초",
-    src: [["한라일보 2026.6", "http://www.ihalla.com/article.php?aid=1780629272786769014"], ["제주도민일보 2025.11", "https://www.jejudomin.co.kr/news/articleView.html?idxno=315436"], ["미디어제주 (2026 1학기 165명 배정)", "https://www.mediajeju.com/news/articleView.html?idxno=362515"], ["서울세계타임즈 2026.11 (서울시교육청 2027 1학기 모집)", "https://seoul.thesegye.com/news/view/1065562620326046"], ["미디어제주 2026.11.25 (2027 1학기 34가구 모집)", "https://www.mediajeju.com/news/articleView.html?idxno=367521"], ["교육언론 창 2026.11.25", "https://www.educhang.co.kr/news/articleView.html?idxno=10447"]] },
+    src: [["한라일보 2026.6", "http://www.ihalla.com/article.php?aid=1780629272786769014"], ["제주도민일보 2025.11", "https://www.jejudomin.co.kr/news/articleView.html?idxno=315436"], ["미디어제주 (2026 1학기 165명 배정)", "https://www.mediajeju.com/news/articleView.html?idxno=362515"], ["서울세계타임즈 2026.11 (서울시교육청 2027 1학기 모집)", "https://seoul.thesegye.com/news/view/1065562620326046"], ["미디어제주 2026.11.25 (2027 1학기 34가구 모집)", "https://www.mediajeju.com/news/articleView.html?idxno=367521"], ["교육언론 창 2026.11.25", "https://www.educhang.co.kr/news/articleView.html?idxno=10447"], ["제주일보 2026.11 (12.22 배정·체류 기간)", "https://www.jejunews.com/news/articleView.html?idxno=2229075"]] },
 
   /* ── 워케이션 ── */
   { id: "p06", cat: "워케이션", tags: [], status: "open", top: true,
