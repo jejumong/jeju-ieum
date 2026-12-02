@@ -1880,6 +1880,7 @@ html.pv-lb-open,html.pv-lb-open body{overflow:hidden}
 .pv-like .hz{font-size:15px;line-height:1}
 .pv-like:hover{border-color:#f3b4c0;color:#d94a6b}
 .pv-like.on{border-color:#f3b4c0;background:#fff1f4;color:#d94a6b}
+.pv-like .hz{display:inline-block}
 .pv-like.pop .hz{animation:likepop .35s ease}
 .pv-like-end{display:flex;justify-content:center;margin:28px 0 8px}
 .pv-like.big{padding:11px 26px;font-size:15px;gap:7px;border:1.5px solid #f3b4c0;color:#d94a6b;background:#fff;box-shadow:0 2px 8px rgba(217,74,107,.10)}
