@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261203a">
+<link rel="stylesheet" href="assets/style.css?v=20261203b">
 </head>
 <body data-active="trade">
 
@@ -34,15 +34,16 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261203a"></script>
-<script src="assets/db.js?v=20261203a"></script>
-<script src="assets/notify.js?v=20261203a"></script>
-<script src="assets/seed-trade.js?v=20261203a"></script>
-<script src="assets/seed-extra.js?v=20261203a"></script>
-<script src="assets/festivals-data.js?v=20261203a"></script>
-<script src="assets/seed-new.js?v=20261203a"></script>
-<script src="assets/seed-comments.js?v=20261203a"></script>
-<script src="assets/admin-data.js?v=20261203a"></script>
+<script src="assets/common.js?v=20261203b"></script>
+<script src="assets/db.js?v=20261203b"></script>
+<script src="assets/contest-data.js?v=20261203b"></script>
+<script src="assets/notify.js?v=20261203b"></script>
+<script src="assets/seed-trade.js?v=20261203b"></script>
+<script src="assets/seed-extra.js?v=20261203b"></script>
+<script src="assets/festivals-data.js?v=20261203b"></script>
+<script src="assets/seed-new.js?v=20261203b"></script>
+<script src="assets/seed-comments.js?v=20261203b"></script>
+<script src="assets/admin-data.js?v=20261203b"></script>
 <script>
 (function(){
   function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML; }
@@ -53,12 +54,13 @@
     ["제주상점", "shops.html", "🏪", "이웃이 검증한 가게"],
     ["특가공구", "deals.html", "🍊", "함께 사면 더 싸게"],
     ["동호회", "clubs.html", "🏄", "취미로 만나는 이웃"],
-    ["축제정보", "festivals.html", "🎉", "지금 열리는 행사"]
+    ["축제정보", "festivals.html", "🎉", "지금 열리는 행사"],
+    ["공모전", "contests.html", "🏆", "제주에서 열리는 공모전"]
   ];
   var GROUPS = [
     ["💼", "일자리", "제주에서 일할 사람, 일할 곳을 찾아요", ["구인구직"]],
     ["📦", "사고팔기", "필요한 물건과 믿을 만한 가게", ["중고사고팔기", "제주상점", "특가공구"]],
-    ["🏄", "함께하기", "취미 모임과 지금 열리는 행사", ["동호회", "축제정보"]]
+    ["🏄", "함께하기", "취미 모임, 지금 열리는 행사, 제주 공모전", ["동호회", "축제정보", "공모전"]]
   ];
   var posts = allPosts();
   function shortPrice(p){
@@ -70,6 +72,14 @@
     return n.toLocaleString();
   }
   function boxHtml(b){
+    if (b[0] === "공모전" && typeof CONTESTS !== "undefined") {
+      var SO = { soon: 0, open: 1, ready: 2, past: 3 }, SL = { open: "접수 중", soon: "마감 임박", ready: "접수 예정", past: "지난" };
+      var cl = CONTESTS.map(function(c){ return { c: c, s: contestState(c) }; }).sort(function(a, z){ return (SO[a.s] - SO[z.s]) || ((z.c.end || "") > (a.c.end || "") ? 1 : -1); });
+      var live = cl.filter(function(x){ return x.s !== "past"; }).length;
+      return '<section class="card hub-box" data-href="' + b[1] + '"><a class="card-head hub-go" href="' + b[1] + '"><h2><span class="ti">' + b[2] + '</span>' + b[0] + ' <span class="tc">' + live + '</span></h2><span class="hub-arrow" aria-hidden="true">›</span></a>' +
+        '<p style="font-size:13px;color:var(--ink-4);margin:-4px 0 6px">' + b[3] + (live ? '' : ' · 지금은 접수 중인 공모전이 없어요') + '</p><ul>' +
+        cl.slice(0, 5).map(function(x){ return '<li><span class="chip region">' + SL[x.s] + '</span><a href="contests.html">' + esc(x.c.name) + '</a><span class="meta">' + esc(x.c.cycle) + '</span></li>'; }).join("") + '</ul></section>';
+    }
     var list = b[0] === "축제정보"
       ? activeFestivals().sort(function(a, c){ var o = { "진행중":0, "예정":1, "마감":2 }; return ((o[a.head] ?? 3) - (o[c.head] ?? 3)) || ((a.start || "") < (c.start || "") ? -1 : 1); })   // 끝난 지 7일 지난 축제는 빼고, 진행중·예정 먼저
       : premiumFirst(posts.filter(function(p){ return p.board === b[0]; }).sort(byRecent));

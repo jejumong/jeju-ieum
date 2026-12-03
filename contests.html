@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공모전 — 제주이음</title>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="제주이음"><meta property="og:title" content="공모전 — 제주이음"><meta property="og:description" content="제주에서 열리는 공모전 모음 — 정책 아이디어, 디자인, 사진·영상 공모전의 접수 기간과 상금, 매년 열리는 때를 한눈에."><meta property="og:url" content="https://jejuieum.com/contests.html"><meta property="og:image" content="https://jejuieum.com/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://jejuieum.com/contests.html"><!--/og-->
+<meta name="description" content="제주에서 열리는 공모전 모음 — 정책 아이디어, 디자인, 사진·영상 공모전의 접수 기간과 상금, 매년 열리는 때를 한눈에.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f74d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="제주이음">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
+<link rel="stylesheet" href="assets/style.css?v=20261203b">
+<style>
+.ct-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.ct-tabs button,.ct-cats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.ct-tabs button.on{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.ct-tabs button em{font-style:normal;margin-left:4px;color:var(--citrus,#f08a24)}
+.ct-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.ct-cats button{padding:6px 12px;font-size:13px;font-weight:600}
+.ct-cats button.on{border-color:var(--sea);color:var(--sea-700);background:var(--sea-50)}
+.ct-empty{background:linear-gradient(160deg,#fff8ee,#fff);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 24px;margin-bottom:18px}
+.ct-empty b{font-size:17px;color:var(--ink)}.ct-empty p{margin:6px 0 0;color:var(--ink-3);font-size:14px;line-height:1.6}
+.ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.ct-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:8px}
+.ct-card.past{background:#fbfcfd}
+.ct-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ct-st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.ct-st.open{background:#e8f6ee;color:#16794a}.ct-st.soon{background:#fff1ef;color:#c2410c}.ct-st.ready{background:#eaf3fb;color:#1f6fb2}.ct-st.past{background:#eef1f5;color:#6b7686}
+.ct-cat{font-size:12px;font-weight:700;color:var(--ink-3);background:var(--bg-2);padding:3px 9px;border-radius:999px}
+.ct-card h3{font-size:17px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);margin:2px 0 0}
+.ct-org{font-size:13px;color:var(--ink-4);font-weight:600}
+.ct-what{font-size:14px;color:var(--ink-2);line-height:1.55}
+.ct-dl{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;margin:4px 0 0;font-size:13.5px}
+.ct-dl dt{color:var(--ink-4);font-weight:700}.ct-dl dd{margin:0;color:var(--ink-2)}
+.ct-next{font-size:13px;color:#8a5a14;background:#fff6ea;border-radius:10px;padding:8px 12px}
+.ct-card.past .ct-next{color:#5b6b80;background:#f3f6f9}
+.ct-src{font-size:13px;font-weight:700;color:var(--sea-700);text-decoration:none;margin-top:auto}
+/* 1년 공모 달력 */
+.ct-year{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:22px;overflow-x:auto}
+.ct-year h2{font-size:17px;font-weight:800;margin:0 0 4px}.ct-year>p{font-size:13px;color:var(--ink-4);margin:0 0 12px}
+.cy{display:grid;grid-template-columns:200px repeat(12,minmax(28px,1fr));min-width:640px;font-size:12.5px}
+.cy .h{color:var(--ink-4);font-weight:700;text-align:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.cy .h.now{color:var(--sea-700)}
+.cy .n{padding:7px 8px 7px 0;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #f0f3f6}
+.cy .c{border-bottom:1px solid #f0f3f6;position:relative}
+.cy .c.on::after{content:"";position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;background:#f6b46b}
+.cy .c.on.s::after{left:3px;border-radius:6px 0 0 6px}.cy .c.on.e::after{right:3px;border-radius:0 6px 6px 0}.cy .c.on.s.e::after{border-radius:6px}
+.cy .c.now{background:#f5f9fe}
+@media (max-width:760px){.ct-grid{grid-template-columns:minmax(0,1fr)}.cy{grid-template-columns:130px repeat(12,minmax(24px,1fr))}}
+</style>
+</head>
+<body data-active="contests">
+
+<div class="page-head"><div class="inner">
+  <div>
+    <div class="crumb"><a href="index.html">홈</a> › 공모전</div>
+    <h1>공모전</h1>
+    <p>제주에서 열리는 공모전을 모았어요. 접수 기간과 상금, 매년 열리는 때를 한눈에 보세요.</p>
+  </div>
+  <a class="btn accent" href="contact.html?type=%EA%B3%B5%EB%AA%A8%EC%A0%84%20%EC%A0%9C%EB%B3%B4">✏️ 공모전 제보</a>
+</div></div>
+
+<main class="wrap">
+  <div class="ct-tabs" id="ct-tabs"></div>
+  <div class="ct-cats" id="ct-cats"></div>
+  <div id="ct-empty"></div>
+  <div class="ct-grid" id="ct-list"></div>
+  <section class="ct-year" id="ct-year"></section>
+  <p class="sub" id="ct-checked" style="font-size:12.5px;color:var(--ink-4);margin:-8px 0 30px"></p>
+</main>
+
+<script src="assets/common.js?v=20261203b"></script>
+<script src="assets/db.js?v=20261203b"></script>
+<script src="assets/notify.js?v=20261203b"></script>
+<script src="assets/contest-data.js?v=20261203b"></script>
+<script>
+(function(){
+  function esc(s){ var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+  var today = new Date(); today = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  var ST = { open: "접수 중", soon: "마감 임박", ready: "접수 예정", past: "지난 공모전" };
+  var CATS = ["전체", "아이디어", "디자인·미술", "사진·영상", "글", "창업"];
+  var L = CONTESTS.map(function(c){ var x = {}; for (var k in c) x[k] = c[k]; x.st = contestState(c, today); return x; });
+  var tab = "all", cat = "전체";
+  function md(d){ return d ? (+d.slice(5, 7)) + "." + (+d.slice(8, 10)) : ""; }
+  function period(c){ return c.start || c.end ? (c.start ? c.start.slice(0, 4) + ". " + md(c.start) : "") + " ~ " + (c.end ? (c.start && c.start.slice(0, 4) === c.end.slice(0, 4) ? md(c.end) : c.end.slice(0, 4) + ". " + md(c.end)) : "") : "공고 확인"; }
+  function dday(c){ if (!c.end || c.st === "past") return ""; var d = Math.round((new Date(c.end + "T00:00:00") - new Date(today + "T00:00:00")) / 864e5); return d === 0 ? "오늘 마감" : "D-" + d; }
+  function n(k){ return L.filter(function(c){ return k === "all" ? true : k === "open" ? (c.st === "open" || c.st === "soon") : c.st === k; }).length; }
+  function render(){
+    document.getElementById("ct-tabs").innerHTML = [["all", "전체"], ["open", "접수 중"], ["ready", "접수 예정"], ["past", "지난 공모전"]].map(function(t){
+      return '<button type="button" data-t="' + t[0] + '"' + (tab === t[0] ? ' class="on"' : '') + '>' + t[1] + '<em>' + n(t[0]) + '</em></button>'; }).join("");
+    document.getElementById("ct-cats").innerHTML = CATS.map(function(c){ return '<button type="button" data-c="' + c + '"' + (cat === c ? ' class="on"' : '') + '>' + c + '</button>'; }).join("");
+    var list = L.filter(function(c){
+      var okT = tab === "all" || (tab === "open" ? (c.st === "open" || c.st === "soon") : c.st === tab);
+      return okT && (cat === "전체" || c.cat === cat);
+    }).sort(function(a, b){
+      var o = { soon: 0, open: 1, ready: 2, past: 3 };
+      if (o[a.st] !== o[b.st]) return o[a.st] - o[b.st];
+      if (a.st === "past") return (b.end || "0") < (a.end || "0") ? -1 : 1;   // 지난 공모전은 최근 것부터
+      return (a.end || "9") < (b.end || "9") ? -1 : 1;
+    });
+    var openN = n("open");
+    document.getElementById("ct-empty").innerHTML = (tab === "all" || tab === "open") && !openN
+      ? '<div class="ct-empty"><b>지금 접수 중인 제주 공모전은 없어요</b><p>아래에서 올해 열렸던 공모전과 <b>매년 열리는 때</b>를 미리 확인해 두세요. 새 공모전 공고가 나면 바로 올려 드릴게요. 알고 계신 공모전이 있다면 <a href="contact.html?type=%EA%B3%B5%EB%AA%A8%EC%A0%84%20%EC%A0%9C%EB%B3%B4">제보</a>해 주세요.</p></div>' : '';
+    document.getElementById("ct-list").innerHTML = list.map(function(c){
+      var dd = dday(c);
+      return '<article class="ct-card ' + c.st + '"><div class="ct-top"><span class="ct-st ' + c.st + '">' + ST[c.st] + (dd ? ' · ' + dd : '') + '</span><span class="ct-cat">' + esc(c.cat) + '</span></div>' +
+        '<h3>' + esc(c.name) + '</h3><div class="ct-org">' + esc(c.org) + '</div>' +
+        '<div class="ct-what">' + esc(c.what) + '</div>' +
+        '<dl class="ct-dl"><dt>접수</dt><dd>' + esc(period(c)) + '</dd><dt>대상</dt><dd>' + esc(c.who) + '</dd><dt>상금</dt><dd>' + esc(c.prize) + '</dd><dt>열리는 때</dt><dd>' + esc(c.cycle) + '</dd></dl>' +
+        (c.next ? '<div class="ct-next">' + (c.st === "past" ? "다음 회차 · " : "") + esc(c.next) + '</div>' : '') +
+        '<a class="ct-src" href="' + esc(c.src) + '" target="_blank" rel="noopener">공고·기사 원문 보기 ↗</a></article>';
+    }).join("") || '<p style="color:var(--ink-4);padding:20px 0">조건에 맞는 공모전이 없어요.</p>';
+    // 1년 공모 달력: 가장 최근 접수 기간을 달 단위로
+    var Y = L.filter(function(c){ return c.start || c.end; }).filter(function(c){ return !/^2023/.test(c.end || ""); });
+    var nowM = +today.slice(5, 7);
+    document.getElementById("ct-year").innerHTML = '<h2>한눈에 보는 1년 공모 달력</h2><p>올해 접수 기간을 달마다 표시했어요. 매년 비슷한 때 열리는 공모전이 많아서, 미리 준비할 때 참고하세요.</p>' +
+      '<div class="cy"><div class="h"></div>' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){ return '<div class="h' + (m === nowM ? ' now' : '') + '">' + m + '월</div>'; }).join("") +
+      Y.map(function(c){
+        var a = c.start ? +c.start.slice(5, 7) : (c.end ? +c.end.slice(5, 7) : 0), b = c.end ? +c.end.slice(5, 7) : a;
+        return '<div class="n" title="' + esc(c.name) + '">' + esc(c.name.replace(/\s*\(.*\)$/, "")) + '</div>' + [1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){ return '<div class="c' + (m >= a && m <= b ? ' on' + (m === a ? ' s' : '') + (m === b ? ' e' : '') : '') + (m === nowM ? ' now' : '') + '"></div>'; }).join("");
+      }).join("") + '</div>';
+    var ck = CONTESTS_CHECKED.split("-");
+    document.getElementById("ct-checked").textContent = "공모전 정보는 운영자가 확인해서 올려요 · 최근 확인 " + (+ck[1]) + "월 " + (+ck[2]) + "일 · 접수 전에는 꼭 원문 공고를 확인하세요.";
+  }
+  document.getElementById("ct-tabs").onclick = function(e){ var b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; render(); };
+  document.getElementById("ct-cats").onclick = function(e){ var b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; render(); };
+  render();
+})();
+</script>
+</body>
+</html>

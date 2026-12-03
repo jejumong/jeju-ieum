@@ -2507,3 +2507,5 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .ed-box .drop-after{box-shadow:0 3px 0 var(--sea)}
 /* 글쓰기 상자: PC에서 더 넉넉하게 (링크 상자가 들어가도 답답하지 않게) */
 @media (min-width:681px){.ed-box{min-height:350px;padding:20px 22px;font-size:16px}.ed-box .lk-card{max-width:520px}}
+/* 함께하기: 동호회·축제정보·공모전 세 칸 */
+@media (min-width:961px){.hub-group:nth-child(3) .trade-hub{grid-template-columns:repeat(3,minmax(0,1fr))}}
