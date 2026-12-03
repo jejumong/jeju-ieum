@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261203b">
+<link rel="stylesheet" href="assets/style.css?v=20261203c">
 <style>
 .ct-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 .ct-tabs button,.ct-cats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer}
@@ -25,7 +25,14 @@
 .ct-empty b{font-size:17px;color:var(--ink)}.ct-empty p{margin:6px 0 0;color:var(--ink-3);font-size:14px;line-height:1.6}
 .ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:30px}
 .ct-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:8px}
-.ct-card.past{background:#fbfcfd}
+/* 지난 공모전: 회색 바탕·흐린 글씨로 '이미 끝남'이 바로 보이게 */
+.ct-card.past{background:#f1f3f6;border-color:#e3e7ec;box-shadow:none}
+.ct-card.past h3{color:#6b7686}
+.ct-card.past .ct-what,.ct-card.past .ct-dl dd{color:#8a94a3}
+.ct-card.past .ct-dl dt,.ct-card.past .ct-org{color:#a3acb8}
+.ct-card.past .ct-cat{background:#e6e9ee;color:#8a94a3}
+.ct-card.past .ct-st.past{background:#5f6b7a;color:#fff}
+.ct-card.past .ct-src{color:#6b7f99}
 .ct-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ct-st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
 .ct-st.open{background:#e8f6ee;color:#16794a}.ct-st.soon{background:#fff1ef;color:#c2410c}.ct-st.ready{background:#eaf3fb;color:#1f6fb2}.ct-st.past{background:#eef1f5;color:#6b7686}
@@ -72,10 +79,10 @@
   <p class="sub" id="ct-checked" style="font-size:12.5px;color:var(--ink-4);margin:-8px 0 30px"></p>
 </main>
 
-<script src="assets/common.js?v=20261203b"></script>
-<script src="assets/db.js?v=20261203b"></script>
-<script src="assets/notify.js?v=20261203b"></script>
-<script src="assets/contest-data.js?v=20261203b"></script>
+<script src="assets/common.js?v=20261203c"></script>
+<script src="assets/db.js?v=20261203c"></script>
+<script src="assets/notify.js?v=20261203c"></script>
+<script src="assets/contest-data.js?v=20261203c"></script>
 <script>
 (function(){
   function esc(s){ var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
