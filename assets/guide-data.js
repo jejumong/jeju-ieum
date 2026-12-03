@@ -405,7 +405,7 @@ var GUIDES = [
             ["제주닷컴 — 렌터카 없이 제주 버스 요금 (2026.1 기준)", "https://www.jeju.com/blog/jeju-without-rentalcar-transit"],
             ["2026년 제주 택배비 지원 신청방법 정리 (공식 안내 기준)", "https://theinfohunter.com/?p=299"],
             ["경향신문 — 탐나는전 10% 캐시백 재개 (2026.8)", "https://www.khan.co.kr/article/202608041602001"],
-            ["오피넷 (주유소 가격 비교)", "https://www.opinet.co.kr"], ["제주이음 — 한달살기·이주 (예산 계산기)", "stay.html#calc"]],
+            ["오피넷 (주유소 가격 비교)", "https://www.opinet.co.kr"], ["제주이음 — 한달살기·이주", "stay.html"]],
   service: "kit"
 },
 {
