@@ -287,6 +287,8 @@ function contentHtml(text, links) {
   lines.forEach(function (l, i) {
     var t = l.trim();
     if (/^https?:\/\/[^\s]+$/i.test(t)) { out += linkCardHtml(t, links && links[t]); return; }
+    // ■ 로 시작하는 줄은 소제목으로 (검색용 페이지와 같은 모양)
+    if (/^■\s*\S/.test(t)) { out += '<span class="pv-h">' + inlineLinks(t.replace(/^■\s*/, "")) + '</span>'; return; }
     out += inlineLinks(l) + (i < lines.length - 1 ? "\n" : "");
   });
   return out;

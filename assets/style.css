@@ -2517,3 +2517,7 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .op-toc li{margin:4px 0;font-size:15px}
 .op-toc a{color:var(--ink-2);font-weight:600}
 .op-toc a:hover{color:var(--sea-700)}
+
+/* 글 본문 소제목 (■ 로 시작하는 줄) */
+.pv-content .pv-h{display:block;margin:6px 0 2px;padding-left:12px;border-left:4px solid var(--sea);font-size:18px;font-weight:800;line-height:1.45;color:var(--ink)}
+.pv-content .pv-h:first-child{margin-top:0}
