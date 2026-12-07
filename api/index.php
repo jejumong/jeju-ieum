@@ -1029,6 +1029,23 @@ case 'admin_sched_list': {
 case 'admin_sched_cancel': {
   admin($R, true); q("DELETE FROM ji_scheduled WHERE id = ? AND status IN ('wait','fail')", [(int)($R['id'] ?? 0)]); out(true);
 }
+case 'op_seo': {   // 운영자 글별 등록 방식 (search = 검색용 페이지만, both = 커뮤니티+검색, community = 커뮤니티만) — 검색용 페이지 만들기에서 읽음
+  out(setting('op_seo', new stdClass()) ?: new stdClass());
+}
+case 'admin_op_seo': {   // 운영자 글 등록 방식 저장 — items: [{k, m, (search 일 때 고친 내용 b·h·t·c)}], m 이 null 이면 지움
+  admin($R, true); $m = setting('op_seo', []); if (!is_array($m)) $m = [];
+  foreach ((array)($R['items'] ?? []) as $it) {
+    if (!is_array($it)) continue; $k = str($it['k'] ?? '', 40); if ($k === '' || !preg_match('/^[a-z0-9-]+$/', $k)) continue;
+    $md = $it['m'] ?? null;
+    if ($md === null || $md === '') { unset($m[$k]); continue; }
+    if (!in_array($md, ['search', 'both', 'community'], true)) continue;
+    $v = ['m' => $md];
+    if ($md === 'search' && !empty($it['t'])) $v += ['b' => str($it['b'] ?? '', 30), 'h' => str($it['h'] ?? '', 30), 't' => str($it['t'], 120), 'c' => str($it['c'] ?? '', 20000)];
+    $m[$k] = $v;
+  }
+  q("REPLACE INTO ji_settings (k, v, updated_at) VALUES (?,?,?)", ['op_seo', json_encode($m ?: new stdClass(), JSON_UNESCAPED_UNICODE), now()]);
+  out($m ?: new stdClass());
+}
 case 'admin_set': {
   $me = admin($R); $k = $R['k'] ?? '';
   if (!in_array($k, ['admin_ov', 'notices'], true)) fail('저장할 수 없는 항목이에요');
