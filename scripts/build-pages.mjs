@@ -228,7 +228,15 @@ const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => {
   const href = u.replace(/&amp;/g, "&"); const local = href.replace(SITE, "");
   return `<a href="${href.indexOf(SITE) === 0 ? esc(local) : esc(href)}"${href.indexOf(SITE) === 0 ? "" : ' target="_blank" rel="noopener"'}>${u}</a>`;
 });
-const opBody = (c) => String(c || "").split(/\n{2,}/).map((para) => `<p>${linkify(para).replace(/\n/g, "<br>")}</p>`).join("");
+// ■ 로 시작하는 줄은 소제목(h2)으로 바꿈 — 검색엔진이 글 구조를 읽을 수 있게
+const opHeads = (c) => String(c || "").split("\n").filter((l) => /^■\s*/.test(l)).map((l) => l.replace(/^■\s*/, "").trim());
+const opBody = (c) => { let n = 0; return String(c || "").split(/\n{2,}/).map((para) => {
+  const m = para.match(/^■\s*([^\n]+)\n?([\s\S]*)$/);
+  const p = (t) => (t.trim() ? `<p>${linkify(t.trim()).replace(/\n/g, "<br>")}</p>` : "");
+  return m ? `<h2 id="sec${n++}">${esc(m[1].trim())}</h2>${p(m[2])}` : p(para);
+}).join(""); };
+const opToc = (c, OPK) => { const h = opHeads(c); return h.length >= 3 ? `<nav class="op-toc"><h4>목차</h4><ol>${h.map((t, i) => `<li><a href="info/${OPK}.html#sec${i}">${esc(t)}</a></li>`).join("")}</ol></nav>` : ""; };
+const opDate = (o) => (/^\d{4}-\d{2}-\d{2}/.test(o.at || "") ? o.at.slice(0, 10) : "");
 const boardHref = (b) => "community.html?board=" + encodeURIComponent(b);
 for (const o of OPS) {
   const file = `info/${o.k}.html`;
@@ -236,14 +244,14 @@ for (const o of OPS) {
   const rel = OPS.filter((x) => x.k !== o.k && x.board === o.board).slice(0, 5);
   wr(file, page({
     file, title: `${o.title} — 제주이음`, desc, active: "community",
-    jsonld: { "@context": "https://schema.org", "@type": "Article", headline: o.title, description: desc, inLanguage: "ko",
+    jsonld: { "@context": "https://schema.org", "@type": "Article", headline: o.title, description: desc, inLanguage: "ko", ...(opDate(o) ? { datePublished: opDate(o), dateModified: opDate(o) } : {}),
       author: { "@type": "Organization", name: "제주이음" }, publisher: { "@type": "Organization", name: "제주이음" }, mainEntityOfPage: SITE + file },
     body: `<main class="wrap" style="padding-top:28px;max-width:820px">
   <div class="crumb"><a href="index.html">홈</a> › <a href="info/index.html">제주 생활 정보</a> › <a href="${boardHref(o.board)}">${esc(o.board)}</a></div>
   <article class="art">
     <header class="art-head"><div class="chips"><span class="chip region">${esc(o.board)}</span>${o.head ? `<span class="chip stage">${esc(o.head)}</span>` : ""}</div>
-      <h1>${esc(o.title)}</h1><div class="art-meta"><span class="by">제주이음</span></div></header>
-    <div class="art-body">${opBody(o.content)}</div>
+      <h1>${esc(o.title)}</h1><div class="art-meta"><span class="by">제주이음</span>${opDate(o) ? `<span>${opDate(o).replace(/-/g, ".")}</span>` : ""}</div></header>
+    ${opToc(o.content, o.k)}<div class="art-body">${opBody(o.content)}</div>
   </article>
   <div class="callout" style="margin:24px 0"><span class="ci">💬</span><div><b>이 이야기, 더 나눠요</b><p>궁금한 점이나 다른 경험은 <a href="${boardHref(o.board)}">${esc(o.board)} 게시판</a>에 남겨 주세요.</p></div></div>
   ${rel.length ? `<section><h2 style="font-size:18px;margin:28px 0 10px">${esc(o.board)}의 다른 글</h2><ul class="dots">${rel.map((x) => `<li><a href="info/${x.k}.html">${esc(x.title)}</a></li>`).join("")}</ul></section>` : ""}
@@ -276,7 +284,7 @@ const urls = [
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
   ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["info/index.html", today, "0.7"],
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
-  ...OPS.map((o) => [`info/${o.k}.html`, today, "0.6"])
+  ...OPS.map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"])
 ];
 wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

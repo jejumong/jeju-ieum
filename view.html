@@ -151,7 +151,16 @@ function joinBlock(p){
   return "";
 }
 
+/* 운영자 글은 같은 내용의 검색용 페이지(info/키.html)를 대표 주소로 알려 줌 — 검색 점수가 한쪽에 모이게 */
+function opCanonical() {
+  var k = post && post.extra && post.extra.op;
+  if (!k || !/^[a-z0-9-]+$/.test(k) || document.querySelector('link[rel="canonical"]')) return;
+  var href = location.origin + "/info/" + k + ".html";
+  fetch(href, { method: "HEAD" }).then(function (r) { if (!r.ok || document.querySelector('link[rel="canonical"]')) return;
+    var l = document.createElement("link"); l.rel = "canonical"; l.href = href; document.head.appendChild(l); }).catch(function () {});
+}
 function renderPost() {
+  opCanonical();
 if (!post) {
   document.getElementById("pv").innerHTML =
     '<p style="padding:30px;text-align:center;color:var(--muted)">게시글을 찾을 수 없습니다.</p>' +
