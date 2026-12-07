@@ -13,6 +13,8 @@ on:
       - "sitemap.xml"
       - "robots.txt"
   workflow_dispatch:
+  schedule:
+    - cron: "7 * * * *"   # 1시간마다 — 커뮤니티에 올린 운영자 글을 확인해 검색용 페이지를 만들고, 내린 글은 지움
 permissions:
   contents: write
 concurrency:
