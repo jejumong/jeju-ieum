@@ -350,6 +350,9 @@ button.op-main:hover b{color:#1e6fd9;text-decoration:underline}
 .sp-cal,.sp-side{min-width:0}
 @media (max-width:640px){ .sp-wrap{grid-template-columns:1fr;gap:10px} .sp-side{order:-1} .sp-cal{padding:8px} .sp-d{aspect-ratio:auto;height:40px;font-size:13.5px} .sp-g{gap:2px} }
 .sch-prev{margin-top:12px;padding:10px 12px;background:#f8fafc;border-radius:10px;font-size:13px;line-height:1.8;color:var(--ink-2);max-height:180px;overflow:auto}
+.op-reg{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#eef4fb;color:#2f6fb0;font-size:11px;font-weight:700}.op-reg.s{background:#eef8ee;color:#1a7f37}
+.om-list{display:grid;gap:8px;margin-top:8px}.om-it{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid #e3e8ef;border-radius:12px;cursor:pointer}
+.om-it:has(input:checked){border-color:var(--sea,#2f7fd0);background:#f3f8fe}.om-it input{margin-top:4px}.om-ic{font-size:18px;min-width:34px}.om-it b{display:block;font-size:15px}.om-it small{display:block;color:#667085;font-size:13px;margin-top:2px}
 .op-ok{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e6f4ea;color:#1a7f37;font-size:12px;font-weight:800}
 .op-chk{flex:none}.op-chk input{width:18px;height:18px}
 .op-main{flex:1;min-width:0}.op-main small{display:block;color:var(--ink-4,#8a96a3);font-size:12px;font-weight:700}
@@ -1540,12 +1543,13 @@ if (SRV) {
     var L = (window.OP_POSTS || []).filter(function(p){ return DELK.indexOf(p.k) < 0; });
     var TAB = window.OP_TAB || "todo";   // todo = 안 올린 글, done = 올린 글
     M().innerHTML = '<h1>운영자 글</h1><p class="sub">미리 준비한 정보 글 ' + L.length + '개예요. 올릴 글을 고르면 지금 로그인한 계정(' + esc((JIDB.me() || {}).nick || "") + ') 이름으로 게시판에 올라가요. 올린 뒤에도 글 화면에서 고치거나 지울 수 있어요.</p>' +
-      '<div class="op-top"><div class="op-tabs" id="op-tabs"><button data-t="todo">안 올린 글</button><button data-t="sched">예약</button><button data-t="done">올린 글</button></div>' +
+      '<div class="op-top"><div class="op-tabs" id="op-tabs"><button data-t="todo">안 올린 글</button><button data-t="sched">예약</button><button data-t="done">등록한 글</button></div>' +
       '<div class="op-q"><input type="search" id="op-q" placeholder="제목·내용·게시판 검색" value="' + esc(window.OP_Q || "") + '" autocomplete="off"><span id="op-q-n"></span></div></div>' +
-      '<div class="panel"><div class="op-bar" id="op-bar"><label><input type="checkbox" id="op-all"> 안 올린 글 모두 고르기</label>' + (DELK.length ? '<a href="#" class="op-dellink" onclick="opShowDeleted();return false">삭제한 글 ' + DELK.length + '개</a>' : '') + '<span class="op-bar-b"><button class="btn danger-o" id="op-del" disabled>🗑 고른 글 삭제</button><button class="btn" id="op-sch" disabled>⏰ 예약해서 올리기</button><button class="btn accent" id="op-go" disabled>고른 글 지금 올리기</button></span></div><div id="op-list">확인하는 중…</div></div>';
+      '<div class="panel"><div class="op-bar" id="op-bar"><label><input type="checkbox" id="op-all"> 안 올린 글 모두 고르기</label>' + (DELK.length ? '<a href="#" class="op-dellink" onclick="opShowDeleted();return false">삭제한 글 ' + DELK.length + '개</a>' : '') + '<span class="op-bar-b"><button class="btn danger-o" id="op-del" disabled>🗑 고른 글 삭제</button><button class="btn" id="op-sch" disabled>⏰ 예약해서 올리기</button><button class="btn accent" id="op-go" disabled>고른 글 지금 등록</button></span></div><div id="op-list">확인하는 중…</div></div>';
     var boards = [].concat.apply([], MOVE_BOARDS.map(function(g){ return g[1]; }));   // 게시판을 옮긴 글도 '올림'으로 잡히게 전체 게시판 확인
     Promise.all(boards.map(function(b){ return JIDB.call("post_list", { board: b }).catch(function(){ return []; }); })
-      .concat([JIDB.call("admin_sched_list").catch(function(){ return []; })])).then(function(rs){
+      .concat([JIDB.call("admin_sched_list").catch(function(){ return []; }), JIDB.call("op_seo").catch(function(){ return {}; })])).then(function(rs){
+      var SEO = rs.pop() || {};   // 글별 등록 방식: search = 검색용 페이지만, both = 둘 다, community = 커뮤니티만
       var SCH = {}, schRows = rs.pop() || [];
       schRows.forEach(function(x){ if (x.op_k && x.status !== "done") SCH[x.op_k] = x; });
       var done = {};
@@ -1554,7 +1558,13 @@ if (SRV) {
       rs.forEach(function(arr){ (arr || []).forEach(function(p){ if (p.extra && p.extra.op) { done[p.extra.op] = p.id; doneAt[p.extra.op] = p.created_at || ""; if (p.extra.op_edit) doneEd[p.extra.op] = 1; } }); });
       schRows.forEach(function(x){ if (x.op_k && x.status === "done" && x.post_id && !done[x.op_k]) done[x.op_k] = x.post_id; });
       var IDX = { todo: [], sched: [], done: [] };
-      L.forEach(function(p, i){ IDX[done[p.k] ? "done" : SCH[p.k] ? "sched" : "todo"].push(i); });
+      var seoM = function(k){ var x = SEO[k]; return x && x.m ? x.m : (done[k] ? "both" : ""); };   // 예전에 올린 글은 둘 다
+      var soOnly = function(k){ return !done[k] && seoM(k) === "search"; };   // 검색용 페이지만 등록한 글
+      var regTag = function(k){ var m = seoM(k), t = [];
+        if (done[k]) t.push('<span class="op-reg">💬 커뮤니티</span>');
+        if (m === "search" || (m === "both" && done[k])) t.push('<span class="op-reg s">🔍 검색</span>');
+        return t.join(""); };
+      L.forEach(function(p, i){ IDX[done[p.k] || soOnly(p.k) ? "done" : SCH[p.k] ? "sched" : "todo"].push(i); });
       IDX.todo.sort(function(a, b){ var x = L[a].at || "", y = L[b].at || ""; return x < y ? 1 : x > y ? -1 : a - b; });   // 안 올린 글: 최근에 추가한 글이 맨 위
       IDX.sched.sort(function(a, b){ return SCH[L[a].k].at < SCH[L[b].k].at ? -1 : 1; });
       IDX.done.sort(function(a, b){ var x = doneAt[L[a].k] || "", y = doneAt[L[b].k] || ""; return x < y ? 1 : x > y ? -1 : b - a; });   // 올린 글: 마지막에 올린 글이 맨 위
@@ -1562,7 +1572,7 @@ if (SRV) {
       var go = document.getElementById("op-go"), all = document.getElementById("op-all"), tabs = document.getElementById("op-tabs");
       var sch = document.getElementById("op-sch");
       var del = document.getElementById("op-del");
-      function sync(){ var n = Object.keys(SEL).length; go.disabled = sch.disabled = del.disabled = !n; del.textContent = n ? "🗑 " + n + "개 삭제" : "🗑 고른 글 삭제"; go.textContent = n ? "고른 글 " + n + "개 지금 올리기" : "고른 글 지금 올리기"; sch.textContent = n ? "⏰ " + n + "개 예약해서 올리기" : "⏰ 예약해서 올리기"; }
+      function sync(){ var n = Object.keys(SEL).length; go.disabled = sch.disabled = del.disabled = !n; del.textContent = n ? "🗑 " + n + "개 삭제" : "🗑 고른 글 삭제"; go.textContent = n ? "고른 글 " + n + "개 지금 등록" : "고른 글 지금 등록"; sch.textContent = n ? "⏰ " + n + "개 예약해서 올리기" : "⏰ 예약해서 올리기"; }
       var schTxt = function(at){ var d = new Date(at); return (d.getMonth() + 1) + "." + d.getDate() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); };
       /* 검색: 띄어쓰기로 나눈 낱말이 제목·말머리·게시판·본문에 모두 들어 있는 글만 */
       var Q = window.OP_Q || "", qIn = document.getElementById("op-q"), qN = document.getElementById("op-q-n");
@@ -1570,7 +1580,7 @@ if (SRV) {
       function hit(i){ var w = Q.trim().toLowerCase().split(/\s+/).filter(Boolean); return w.every(function(x){ return HAY[i].indexOf(x) >= 0; }); }
       function F(t){ return Q.trim() ? IDX[t].filter(hit) : IDX[t]; }
       function paintTabs(){
-        tabs.querySelectorAll("button").forEach(function(b){ var t = b.dataset.t; b.classList.toggle("on", t === TAB); b.innerHTML = ({ todo: "안 올린 글", sched: "예약", done: "올린 글" })[t] + ' <b>' + F(t).length + '</b>'; });
+        tabs.querySelectorAll("button").forEach(function(b){ var t = b.dataset.t; b.classList.toggle("on", t === TAB); b.innerHTML = ({ todo: "안 올린 글", sched: "예약", done: "등록한 글" })[t] + ' <b>' + F(t).length + '</b>'; });
         document.getElementById("op-bar").style.display = TAB === "todo" && F("todo").length ? "" : "none";
         qN.textContent = Q.trim() ? "전체 " + (F("todo").length + F("sched").length + F("done").length) + "개 찾음" : "";
       }
@@ -1605,9 +1615,10 @@ if (SRV) {
           if (sc) return '<div class="op-row"><label class="op-chk"><span class="op-ok sch">⏰</span></label>' +
             '<button type="button" class="op-main" data-pv="' + i + '"><small>' + esc(p.board) + ' · <b class="sch-at">' + schTxt(sc.at) + (sc.status === "fail" ? ' 실패' : ' 예약') + '</b>' + (sc.by_nick ? ' · ' + esc(sc.by_nick) : '') + '</small><b>' + esc(p.title) + '</b><span class="op-peek">내용 보기 ›</span></button>' +
             '<button class="mb danger-o" onclick="opSchCancel(' + sc.id + ')">예약 취소</button></div>';
-          return '<div class="op-row"><label class="op-chk">' + (d ? '<span class="op-ok">✓</span>' : '<input type="checkbox" class="op-c" data-i="' + i + '"' + (SEL[i] ? ' checked' : '') + '>') + '</label>' +
-            '<button type="button" class="op-main" data-pv="' + i + '"><small>' + esc(d ? p.board : cur(i).board) + ((d ? p.head : cur(i).head) ? ' · ' + esc(d ? p.head : cur(i).head) : '') + (!d && draft(p.k) ? ' · <b class="op-ed">✏️ 수정함</b>' : '') + '</small><b>' + esc(d ? p.title : cur(i).title) + '</b><span class="op-peek">내용 보기 ›</span></button>' +
-            (d ? '<a class="mb" href="../view.html?id=' + d + '" target="_blank">게시판에서 보기</a>' : '') + '</div>';
+          var so = soOnly(p.k), q = so ? soCur(i) : d ? p : cur(i);
+          return '<div class="op-row"><label class="op-chk">' + (d || so ? '<span class="op-ok">✓</span>' : '<input type="checkbox" class="op-c" data-i="' + i + '"' + (SEL[i] ? ' checked' : '') + '>') + '</label>' +
+            '<button type="button" class="op-main" data-pv="' + i + '"><small>' + esc(q.board) + (q.head ? ' · ' + esc(q.head) : '') + (!d && !so && draft(p.k) ? ' · <b class="op-ed">✏️ 수정함</b>' : '') + ((d || so) ? ' ' + regTag(p.k) : '') + '</small><b>' + esc(q.title) + '</b><span class="op-peek">내용 보기 ›</span></button>' +
+            (d ? '<a class="mb" href="../view.html?id=' + d + '" target="_blank">게시판에서 보기</a>' : so ? '<a class="mb" href="../info/' + p.k + '.html" target="_blank" title="등록 뒤 1시간 안에 만들어져요">검색 페이지 보기</a>' : '') + '</div>';
         }).join("") + (pages > 1 ? '<div class="pager">' + Array.apply(null, Array(pages)).map(function(_, k){ return '<button data-pg="' + k + '"' + (k === pg ? ' class="on"' : '') + '>' + (k + 1) + '</button>'; }).join("") + '</div>' : '');
         box.querySelectorAll(".pager button").forEach(function(b){ b.onclick = function(){ pg = +b.dataset.pg; paint(); M().scrollTop = 0; window.scrollTo(0, 0); }; });
         if (TAB === "sched" && !Q.trim()) {
@@ -1624,19 +1635,66 @@ if (SRV) {
       function setDraft(k, v){ try { if (v) localStorage.setItem(DK(k), JSON.stringify(v)); else localStorage.removeItem(DK(k)); } catch (e) {} }
       function cur(i){ var p = L[i], d = draft(p.k); return d ? { k: p.k, board: d.board || p.board, head: d.head, title: d.title, content: d.content, edited: true } : p; }
       function extraOf(p){ return p.edited ? { op: p.k, op_edit: 1 } : { op: p.k }; }
+      /* 검색용 페이지만 등록한 글: 고친 내용으로 등록했으면 그 내용 */
+      function soCur(i){ var p = L[i], x = SEO[p.k]; return x && x.t ? { k: p.k, board: x.b || p.board, head: x.h || "", title: x.t, content: x.c || p.content, edited: true } : p; }
+      /* 등록 방식 저장 (list: [{k, m, p?}]) */
+      function setSeo(list){ return JIDB.call("admin_op_seo", { items: list.map(function(x){ var it = { k: x.k, m: x.m };
+        if (x.m === "search" && x.p && x.p.edited) { it.b = x.p.board; it.h = x.p.head || ""; it.t = x.p.title; it.c = x.p.content; } return it; }) }); }
+      /* 등록 방식 고르기 창 — 커뮤니티만 / 검색용 페이지만 / 둘 다 */
+      var MODES = [["community", "💬", "일반 커뮤니티에만 등록", "게시판에 올라가요. 검색용 페이지는 만들지 않아요."],
+        ["search", "🔍", "검색용 페이지만 등록", "게시판에는 안 올라가요. 1시간 안에 검색용 페이지만 만들어져요."],
+        ["both", "💬🔍", "둘 다 등록", "게시판에 올라가고, 1시간 안에 검색용 페이지도 만들어져요."]];
+      function pickMode(title, noSearch, cb){
+        var opts = MODES.filter(function(m){ return !(noSearch && m[0] === "search"); });
+        showModal('<h3>' + title + '</h3><p class="sub">어디에 등록할지 골라 주세요.</p><div class="om-list">' + opts.map(function(m){
+          return '<label class="om-it"><input type="radio" name="om" value="' + m[0] + '"' + (m[0] === "both" ? ' checked' : '') + '><span class="om-ic">' + m[1] + '</span><span><b>' + m[2] + '</b><small>' + m[3] + '</small></span></label>'; }).join("") + '</div>' +
+          (noSearch ? '<p class="sub" style="margin:8px 0 0">예약 글은 게시판에 올라가는 글이라 "검색용 페이지만"은 고를 수 없어요.</p>' : '') +
+          '<div class="bt"><button class="mb" onclick="closeModal()">취소</button><button class="mb pri" id="om-ok">다음</button></div>');
+        document.getElementById("om-ok").onclick = function(){ var r = document.querySelector('input[name="om"]:checked'); if (r) cb(r.value); };
+      }
+      /* 고른 방식으로 등록: 커뮤니티 글 만들기(커뮤니티·둘 다) → 등록 방식 저장 */
+      function register(pick, mode, onStep){
+        var ok = 0;
+        return new Promise(function(res, rej){
+          (function next(i){
+            if (mode === "search" || i >= pick.length) return res();
+            var p = pick[i]; if (onStep) onStep(i);
+            JIDB.call("post_create", { board: p.board, head: p.head || "", title: p.title, content: p.content, extra: extraOf(p) })
+              .then(function(){ ok++; next(i + 1); }, function(e){ e.ok = ok; rej(e); });
+          })(0);
+        }).then(function(){ return setSeo(pick.map(function(p){ return { k: p.k, m: mode, p: p }; })); })
+          .then(function(){ pick.forEach(function(p){ setDraft(p.k, null); }); return pick.length; });
+      }
+      var DONE_MSG = { community: "커뮤니티에 올렸어요", search: "검색용 페이지로 등록했어요 (1시간 안에 만들어져요)", both: "커뮤니티에 올리고 검색용 페이지로 등록했어요" };
       function postOne(i){
-        var p = cur(i); if (!confirm("'" + p.title + "' 글을 지금 게시판에 올릴까요?" + (p.edited ? "\n(수정한 내용으로 올라가요)" : ""))) return;
-        JIDB.call("post_create", { board: p.board, head: p.head || "", title: p.title, content: p.content, extra: extraOf(p) })
-          .then(function(){ setDraft(p.k, null); closeModal(); toast("올렸어요"); drawOpPosts(); }, function(e){ alert("올리기 실패: " + e.message); });
+        var p = cur(i);
+        pickMode("'" + esc(p.title) + "' 등록" + (p.edited ? ' <small style="font-weight:400">(수정한 내용으로)</small>' : ''), false, function(mode){
+          register([p], mode).then(function(){ closeModal(); toast(DONE_MSG[mode]); drawOpPosts(); }, function(e){ alert("등록 실패: " + e.message); drawOpPosts(); });
+        });
       }
       /* 미리 보기 창 */
       function openPv(i){
-        var d = done[L[i].k], p = d ? L[i] : cur(i);
-        showModal('<div class="op-pv"><small>' + esc(p.board) + (p.head ? ' · ' + esc(p.head) : '') + (d ? ' · <b style="color:#1a7f37">올린 글</b>' : ' · 아직 안 올림') + (p.edited ? ' · <b class="op-ed">✏️ 수정함</b>' : '') + '</small>' +
+        var k = L[i].k, d = done[k], so = soOnly(k), p = so ? soCur(i) : d ? L[i] : cur(i), m = seoM(k), srch = m === "search" || (m === "both" && d);
+        var btns;
+        if (d) btns = '<button class="mb" onclick="_opSeo(' + i + ',\'' + (srch ? 'community' : 'both') + '\')">' + (srch ? '🔍 검색용 페이지 내리기' : '🔍 검색용 페이지도 등록') + '</button>' +
+          '<button class="mb" onclick="_opRefresh(' + i + ')">최신 내용으로 바꾸기</button><a class="mb pri" href="../view.html?id=' + d + '" target="_blank">게시판에서 보기</a>';
+        else if (so) btns = '<button class="mb danger-o" onclick="_opSeo(' + i + ',null)">검색용 페이지 내리기</button><button class="mb pri" onclick="_opAlsoPost(' + i + ')">💬 커뮤니티에도 올리기</button>';
+        else btns = '<button class="mb" onclick="_opEdit(' + i + ')">✏️ 수정하기</button><button class="mb pri" onclick="_opPost(' + i + ')">이 글 등록하기</button>';
+        showModal('<div class="op-pv"><small>' + esc(p.board) + (p.head ? ' · ' + esc(p.head) : '') + (d || so ? ' · ' + regTag(k) : ' · 아직 등록 안 함') + (p.edited && !d ? ' · <b class="op-ed">✏️ 수정함</b>' : '') + '</small>' +
           '<h3>' + esc(p.title) + '</h3><div class="op-pv-body">' + linkify(p.content || "") + '</div></div>' +
-          '<div class="bt"><button class="mb" onclick="closeModal()">닫기</button>' +
-          (d ? '<button class="mb" onclick="_opRefresh(' + i + ')">최신 내용으로 바꾸기</button><a class="mb pri" href="../view.html?id=' + d + '" target="_blank">게시판에서 보기</a>' : '<button class="mb" onclick="_opEdit(' + i + ')">✏️ 수정하기</button><button class="mb pri" onclick="_opPost(' + i + ')">이 글 올리기</button>') + '</div>');
+          '<div class="bt"><button class="mb" onclick="closeModal()">닫기</button>' + btns + '</div>');
       }
+      /* 등록한 글의 검색용 페이지 켜고 끄기 (m: both / community / null = 검색용만 등록한 글을 안 올린 글로 되돌림) */
+      window._opSeo = function(i, m){
+        var p = L[i], msg = m === "both" ? "이 글의 검색용 페이지도 만들까요? (1시간 안에 만들어져요)" : m === "community" ? "이 글의 검색용 페이지를 내릴까요?\n커뮤니티 글은 그대로 남고, 1시간 안에 검색용 페이지가 지워져요." : "이 글의 검색용 페이지를 내릴까요?\n1시간 안에 페이지가 지워지고, 글은 '안 올린 글'로 돌아가요.";
+        if (!confirm(msg)) return;
+        setSeo([{ k: p.k, m: m }]).then(function(){ closeModal(); toast(m === "both" ? "검색용 페이지로 등록했어요" : "검색용 페이지를 내렸어요"); drawOpPosts(); }, function(e){ alert(e.message); });
+      };
+      /* 검색용 페이지만 등록한 글을 커뮤니티에도 올리기 → 둘 다 */
+      window._opAlsoPost = function(i){
+        var p = soCur(i); if (!confirm("'" + p.title + "' 글을 커뮤니티 게시판에도 올릴까요?")) return;
+        register([p], "both").then(function(){ closeModal(); toast(DONE_MSG.both); drawOpPosts(); }, function(e){ alert("올리기 실패: " + e.message); drawOpPosts(); });
+      };
       window._opPv = openPv;
       /* 수정하기 창 */
       window._opEdit = function(i){
@@ -1681,7 +1739,8 @@ if (SRV) {
       all.onchange = function(){ SEL = {}; if (all.checked) F("todo").forEach(function(i){ SEL[i] = 1; }); paint(); sync(); };   // 모든 페이지의 안 올린 글
       window.opSchCancel = function(sid){ if (!confirm("이 예약을 취소할까요? 글은 '안 올린 글'로 돌아가요.")) return; JIDB.call("admin_sched_cancel", { id: sid }).then(function(){ toast("예약을 취소했어요"); drawOpPosts(); }, function(e){ alert(e.message); }); };
       /* 예약하기 창: 달력에서 날짜 누르기 + 시간 고르기 + 여러 글 나눠 올리기 */
-      sch.onclick = function(){
+      sch.onclick = function(){ var n = Object.keys(SEL).length; if (n) pickMode("운영자 글 " + n + "개 예약", true, openSched); };
+      function openSched(SMODE){
         var pick = Object.keys(SEL).map(Number).sort(function(a, b){ return a - b; }).map(function(i){ return cur(i); });   // 목록 위쪽 글부터 먼저 (수정한 글은 수정한 내용으로)
         if (!pick.length) return;
         var two = function(n){ return ("0" + n).slice(-2); };
@@ -1771,9 +1830,10 @@ if (SRV) {
           if (!prev()) return; var b = this; b.disabled = true;
           var items = plan().map(function(x){ var d = x.d; return { op_k: x.p.k, board: x.p.board, head: x.p.head || "", title: x.p.title, content: x.p.content,
             at: d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + " " + two(d.getHours()) + ":" + two(d.getMinutes()) + ":00" }; });
-          JIDB.call("admin_sched_add", { items: items }).then(function(r){ pick.forEach(function(p){ setDraft(p.k, null); }); closeModal(); toast(r.added + "개 글을 예약했어요"); TAB = window.OP_TAB = "sched"; drawOpPosts(); }, function(e){ b.disabled = false; alert(e.message); });
+          JIDB.call("admin_sched_add", { items: items }).then(function(r){ return setSeo(pick.map(function(p){ return { k: p.k, m: SMODE }; })).catch(function(){}).then(function(){ return r; }); })
+            .then(function(r){ pick.forEach(function(p){ setDraft(p.k, null); }); closeModal(); toast(r.added + "개 글을 예약했어요" + (SMODE === "both" ? " (올라가면 검색용 페이지도 만들어져요)" : "")); TAB = window.OP_TAB = "sched"; drawOpPosts(); }, function(e){ b.disabled = false; alert(e.message); });
         };
-      };
+      }
       del.onclick = function(){
         var ks = Object.keys(SEL).map(Number).map(function(i){ return L[i].k; }); if (!ks.length) return;
         if (!confirm("고른 운영자 글 " + ks.length + "개를 삭제할까요?\n삭제한 글은 '삭제한 글'에서 언제든 되살릴 수 있어요.")) return;
@@ -1782,14 +1842,12 @@ if (SRV) {
       };
       go.onclick = function(){
         var pick = Object.keys(SEL).map(Number).sort(function(a, b){ return a - b; }).map(function(i){ return cur(i); }).reverse();   // 목록 위쪽 글이 가장 최근 글로 보이게 거꾸로 올림
-        if (!pick.length || !confirm(pick.length + "개 글을 지금 게시판에 올릴까요?")) return;
-        go.disabled = true; var ok = 0;
-        (function next(i){
-          if (i >= pick.length) { toast(ok + "개 올렸어요"); return drawOpPosts(); }
-          var p = pick[i]; go.textContent = "올리는 중… " + (i + 1) + "/" + pick.length;
-          JIDB.call("post_create", { board: p.board, head: p.head || "", title: p.title, content: p.content, extra: extraOf(p) })
-            .then(function(){ setDraft(p.k, null); ok++; next(i + 1); }, function(e){ alert("'" + p.title + "' 올리기 실패: " + e.message); drawOpPosts(); });
-        })(0);
+        if (!pick.length) return;
+        pickMode("운영자 글 " + pick.length + "개 지금 등록", false, function(mode){
+          closeModal(); go.disabled = true;
+          register(pick, mode, function(i){ go.textContent = "올리는 중… " + (i + 1) + "/" + pick.length; })
+            .then(function(n){ toast(n + "개 · " + DONE_MSG[mode]); drawOpPosts(); }, function(e){ alert("등록 실패" + (e.ok ? " (" + e.ok + "개는 올라감)" : "") + ": " + e.message); drawOpPosts(); });
+        });
       };
     });
   };

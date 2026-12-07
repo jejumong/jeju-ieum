@@ -223,26 +223,33 @@ wr("program/index.html", page({
 /* ───────── 운영자 정보 글 (assets/op-posts.js) → info/<k>.html ───────── */
 const octx = { window: {} }; vm.createContext(octx);
 vm.runInContext(rd("assets/op-posts.js"), octx, { filename: "op-posts.js" });
-// 검색용 페이지는 관리자 콘솔에서 커뮤니티에 '올리기'한 운영자 글만 만듦 (안 올린 글·숨긴 글·지운 글은 만들지 않음)
-// 올린 글은 서버 게시판 목록에서 extra.op 로 찾고, 제목·본문도 실제로 올라간(고친) 내용을 씀
+// 검색용 페이지는 관리자 콘솔에서 '검색용 페이지 등록' 또는 '둘 다 등록'을 고른 운영자 글만 만듦
+//  - op_seo[k].m = search → 커뮤니티에 안 올려도 만듦 (고친 내용이 있으면 그 내용으로)
+//  - both → 커뮤니티에 올라간 글이 있을 때 그 글 내용으로 / community → 만들지 않음
+//  - 예전에 올린 글(op_seo 기록 없음)은 both 로 봄
 const OP_ALL = (octx.window.OP_POSTS || []).filter((p) => p.k && p.title && !p.hide);
 const API = process.env.OP_API || "https://andend07.mycafe24.com/jeju/api/";
-let POSTED = null;   // k → 올라간 글 (서버에 못 닿으면 null)
+const apiCall = async (a, body) => {
+  const r = await fetch(API + "?a=" + a, { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(15000) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || a + " 실패"); return j.data;
+};
+let POSTED = null, SEO = null;   // 서버에 못 닿으면 null
 try {
-  const boards = [...new Set(OP_ALL.map((o) => o.board))], m = new Map();
-  for (const b of boards) {
-    const r = await fetch(API + "?a=post_list", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ board: b }), signal: AbortSignal.timeout(15000) });
-    const j = await r.json(); if (!j.ok) throw new Error(j.error || "post_list 실패");
-    for (const q of j.data || []) { const k = q.extra && q.extra.op; if (k && !q.hidden && !m.has(k)) m.set(k, q); }
+  const m = new Map();
+  for (const b of [...new Set(OP_ALL.map((o) => o.board))]) {
+    for (const q of (await apiCall("post_list", { board: b })) || []) { const k = q.extra && q.extra.op; if (k && !q.hidden && !m.has(k)) m.set(k, q); }
   }
-  POSTED = m;
-} catch (e) { console.log("올린 운영자 글 확인 실패 — info 페이지는 지금 있는 것만 유지:", e.message); }
+  SEO = (await apiCall("op_seo")) || {}; POSTED = m;
+} catch (e) { POSTED = null; console.log("운영자 글 등록 상태 확인 실패 — info 페이지는 지금 있는 것만 유지:", e.message); }
 const infoDir = path.join(ROOT, "info"); if (!fs.existsSync(infoDir)) fs.mkdirSync(infoDir);
 const existing = new Set(fs.readdirSync(infoDir).filter((x) => x.endsWith(".html")).map((x) => x.slice(0, -5)));
-const OPS = OP_ALL.filter((o) => (POSTED ? POSTED.has(o.k) : existing.has(o.k))).map((o) => {
-  const q = POSTED && POSTED.get(o.k); if (!q) return o;
-  return { ...o, board: q.board || o.board, head: q.head || "", title: q.title || o.title, content: q.content || o.content, at: String(q.created_at || "").slice(0, 10) || o.at };
-});
+const OPS = [];
+for (const o of OP_ALL) {
+  if (!POSTED) { if (existing.has(o.k)) OPS.push(o); continue; }
+  const s = SEO[o.k], q = POSTED.get(o.k), md = s && s.m ? s.m : (q ? "both" : "");
+  if (md === "search") OPS.push(s.t ? { ...o, board: s.b || o.board, head: s.h || "", title: s.t, content: s.c || o.content } : o);
+  else if (md === "both" && q) OPS.push({ ...o, board: q.board || o.board, head: q.head || "", title: q.title || o.title, content: q.content || o.content, at: String(q.created_at || "").slice(0, 10) || o.at });
+}
 if (POSTED) { const keep = new Set(OPS.map((o) => o.k));
   for (const k of existing) if (!keep.has(k)) fs.unlinkSync(path.join(infoDir, k + ".html")); }
 const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => {
