@@ -642,7 +642,6 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           '<a href="tools.html">생활도구</a>' +
           '<a href="festivals.html">축제정보</a>' +
           '<a href="contests.html">공모전</a>' +
-          '<a href="info/index.html">제주 생활 정보 모음</a>' +
           '<a href="community.html">동네 커뮤니티</a>' +
         '</div>' +
         '<div class="footer-col"><h4>일자리·부동산·장터</h4>' +

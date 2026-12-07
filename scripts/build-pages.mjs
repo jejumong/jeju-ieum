@@ -223,7 +223,11 @@ wr("program/index.html", page({
 /* ───────── 운영자 정보 글 (assets/op-posts.js) → info/<k>.html ───────── */
 const octx = { window: {} }; vm.createContext(octx);
 vm.runInContext(rd("assets/op-posts.js"), octx, { filename: "op-posts.js" });
-const OPS = (octx.window.OP_POSTS || []).filter((p) => p.k && p.title);
+// hide:true 인 글은 검색용 페이지를 만들지 않음 (커뮤니티에만 올리는 글)
+const OPS = (octx.window.OP_POSTS || []).filter((p) => p.k && p.title && !p.hide);
+// 목록에서 지웠거나 숨긴 글의 예전 페이지는 지움 (모음 페이지 info/index.html 도 더 만들지 않음)
+{ const keep = new Set(OPS.map((o) => o.k + ".html"));
+  for (const f of fs.readdirSync(path.join(ROOT, "info")).filter((x) => x.endsWith(".html") && !keep.has(x))) fs.unlinkSync(path.join(ROOT, "info", f)); }
 const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => {
   const href = u.replace(/&amp;/g, "&"); const local = href.replace(SITE, "");
   return `<a href="${href.indexOf(SITE) === 0 ? esc(local) : esc(href)}"${href.indexOf(SITE) === 0 ? "" : ' target="_blank" rel="noopener"'}>${u}</a>`;
@@ -247,7 +251,7 @@ for (const o of OPS) {
     jsonld: { "@context": "https://schema.org", "@type": "Article", headline: o.title, description: desc, inLanguage: "ko", ...(opDate(o) ? { datePublished: opDate(o), dateModified: opDate(o) } : {}),
       author: { "@type": "Organization", name: "제주이음" }, publisher: { "@type": "Organization", name: "제주이음" }, mainEntityOfPage: SITE + file },
     body: `<main class="wrap" style="padding-top:28px;max-width:820px">
-  <div class="crumb"><a href="index.html">홈</a> › <a href="info/index.html">제주 생활 정보</a> › <a href="${boardHref(o.board)}">${esc(o.board)}</a></div>
+  <div class="crumb"><a href="index.html">홈</a> › <a href="community.html">동네 커뮤니티</a> › <a href="${boardHref(o.board)}">${esc(o.board)}</a></div>
   <article class="art">
     <header class="art-head"><div class="chips"><span class="chip region">${esc(o.board)}</span>${o.head ? `<span class="chip stage">${esc(o.head)}</span>` : ""}</div>
       <h1>${esc(o.title)}</h1><div class="art-meta"><span class="by">제주이음</span>${opDate(o) ? `<span>${opDate(o).replace(/-/g, ".")}</span>` : ""}</div></header>
@@ -255,23 +259,10 @@ for (const o of OPS) {
   </article>
   <div class="callout" style="margin:24px 0"><span class="ci">💬</span><div><b>이 이야기, 더 나눠요</b><p>궁금한 점이나 다른 경험은 <a href="${boardHref(o.board)}">${esc(o.board)} 게시판</a>에 남겨 주세요.</p></div></div>
   ${rel.length ? `<section><h2 style="font-size:18px;margin:28px 0 10px">${esc(o.board)}의 다른 글</h2><ul class="dots">${rel.map((x) => `<li><a href="info/${x.k}.html">${esc(x.title)}</a></li>`).join("")}</ul></section>` : ""}
-  <p style="margin:28px 0"><a class="btn ghost" href="info/index.html">← 제주 생활 정보 전체 보기</a></p>
+  <p style="margin:28px 0"><a class="btn ghost" href="${boardHref(o.board)}">← ${esc(o.board)} 게시판으로</a></p>
 </main>`
   }));
 }
-{
-  const groups = [...new Set(OPS.map((o) => o.board))];
-  wr("info/index.html", page({
-    file: "info/index.html", title: "제주 생활 정보 모음 — 제주이음", desc: `제주에 살면서 알아 두면 좋은 생활 정보 ${OPS.length}편. 집·교육·건강·여행·동네 소식까지 주제별로 모았어요.`, active: "community", ogType: "website",
-    body: `<main class="wrap" style="padding-top:28px;max-width:820px">
-  <div class="crumb"><a href="index.html">홈</a> › 제주 생활 정보</div>
-  <h1 style="font-size:28px;margin:6px 0 6px">제주 생활 정보 모음</h1>
-  <p style="color:var(--ink-3);margin:0 0 20px">제주이음 운영자가 정리한 생활 정보 ${OPS.length}편이에요.</p>
-  ${groups.map((g) => `<section style="margin:0 0 24px"><h2 style="font-size:18px;margin:0 0 8px">${esc(g)}</h2><ul class="dots">${OPS.filter((o) => o.board === g).map((o) => `<li><a href="info/${o.k}.html">${esc(o.title)}</a></li>`).join("")}</ul></section>`).join("")}
-</main>`
-  }));
-}
-
 /* ───────── sitemap.xml · robots.txt ───────── */
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
@@ -282,7 +273,7 @@ const urls = [
   ...GUIDES.map((g) => [`guide/${g.id}.html`, g.updated, "0.8"]),
   ...SCHOOL_HOUSES.map((h) => [`house/${h.id}.html`, SCHOOL_HOUSES_CHECKED, "0.7"]),
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
-  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["info/index.html", today, "0.7"],
+  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"],
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
   ...OPS.map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"])
 ];
@@ -297,7 +288,7 @@ ${urls.map(([u, d, pr]) => `  <url><loc>${esc(SITE + u)}</loc><lastmod>${/^\d{4}
   const items = [
     ...GUIDES.map((g) => ({ t: g.title, u: `guide/${g.id}.html`, d: cut(g.lead, 200), date: g.updated })),
     ...PROGRAMS.filter((p) => p.id).map((p) => ({ t: p.title || p.name, u: `program/${p.id}.html`, d: cut(p.summary || p.desc || p.who || "", 200), date: PROGRAMS_CHECKED })),
-    ...OPS.map((o) => ({ t: o.title, u: `info/${o.k}.html`, d: cut(o.content, 200), date: today }))
+    ...OPS.map((o) => ({ t: o.title, u: `info/${o.k}.html`, d: cut(o.content, 200), date: opDate(o) || today }))
   ].filter((x) => x.t);
   wr("rss.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
