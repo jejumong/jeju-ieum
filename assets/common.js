@@ -568,7 +568,8 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           ddGroup("사고팔기", [["중고사고팔기", "market.html"], ["제주상점", "shops.html"], ["특가공구", "deals.html"]]) +
           ddGroup("함께하기", [["동호회", "clubs.html"], ["축제정보", "festivals.html"], ["공모전", "contests.html"]]) },
     { id: "community", label: "동네 커뮤니티", href: "community.html",
-      dd: ddGroup("주제 게시판", boardLinks(["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙"])) +
+      dd: ddGroup("안내", [["공지사항", "community.html?board=공지"]].concat(boardLinks(["제주살이 기록"]))) +
+          ddGroup("주제 게시판", boardLinks(["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙"])) +
           ddGroup("지역 게시판", boardLinks(["제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"])) },
     { id: "contact", label: "문의·제보", href: "contact.html" }
   ];
