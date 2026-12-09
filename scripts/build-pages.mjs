@@ -263,7 +263,7 @@ const opBody = (c) => { let n = 0; return String(c || "").split(/\n{2,}/).map((p
   const p = (t) => (t.trim() ? `<p>${linkify(t.trim()).replace(/\n/g, "<br>")}</p>` : "");
   return m ? `<h2 id="sec${n++}">${esc(m[1].trim())}</h2>${p(m[2])}` : p(para);
 }).join(""); };
-const opToc = (c, OPK) => { const h = opHeads(c); return h.length >= 3 ? `<nav class="op-toc"><h4>목차</h4><ol>${h.map((t, i) => `<li><a href="info/${OPK}.html#sec${i}">${esc(t)}</a></li>`).join("")}</ol></nav>` : ""; };
+const opToc = (c, FILE) => { const h = opHeads(c); return h.length >= 3 ? `<nav class="op-toc"><h4>목차</h4><ol>${h.map((t, i) => `<li><a href="${FILE}#sec${i}">${esc(t)}</a></li>`).join("")}</ol></nav>` : ""; };
 const opDate = (o) => (/^\d{4}-\d{2}-\d{2}/.test(o.at || "") ? o.at.slice(0, 10) : "");
 const boardHref = (b) => "community.html?board=" + encodeURIComponent(b);
 for (const o of OPS) {
@@ -279,7 +279,7 @@ for (const o of OPS) {
   <article class="art">
     <header class="art-head"><div class="chips"><span class="chip region">${esc(o.board)}</span>${o.head ? `<span class="chip stage">${esc(o.head)}</span>` : ""}</div>
       <h1>${esc(o.title)}</h1><div class="art-meta"><span class="by">제주이음</span>${opDate(o) ? `<span>${opDate(o).replace(/-/g, ".")}</span>` : ""}</div></header>
-    ${opToc(o.content, o.k)}<div class="art-body">${opBody(o.content)}</div>
+    ${opToc(o.content, `info/${o.k}.html`)}<div class="art-body">${opBody(o.content)}</div>
   </article>
   <div class="callout" style="margin:24px 0"><span class="ci">💬</span><div><b>이 이야기, 더 나눠요</b><p>궁금한 점이나 다른 경험은 <a href="${boardHref(o.board)}">${esc(o.board)} 게시판</a>에 남겨 주세요.</p></div></div>
   ${rel.length ? `<section><h2 style="font-size:18px;margin:28px 0 10px">${esc(o.board)}의 다른 글</h2><ul class="dots">${rel.map((x) => `<li><a href="info/${x.k}.html">${esc(x.title)}</a></li>`).join("")}</ul></section>` : ""}
@@ -287,6 +287,41 @@ for (const o of OPS) {
 </main>`
   }));
 }
+/* ───────── 제주살이 기록 게시판 (운영자 전용) → note/<글id>.html ─────────
+   운영자가 사이트 글쓰기로 바로 쓴 글을 검색용 페이지로 만듦 (운영자 글 목록으로 올린 글은 info/ 쪽에서 처리하므로 뺌) */
+const NOTE_BOARD = "제주살이 기록";
+let NOTES = null;
+try { NOTES = ((await apiCall("post_list", { board: NOTE_BOARD })) || []).filter((q) => q && q.id && /^[0-9a-f-]{36}$/.test(q.id) && !q.hidden && !(q.extra && q.extra.op)); }
+catch (e) { console.log("제주살이 기록 글 확인 실패 — note 페이지는 지금 있는 것만 유지:", e.message); }
+{
+  const noteDir = path.join(ROOT, "note"); if (!fs.existsSync(noteDir)) fs.mkdirSync(noteDir);
+  const had = fs.readdirSync(noteDir).filter((x) => x.endsWith(".html"));
+  if (NOTES) {
+    const keep = new Set(NOTES.map((q) => q.id + ".html"));
+    for (const f of had) if (!keep.has(f)) fs.unlinkSync(path.join(noteDir, f));
+    for (const q of NOTES) {
+      const file = `note/${q.id}.html`, d = String(q.created_at || "").slice(0, 10), up = String(q.updated_at || q.created_at || "").slice(0, 10);
+      const desc = cut(q.content, 150), rel = NOTES.filter((x) => x.id !== q.id).slice(0, 6);
+      wr(file, page({
+        file, title: `${q.title} — 제주이음`, desc, active: "community",
+        jsonld: { "@context": "https://schema.org", "@type": "Article", headline: q.title, description: desc, inLanguage: "ko", ...(d ? { datePublished: d, dateModified: up || d } : {}),
+          author: { "@type": "Organization", name: "제주이음" }, publisher: { "@type": "Organization", name: "제주이음" }, mainEntityOfPage: SITE + file },
+        body: `<main class="wrap" style="padding-top:28px;max-width:820px">
+  <div class="crumb"><a href="index.html">홈</a> › <a href="community.html">동네 커뮤니티</a> › <a href="${boardHref(NOTE_BOARD)}">${esc(NOTE_BOARD)}</a></div>
+  <article class="art">
+    <header class="art-head"><div class="chips"><span class="chip region">${esc(NOTE_BOARD)}</span>${q.head ? `<span class="chip stage">${esc(q.head)}</span>` : ""}</div>
+      <h1>${esc(q.title)}</h1><div class="art-meta"><span class="by">제주이음</span>${d ? `<span>${d.replace(/-/g, ".")}</span>` : ""}</div></header>
+    ${opToc(q.content, file)}<div class="art-body">${opBody(q.content)}</div>
+  </article>
+  <div class="callout" style="margin:24px 0"><span class="ci">💬</span><div><b>이 이야기, 더 나눠요</b><p>궁금한 점이나 다른 경험은 <a href="view.html?id=${q.id}">이 글의 댓글</a>로 남겨 주세요.</p></div></div>
+  ${rel.length ? `<section><h2 style="font-size:18px;margin:28px 0 10px">${esc(NOTE_BOARD)}의 다른 글</h2><ul class="dots">${rel.map((x) => `<li><a href="note/${x.id}.html">${esc(x.title)}</a></li>`).join("")}</ul></section>` : ""}
+  <p style="margin:28px 0"><a class="btn ghost" href="${boardHref(NOTE_BOARD)}">← ${esc(NOTE_BOARD)} 게시판으로</a></p>
+</main>`
+      }));
+    }
+  } else NOTES = had.map((f) => ({ id: f.slice(0, -5), created_at: "" }));   // 서버에 못 닿으면 있던 페이지를 사이트맵에 그대로
+}
+
 /* ───────── sitemap.xml · robots.txt ───────── */
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
@@ -299,7 +334,8 @@ const urls = [
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
   ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"],
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
-  ...OPS.map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"])
+  ...OPS.map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"]),
+  ...NOTES.map((q) => [`note/${q.id}.html`, String(q.updated_at || q.created_at || "").slice(0, 10) || today, "0.8"])
 ];
 wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

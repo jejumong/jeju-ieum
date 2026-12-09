@@ -32,6 +32,9 @@
           <optgroup label="커뮤니티 — 주제">
             <option selected>자유게시판</option><option>질문하기</option><option>최신뉴스</option><option>생활정보</option><option>취미·여행</option><option>교육</option><option>건강웰빙</option>
           </optgroup>
+          <optgroup label="운영자 전용" id="ops-group">
+            <option>제주살이 기록</option>
+          </optgroup>
           <optgroup label="커뮤니티 — 지역">
             <option>제주북쪽</option><option>제주동쪽</option><option>제주서쪽</option><option>제주남쪽</option>
           </optgroup>
@@ -235,6 +238,8 @@ if (user && !canWrite()) {
   user = null;
 }
 
+/* 운영자 전용 게시판: 관리자·스텝이 아니면 목록에서 뺌 */
+if (user && ["admin", "staff"].indexOf(user.role) < 0) { var _og = document.getElementById("ops-group"); if (_og) _og.remove(); }
 /* 제한 게시판: 승인된 판매자만 고를 수 있음 (일반 회원은 선택 자체가 안 됨) */
 if (user) {
   var _lock = [];
@@ -419,6 +424,7 @@ function toggleExtra() {
     "동호회": ["운동·아웃도어", "문화·취미", "육아·가족", "봉사·마을", "공부·자기계발", "기타"],
     "자유게시판": ["선택 안 함", "자유", "일상", "인사", "후기", "나눔", "고민"],
     "질문하기": ["선택 안 함", "질문", "집·이사", "아이·학교", "병원·건강", "일·돈", "생활", "해결"],
+    "제주살이 기록": ["선택 안 함", "이주 준비", "생활 정보", "계절·날씨", "집·동네", "아이랑", "일·돈"],
     "최신뉴스": ["선택 안 함", "뉴스", "공고", "행정", "날씨·재난", "교통"],
     "생활정보": ["선택 안 함", "정보", "꿀팁", "행정", "쇼핑·택배", "집 관리", "후기"],
     "취미·여행": ["선택 안 함", "오름·숲길", "바다", "맛집·카페", "가볼 만한 곳", "취미", "정보", "후기"],

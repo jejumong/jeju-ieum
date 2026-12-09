@@ -30,6 +30,7 @@
     <aside class="side" id="side-nav">
       <h3>안내</h3>
       <a href="?board=공지">공지사항</a>
+      <a href="?board=제주살이 기록">제주살이 기록</a>
       <h3>주제 게시판</h3>
       <a href="?board=자유게시판">자유게시판</a>
       <a href="?board=질문하기">질문하기</a>
@@ -111,6 +112,13 @@ if (IS_NOTICE) {
   ["write-link", "write-link2"].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = "none"; });
   document.body.classList.remove("board-on");
   document.querySelectorAll("#side-nav a").forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "?board=공지"); });
+}
+/* 제주살이 기록: 운영자(관리자·스텝)만 글쓰기 — 회원은 읽고 댓글·좋아요만 */
+var OPS_BOARD = "제주살이 기록";
+if (board === OPS_BOARD) {
+  document.getElementById("board-desc").textContent = "운영자가 직접 살아 보며 정리하는 제주살이 기록이에요. 궁금한 점이나 경험은 댓글로 나눠 주세요.";
+  var _u = currentUser();
+  if (!_u || ["admin", "staff"].indexOf(_u.role) < 0) { ["write-link", "write-link2"].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = "none"; }); document.body.classList.remove("board-on"); }
 }
 if (q) {
   document.getElementById("board-title").textContent = "‘" + q + "’ 검색 결과";

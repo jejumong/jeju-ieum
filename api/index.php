@@ -99,7 +99,7 @@ function send_msg($from, $fromNick, $to, $body, $kind = 'dm', $ref = '') {
     '제주이음 · ' . $fromNick . '님의 쪽지', mb_substr($body, 0, 80), false);   // 쪽지는 쪽지함 숫자로만 — 알림함에는 안 남기고 휴대폰 푸시만
   return $id;
 }
-$BOARDS = ['동호회', '구인구직', '중고사고팔기', '부동산', '제주상점', '특가공구', '축제정보', '자유게시판', '질문하기', '최신뉴스', '생활정보', '취미·여행', '교육', '건강웰빙', '제주북쪽', '제주동쪽', '제주서쪽', '제주남쪽'];
+$BOARDS = ['동호회', '구인구직', '중고사고팔기', '부동산', '제주상점', '특가공구', '축제정보', '자유게시판', '질문하기', '최신뉴스', '생활정보', '취미·여행', '교육', '건강웰빙', '제주북쪽', '제주동쪽', '제주서쪽', '제주남쪽', '제주살이 기록'];
 
 if ($a !== 'hit' && $a !== 'hit_dur') { try { if (one("SELECT id FROM ji_scheduled WHERE status = 'wait' AND at <= NOW() LIMIT 1")) publish_due(); } catch (Throwable $e) {} }
 
@@ -377,7 +377,7 @@ case 'post_create': {
   $u = active($R); $b = str($R['board'] ?? '', 30);
   if (!in_array($b, $BOARDS, true)) fail('게시판 이름이 올바르지 않아요');
   if (isset(SELLER_BOARDS[$b]) && ($u['role'] ?? '') === SELLER_BOARDS[$b] && !seller_live($u['role'], $u['seller_until'] ?? null)) fail('입점 기간이 끝나 새 글을 올릴 수 없어요. 운영자에게 문의해 주세요.', 403);
-  if (!can_write_board($u, $b)) fail($b === '축제정보' ? '축제 정보는 운영자가 확인한 뒤 올려요. 축제 제보로 보내 주세요.' : '승인된 ' . ($b === '제주상점' ? '상점판매자' : '공구판매자') . '만 올릴 수 있어요', 403);
+  if (!can_write_board($u, $b)) fail($b === '제주살이 기록' ? '제주살이 기록 게시판은 운영자만 글을 쓸 수 있어요.' : ($b === '축제정보' ? '축제 정보는 운영자가 확인한 뒤 올려요. 축제 제보로 보내 주세요.' : '승인된 ' . ($b === '제주상점' ? '상점판매자' : '공구판매자') . '만 올릴 수 있어요'), 403);
   $title = str($R['title'] ?? '', 120); if ($title === '') fail('제목을 입력해 주세요.');
   if ($b === '부동산') {
     if ($u['role'] === 'realtor') {
@@ -425,7 +425,7 @@ case 'post_update': {
   } else $extra = $r['extra'];
   $board = $r['board'];   // 게시판 이동은 운영진만
   if (isset($R['board']) && $R['board'] !== $r['board']) {
-    $COMM = ['자유게시판', '질문하기', '최신뉴스', '생활정보', '취미·여행', '교육', '건강웰빙', '제주북쪽', '제주동쪽', '제주서쪽', '제주남쪽'];
+    $COMM = ['자유게시판', '질문하기', '최신뉴스', '생활정보', '취미·여행', '교육', '건강웰빙', '제주북쪽', '제주동쪽', '제주서쪽', '제주남쪽'];   // '제주살이 기록'은 운영진만 옮길 수 있음
     if (!is_mod($u) && !(in_array($r['board'], $COMM, true) && in_array($R['board'], $COMM, true))) fail('커뮤니티 글은 커뮤니티 게시판 안에서만 옮길 수 있어요', 403);
     if (!in_array($R['board'], $BOARDS, true)) fail('게시판 이름이 올바르지 않아요');
     $board = $R['board'];

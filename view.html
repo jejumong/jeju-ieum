@@ -153,9 +153,11 @@ function joinBlock(p){
 
 /* 운영자 글은 같은 내용의 검색용 페이지(info/키.html)를 대표 주소로 알려 줌 — 검색 점수가 한쪽에 모이게 */
 function opCanonical() {
-  var k = post && post.extra && post.extra.op;
-  if (!k || !/^[a-z0-9-]+$/.test(k) || document.querySelector('link[rel="canonical"]')) return;
-  var href = location.origin + "/info/" + k + ".html";
+  if (!post || document.querySelector('link[rel="canonical"]')) return;
+  var k = post.extra && post.extra.op, href;
+  if (k && /^[a-z0-9-]+$/.test(k)) href = location.origin + "/info/" + k + ".html";
+  else if (post.board === "제주살이 기록" && /^[0-9a-f-]{36}$/.test(post.id || "")) href = location.origin + "/note/" + post.id + ".html";   // 운영자 기록 게시판 → 검색용 페이지
+  else return;
   fetch(href, { method: "HEAD" }).then(function (r) { if (!r.ok || document.querySelector('link[rel="canonical"]')) return;
     var l = document.createElement("link"); l.rel = "canonical"; l.href = href; document.head.appendChild(l); }).catch(function () {});
 }
