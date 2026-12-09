@@ -1661,11 +1661,22 @@ if (SRV) {
           (function next(i){
             if (mode === "search" || i >= pick.length) return res();
             var p = pick[i]; if (onStep) onStep(i);
-            JIDB.call("post_create", { board: p.board, head: p.head || "", title: p.title, content: p.content, extra: extraOf(p) })
+            linksOf(p.content).then(function(lk){ var ex = extraOf(p); if (lk) ex.links = lk;
+              return JIDB.call("post_create", { board: p.board, head: p.head || "", title: p.title, content: p.content, extra: ex }); })
               .then(function(){ ok++; next(i + 1); }, function(e){ e.ok = ok; rej(e); });
           })(0);
         }).then(function(){ return setSeo(pick.map(function(p){ return { k: p.k, m: mode, p: p }; })); })
           .then(function(){ pick.forEach(function(p){ setDraft(p.k, null); }); return pick.length; });
+      }
+      /* 본문에서 주소만 있는 줄(바깥 사이트)의 미리보기(제목·사진)를 미리 받아 둠 — 글쓰기 화면에서 링크를 넣을 때와 같은 방식 */
+      function linksOf(text){
+        var urls = String(text || "").split("\n").map(function(l){ return l.trim(); })
+          .filter(function(t){ return /^https?:\/\/[^\s]+$/i.test(t) && !/^https?:\/\/(www\.)?jejuieum\.com/i.test(t); });
+        urls = urls.filter(function(u, i){ return urls.indexOf(u) === i; }).slice(0, 10);
+        if (!urls.length) return Promise.resolve(null);
+        var out = {};
+        return Promise.all(urls.map(function(u){ return JIDB.call("link_preview", { url: u }).then(function(r){ if (r) out[u] = r; }, function(){}); }))
+          .then(function(){ return Object.keys(out).length ? out : null; });
       }
       var DONE_MSG = { community: "커뮤니티에 올렸어요", search: "검색용 페이지로 등록했어요 (1시간 안에 만들어져요)", both: "커뮤니티에 올리고 검색용 페이지로 등록했어요" };
       function postOne(i){

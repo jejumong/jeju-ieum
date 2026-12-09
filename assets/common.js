@@ -277,8 +277,31 @@ function linkCardInner(url, info, loading) {
   return img + '<span class="lk-txt"><b>' + e(loading ? "링크 정보를 불러오는 중…" : (info.title || host || url)) + '</b>' +
     (info.desc ? '<small>' + e(info.desc) + '</small>' : '') + '<em>' + e(host || url) + '</em></span>';
 }
+/* 제주이음 안쪽 링크는 미리보기 정보를 직접 채움 (서버에서 읽어 오지 않아도 제목·그림이 보이게) */
+var SITE_LINKS = {
+  "rain.html": ["제주 비구름·태풍 지도", "제주 주변 비구름과 태풍을 지도에서 바로 확인해요"],
+  "tool.html?t=cal": ["제주 열두 달 달력", "1월부터 12월까지 축제·풍경·제철 먹거리를 날짜별로"],
+  "tool.html?t=tide": ["제주 물때 시간표", "오늘의 만조·간조 시간과 바다 물때를 확인해요"],
+  "tools.html": ["제주 생활도구", "물때·달력·비구름 지도 등 제주 생활에 필요한 도구 모음"],
+  "school.html": ["학교 연계·체류형 집", "제주 작은학교 마을 공동주택과 농어촌유학 정보"],
+  "stay.html": ["한달살기·이주 준비", "제주 한달살기와 이주 지원 프로그램 모음"],
+  "festivals.html": ["제주 축제정보", "지금 열리는 제주 축제와 행사"],
+  "guide/living-cost.html": ["제주 생활비, 육지와 무엇이 다를까", "제주살이 가이드"],
+  "guide/region.html": ["제주 동네 고르기 — 동·서·남·북", "제주살이 가이드"],
+  "guide/trial-stay.html": ["이주 전 한달살기, 여행처럼 하면 안 되는 이유", "제주살이 가이드"],
+  "guide/work-money.html": ["제주에서 일과 수입 만들기", "제주살이 가이드"],
+  "guide.html": ["제주살이 가이드", "상황별·주제별로 정리한 제주살이 안내"]
+};
+function siteLinkInfo(url) {
+  var m = String(url).match(/^https?:\/\/(?:www\.)?jejuieum\.com\/?(.*)$/i); if (!m) return null;
+  var path = m[1].replace(/#.*$/, ""), hit = SITE_LINKS[path];
+  var t = hit ? hit[0] : /^guide\//.test(path) ? "제주살이 가이드" : /^(info|note)\//.test(path) ? "제주이음 생활 정보" : "제주이음";
+  var d = hit ? hit[1] : "제주에 살고 싶은 사람들을 위한 생활 정보 채널";
+  return { url: url, title: t, desc: d, img: "https://jejuieum.com/assets/icons/icon-512.png", site: "jejuieum.com" };
+}
 function linkCardHtml(url, info) {
   var ext = !/^https?:\/\/(www\.)?jejuieum\.com/i.test(url);
+  if (!ext && (!info || !info.title || info.title === "jejuieum.com" || !info.img)) info = siteLinkInfo(url) || info;
   return '<a class="lk-card" href="' + url.replace(/"/g, "&quot;") + '"' + (ext ? ' target="_blank" rel="noopener nofollow ugc"' : '') + '>' + linkCardInner(url, info) + '</a>';
 }
 function contentHtml(text, links) {
