@@ -2521,3 +2521,28 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 /* 글 본문 소제목 (■ 로 시작하는 줄) */
 .pv-content .pv-h{display:block;margin:6px 0 2px;padding-left:12px;border-left:4px solid var(--sea);font-size:18px;font-weight:800;line-height:1.45;color:var(--ink)}
 .pv-content .pv-h:first-child{margin-top:0}
+
+/* ───── 제주 월별 날씨 (month/) ───── */
+.mw-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 8px}
+.mw-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--sh-1)}
+.mw-card h3{margin:0 0 6px;font-size:16px}.mw-card h3 small{font-size:12px;color:var(--ink-4);font-weight:600;margin-left:4px}
+.mw-big{font-size:38px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}.mw-big small{font-size:13px;color:var(--ink-4);font-weight:600;margin-left:6px}
+.mw-hl{display:flex;gap:12px;font-weight:700;font-size:14.5px;margin:2px 0 12px}.mw-hl .hi{color:#d1493f}.mw-hl .lo{color:#2f6fb0}
+.mw-card dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:0}
+.mw-card dl div{background:var(--bg-2);border-radius:10px;padding:8px 10px}.mw-card dt{font-size:12px;color:var(--ink-4)}.mw-card dd{margin:2px 0 0;font-weight:800;font-size:15px}
+.mw-note{font-size:13.5px;color:var(--ink-3);margin:8px 0 6px}
+.mw-evs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.mw-ev{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.mw-ev b{display:block;margin:6px 0 4px;font-size:15.5px}.mw-ev p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}.mw-ev small{display:block;margin-top:6px;color:var(--ink-4);font-size:12.5px}
+.mw-nav{display:flex;justify-content:space-between;gap:8px;margin:28px 0 12px}.mw-nav a{flex:1;text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--ink-2);background:#fff}
+.mw-nav a:hover{border-color:var(--sea);color:var(--sea-700)}
+.mw-months{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.mw-months a{padding:6px 12px;border-radius:999px;background:var(--bg-2);font-size:13.5px;font-weight:700;color:var(--ink-3)}
+.mw-months a.on,.mw-months a:hover{background:var(--sea);color:#fff}
+.mw-more{background:var(--bg-2);border-radius:var(--r-lg);padding:16px 18px;margin:0 0 18px}.mw-more h4{margin:0 0 10px;font-size:14px}
+.mw-more div{display:flex;flex-wrap:wrap;gap:8px}.mw-more a{padding:8px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink-2)}
+.mw-more a:hover{border-color:var(--sea);color:var(--sea-700)}
+.mw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.mw-tile{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.mw-tile:hover{border-color:var(--sea);box-shadow:var(--sh-1)}.mw-tile b{font-size:15px}.mw-tile .t{font-size:24px;font-weight:800}.mw-tile .r{font-size:12.5px;color:var(--ink-3)}
+.mw-tile em{font-style:normal;font-size:12.5px;color:var(--sea-700);font-weight:700;margin-top:6px;line-height:1.4}
+@media (max-width:680px){.mw-stats,.mw-evs{grid-template-columns:1fr}.mw-grid{grid-template-columns:1fr 1fr}.mw-big{font-size:32px}.mw-nav a{font-size:13.5px;padding:10px 6px}}

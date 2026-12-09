@@ -24,11 +24,12 @@ const VERIFY = { naver: "3b73622b436e93a4e1a921eb9892866ec26c3c9a", google: "mo-
 /* 데이터 파일을 브라우저처럼 읽기 */
 const ctx = { console };
 vm.createContext(ctx);
-for (const f of ["assets/guide-data.js", "assets/programs-data.js", "assets/school-housing-data.js"]) {
+for (const f of ["assets/guide-data.js", "assets/programs-data.js", "assets/school-housing-data.js", "assets/month-data.js"]) {
   vm.runInContext(rd(f).replace(/^(\s*)(const|let) /gm, "$1var "), ctx, { filename: f });
 }
 const { GUIDES, GUIDE_PATH, GUIDE_STAGES, PROGRAMS, PROGRAM_STATUS, PROGRAMS_CHECKED,
-        SCHOOL_HOUSES, SCHOOL_HOUSE_STATUS, SCHOOL_HOUSE_SOURCES, SCHOOL_HOUSES_CHECKED } = ctx;
+        SCHOOL_HOUSES, SCHOOL_HOUSE_STATUS, SCHOOL_HOUSE_SOURCES, SCHOOL_HOUSES_CHECKED,
+        MONTHS, MONTH_WX_SRC, MONTH_WX_CHECKED } = ctx;
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = (s) => String(s || "").replace(/<[^>]+>/g, "");
@@ -287,6 +288,73 @@ for (const o of OPS) {
 </main>`
   }));
 }
+/* ───────── 월별 날씨 (month/<slug>.html, month/index.html) ─────────
+   날씨는 assets/month-data.js, 축제·풍경·먹거리는 calendar/index.html 의 E 목록(해마다 열리는 것만) */
+const CAL_E = (() => { try { const m = rd("calendar/index.html").match(/const E=(\[[\s\S]*?\n\]);/); return m ? vm.runInNewContext(m[1]) : []; } catch (e) { console.log("달력 행사 읽기 실패:", e.message); return []; } })();
+const CAL_CATS = { spot: "명소 적기", fest: "축제·행사", village: "마을 행사", view: "풍경·꽃", food: "제철 먹거리", tip: "여행 팁" };
+const inMonth = (e, m) => (e[0] <= e[2] ? m >= e[0] && m <= e[2] : m >= e[0] || m <= e[2]);
+const monthFile = (o) => `month/${o.slug}.html`;
+const deg = (v) => v.toFixed(1) + "℃";
+const STAY_LINKS = [["guide/stay-week.html", "제주 일주일 살기"], ["guide/stay-twoweeks.html", "제주 보름살기"], ["guide/stay-month.html", "제주 한달살기"], ["guide/stay-year.html", "제주 1년살기"], ["cost.html", "한달살기 비용 계산기"]];
+for (const o of MONTHS) {
+  const m = o.m, file = monthFile(o), J = o.jeju, G = o.sgp;
+  const evs = CAL_E.filter((e) => !e[8] && inMonth(e, m)).sort((a, b) => (a[4] === b[4] ? 0 : a[4] < b[4] ? -1 : 1));
+  const prev = MONTHS[(m + 10) % 12], next = MONTHS[m % 12];
+  const title = `제주 ${m}월 날씨 · 옷차림 — ${o.one}`;
+  const desc = cut(`제주 ${m}월 날씨: 제주시 평균 ${deg(J[1])}(최고 ${deg(J[0])}·최저 ${deg(J[2])}), 강수량 ${J[3]}mm, 비 온 날 ${J[4]}일. 서귀포 평균 ${deg(G[1])}. ${m}월 옷차림, 생활 팁, 축제와 물때까지 정리했어요.`, 155);
+  const evHtml = evs.length ? `<div class="mw-evs">${evs.map((e) => `<div class="mw-ev"><span class="chip">${esc(CAL_CATS[e[4]] || "")}</span><b>${esc(e[5])}</b><p>${esc(e[6])}</p>${e[7] ? `<small>📍 ${esc(e[7])}</small>` : ""}</div>`).join("")}</div>`
+    : `<p>이달에 해마다 열리는 행사 정보는 열두 달 달력에서 날짜별로 확인해 주세요.</p>`;
+  wr(file, page({
+    file, title: `${title} — 제주이음`, desc, active: "tools",
+    jsonld: { "@context": "https://schema.org", "@type": "Article", headline: title, description: desc, dateModified: MONTH_WX_CHECKED, inLanguage: "ko",
+      author: { "@type": "Organization", name: "제주이음" }, publisher: { "@type": "Organization", name: "제주이음" }, mainEntityOfPage: SITE + file },
+    body: `<main class="wrap mw" style="padding-top:28px;max-width:900px">
+  <div class="crumb"><a href="index.html">홈</a> › <a href="tools.html">생활도구</a> › <a href="month/index.html">제주 월별 날씨</a> › ${m}월</div>
+  <header class="art-head"><h1>제주 ${m}월 날씨</h1><p class="lead">${esc(o.one)}</p>
+  <div class="art-meta"><span class="by">제주이음</span><span>기상청 기후평년값(1991~2020) 기준</span></div></header>
+  <div class="mw-stats">
+    <div class="mw-card"><h3>제주시 <small>북쪽</small></h3><div class="mw-big">${deg(J[1])}<small>평균</small></div><div class="mw-hl"><span class="hi">최고 ${deg(J[0])}</span><span class="lo">최저 ${deg(J[2])}</span></div>
+      <dl><div><dt>강수량</dt><dd>${J[3]}mm</dd></div><div><dt>비 온 날</dt><dd>${J[4]}일</dd></div><div><dt>습도</dt><dd>${o.hum}%</dd></div><div><dt>햇빛</dt><dd>${o.sun}시간</dd></div>${o.snow ? `<div><dt>눈 온 날</dt><dd>${o.snow}일</dd></div>` : ""}</dl></div>
+    <div class="mw-card"><h3>서귀포 <small>남쪽</small></h3><div class="mw-big">${deg(G[1])}<small>평균</small></div><div class="mw-hl"><span class="hi">최고 ${deg(G[0])}</span><span class="lo">최저 ${deg(G[2])}</span></div>
+      <dl><div><dt>강수량</dt><dd>${G[3]}mm</dd></div><div><dt>비 온 날</dt><dd>${G[4]}일</dd></div></dl></div>
+  </div>
+  <p class="mw-note">30년 동안의 평균값이에요. 그해 날씨는 다를 수 있으니, 여행·이사 직전에는 <a href="rain.html">제주 비구름·태풍 지도</a>로 예보를 꼭 확인하세요.</p>
+  <div class="art-body">
+    <h2>${m}월 옷차림</h2><ul class="dots">${o.wear.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    <h2>${m}월 제주 날씨, 이렇게 느껴져요</h2>${o.feel.map((t) => `<p>${esc(t)}</p>`).join("")}
+    <h2>${m}월 제주 생활 · 여행 팁</h2><ul class="dots">${o.life.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    <h2>${m}월 축제 · 풍경 · 제철 먹거리</h2>${evHtml}
+    <p><a class="btn soft" href="tool.html?t=cal">📅 제주 열두 달 달력에서 날짜별로 보기</a></p>
+    <h2>${m}월 물때와 바다</h2><p>${esc(o.tide)}</p>
+    <p><a class="btn soft" href="tool.html?t=tide">🌊 오늘의 물때 시간표 보기</a></p>
+  </div>
+  <nav class="mw-nav"><a href="${monthFile(prev)}">‹ ${prev.m}월 날씨</a><a href="month/index.html">열두 달 한눈에</a><a href="${monthFile(next)}">${next.m}월 날씨 ›</a></nav>
+  <div class="mw-months">${MONTHS.map((x) => `<a href="${monthFile(x)}"${x.m === m ? ' class="on"' : ""}>${x.m}월</a>`).join("")}</div>
+  <section class="mw-more"><h4>제주에서 살아 보기</h4><div>${STAY_LINKS.map((l) => `<a href="${l[0]}">${esc(l[1])}</a>`).join("")}</div></section>
+  <div class="src-box"><h4>출처 · 참고</h4><ul>${MONTH_WX_SRC.map((x) => `<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join("")}<li>축제·풍경 정보: 제주이음 열두 달 달력 (해마다 열리는 행사만, 날짜는 해마다 달라질 수 있어요)</li></ul></div>
+</main>`
+  }));
+}
+{
+  const file = "month/index.html";
+  const title = "제주 월별 날씨 — 1월부터 12월까지 기온·비·옷차림 한눈에";
+  const desc = "제주 1월~12월 날씨를 한눈에. 제주시·서귀포 월평균 기온과 최고·최저, 강수량, 비 온 날을 기상청 평년값으로 정리하고 달마다 옷차림·축제·물때를 안내해요.";
+  wr(file, page({
+    file, title: `${title} — 제주이음`, desc, active: "tools", ogType: "website",
+    jsonld: { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: desc, inLanguage: "ko", url: SITE + file },
+    body: `<main class="wrap mw" style="padding-top:28px;max-width:900px">
+  <div class="crumb"><a href="index.html">홈</a> › <a href="tools.html">생활도구</a> › 제주 월별 날씨</div>
+  <header class="art-head"><h1>제주 월별 날씨</h1><p class="lead">1월부터 12월까지, 제주시와 서귀포의 평균 날씨를 한눈에 비교해 보세요. 달을 누르면 옷차림·생활 팁·축제·물때까지 볼 수 있어요.</p>
+  <div class="art-meta"><span class="by">제주이음</span><span>기상청 기후평년값(1991~2020) 기준</span></div></header>
+  <div class="mw-grid">${MONTHS.map((x) => `<a class="mw-tile" href="${monthFile(x)}"><b>${x.m}월</b><span class="t">${deg(x.jeju[1])}</span><span class="r">최고 ${x.jeju[0]}° · 최저 ${x.jeju[2]}°</span><span class="r">비 ${x.jeju[4]}일 · ${x.jeju[3]}mm</span><em>${esc(x.one.split(" — ")[0])}</em></a>`).join("")}</div>
+  <div class="tbl-scroll"><table class="cmp"><thead><tr><th>달</th><th>제주시 평균</th><th>제주시 최고/최저</th><th>제주시 강수·비 온 날</th><th>서귀포 평균</th><th>서귀포 강수</th></tr></thead><tbody>${MONTHS.map((x) => `<tr><th><a href="${monthFile(x)}">${x.m}월</a></th><td>${deg(x.jeju[1])}</td><td>${x.jeju[0]}° / ${x.jeju[2]}°</td><td>${x.jeju[3]}mm · ${x.jeju[4]}일</td><td>${deg(x.sgp[1])}</td><td>${x.sgp[3]}mm</td></tr>`).join("")}</tbody></table></div>
+  <p class="mw-note">제주시는 겨울에 바람이 세고 흐린 날이 많고, 서귀포는 한라산이 북서풍을 막아 겨울이 조금 더 따뜻해요. 대신 봄·여름에는 서귀포에 비가 훨씬 많이 내립니다.</p>
+  <section class="mw-more"><h4>제주에서 살아 보기</h4><div>${STAY_LINKS.map((l) => `<a href="${l[0]}">${esc(l[1])}</a>`).join("")}</div></section>
+  <div class="src-box"><h4>출처 · 참고</h4><ul>${MONTH_WX_SRC.map((x) => `<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join("")}</ul></div>
+</main>`
+  }));
+}
+
 /* ───────── sitemap.xml · robots.txt ───────── */
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
@@ -297,7 +365,8 @@ const urls = [
   ...GUIDES.map((g) => [`guide/${g.id}.html`, g.updated, "0.8"]),
   ...SCHOOL_HOUSES.map((h) => [`house/${h.id}.html`, SCHOOL_HOUSES_CHECKED, "0.7"]),
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
-  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"],
+  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["cost.html", today, "0.8"],
+  ["month/index.html", MONTH_WX_CHECKED, "0.8"], ...MONTHS.map((o) => [monthFile(o), MONTH_WX_CHECKED, "0.8"]),
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
   ...OPS.map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"])
 ];
