@@ -295,7 +295,7 @@ const CAL_CATS = { spot: "명소 적기", fest: "축제·행사", village: "마�
 const inMonth = (e, m) => (e[0] <= e[2] ? m >= e[0] && m <= e[2] : m >= e[0] || m <= e[2]);
 const monthFile = (o) => `month/${o.slug}.html`;
 const deg = (v) => v.toFixed(1) + "℃";
-const STAY_LINKS = [["guide/stay-week.html", "제주 일주일 살기"], ["guide/stay-twoweeks.html", "제주 보름살기"], ["guide/stay-month.html", "제주 한달살기"], ["guide/stay-year.html", "제주 1년살기"], ["cost.html", "한달살기 비용 계산기"]];
+const STAY_LINKS = [["guide/stay-week.html", "제주 일주일 살기"], ["guide/stay-twoweeks.html", "제주 보름살기"], ["guide/stay-month.html", "제주 한달살기"], ["guide/stay-year.html", "제주 1년살기"], ["guide/living-cost.html", "제주 생활비"]];
 for (const o of MONTHS) {
   const m = o.m, file = monthFile(o), J = o.jeju, G = o.sgp;
   const evs = CAL_E.filter((e) => !e[8] && inMonth(e, m)).sort((a, b) => (a[4] === b[4] ? 0 : a[4] < b[4] ? -1 : 1));
@@ -365,7 +365,7 @@ const urls = [
   ...GUIDES.map((g) => [`guide/${g.id}.html`, g.updated, "0.8"]),
   ...SCHOOL_HOUSES.map((h) => [`house/${h.id}.html`, SCHOOL_HOUSES_CHECKED, "0.7"]),
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
-  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["cost.html", today, "0.8"],
+  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"],
   ["month/index.html", MONTH_WX_CHECKED, "0.8"], ...MONTHS.map((o) => [monthFile(o), MONTH_WX_CHECKED, "0.8"]),
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
   ...OPS.map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"])
