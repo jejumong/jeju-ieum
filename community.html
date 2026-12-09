@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261209a">
+<link rel="stylesheet" href="assets/style.css?v=20261209b">
 </head>
 <body data-active="community">
 
@@ -74,15 +74,15 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261209a"></script>
-<script src="assets/db.js?v=20261209a"></script>
-<script src="assets/notify.js?v=20261209a"></script>
-<script src="assets/seed-trade.js?v=20261209a"></script>
-<script src="assets/seed-extra.js?v=20261209a"></script>
-<script src="assets/festivals-data.js?v=20261209a"></script>
-<script src="assets/seed-new.js?v=20261209a"></script>
-<script src="assets/seed-comments.js?v=20261209a"></script>
-<script src="assets/admin-data.js?v=20261209a"></script>
+<script src="assets/common.js?v=20261209b"></script>
+<script src="assets/db.js?v=20261209b"></script>
+<script src="assets/notify.js?v=20261209b"></script>
+<script src="assets/seed-trade.js?v=20261209b"></script>
+<script src="assets/seed-extra.js?v=20261209b"></script>
+<script src="assets/festivals-data.js?v=20261209b"></script>
+<script src="assets/seed-new.js?v=20261209b"></script>
+<script src="assets/seed-comments.js?v=20261209b"></script>
+<script src="assets/admin-data.js?v=20261209b"></script>
 <script>
 var params = new URLSearchParams(location.search);
 var board = params.get("board");
@@ -116,7 +116,8 @@ if (IS_NOTICE) {
 /* 제주살이 기록: 운영자(관리자·스텝)만 글쓰기 — 회원은 읽고 댓글·좋아요만 */
 var OPS_BOARD = "제주살이 기록";
 if (board === OPS_BOARD) {
-  document.getElementById("board-desc").textContent = "운영자가 직접 살아 보며 정리하는 제주살이 기록이에요. 궁금한 점이나 경험은 댓글로 나눠 주세요.";
+  document.getElementById("board-desc").innerHTML = "운영자가 직접 살아 보며 정리하는 제주살이 기록이에요. 궁금한 점이나 경험은 댓글로 나눠 주세요." +
+    '<small style="display:block;margin-top:4px;font-size:12.5px;color:var(--ink-4)">🔒 이 게시판은 운영자만 글을 쓸 수 있어요. 회원은 댓글과 좋아요로 함께할 수 있습니다.</small>';
   var _u = currentUser();
   if (!_u || ["admin", "staff"].indexOf(_u.role) < 0) { ["write-link", "write-link2"].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = "none"; }); document.body.classList.remove("board-on"); }
 }
