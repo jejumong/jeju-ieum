@@ -581,7 +581,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           ddCard("compass", "상황별로 보기", "guide.html?view=stage", "지금 내 상황에 맞는 글", ["이주 고민 중", "한달살기 준비", "막 이사 왔어요", "제주 사는 도민"]) +
           ddCard("book", "주제별로 보기", "guide.html?view=topic", "궁금한 주제로 골라 읽기", ["동네 고르기", "계절 생활", "집·생활", "아이랑 제주", "일·돈", "마을·관계"]) +
           ddCard("tool", "생활도구", "tools.html", "매일 쓰는 제주 생활 도구", ["열두 달 달력", "내 근처 찾기", "물때 시간표", "오일장 달력", "비구름·태풍 지도"]) +
-        '</div>' },
+        '</div><a class="dd-survey" href="survey.html"><span>📝</span><b>제주 사는 분들께 — 한 달 생활비 설문</b><small>3분 · 모인 답은 \'제주 실제 생활비\'로 공개해요</small><em>참여하기 ›</em></a>' },
     { id: "stay", label: "한달살기·이주", href: "stay.html" },
     { id: "school", label: "학교 연계 집", href: "school.html" },
     { id: "realestate", label: "부동산", href: "realestate.html",

@@ -33,6 +33,7 @@
 <div class="art-meta"><span class="by">제주이음</span><span class="upd">✓ 2026.11.19 내용 확인</span><span>6분 읽기</span></div></header>
 <div class="art-sum"><h4>3줄 요약</h4><ul><li>마을 청소·행사에 꾸준히 얼굴을 비추는 것이 가장 빠른 길</li><li>마을 규칙(공동 작업, 회비, 쓰레기, 주차)을 먼저 묻고 따르기</li><li>'삼춘' 같은 제주말 몇 마디가 거리를 좁혀 줌 — 외로움이 길면 혼자 버티지 않기</li></ul></div>
 <div class="art-body"><h2 id="sec0">괸당 문화 이해하기</h2><p>괸당은 친척·인척을 뜻하는 제주말로, 마을 안의 깊은 연결망을 말합니다. 새로 온 사람에게는 정보가 늦게 닿고 '아는 사람끼리' 움직이는 것처럼 보일 수 있어요. 그래도 한번 신뢰가 생기면 그 연결망이 큰 힘이 됩니다.</p><h2 id="sec1">알아 두면 좋은 제주말</h2><p>처음부터 제주말을 쓸 필요는 없습니다. 어르신을 '삼춘'이라고 불러 드리는 것만으로도 분위기가 많이 달라져요.</p><div class="tbl-scroll"><table class="cmp two"><thead><tr><th>제주말</th><th>뜻</th></tr></thead><tbody><tr><th>삼춘</th><td>동네 어른을 친근하게 부르는 말 (남녀 모두)</td></tr><tr><th>혼저 옵서예</th><td>어서 오세요</td></tr><tr><th>고맙수다</th><td>고맙습니다</td></tr><tr><th>수눌음</th><td>이웃끼리 일손을 나누는 제주식 품앗이</td></tr><tr><th>괸당</th><td>친척·인척, 마을 안의 연결망</td></tr></tbody></table></div><h2 id="sec2">도움이 되는 방법</h2><ul class="dots"><li>마을 청소·부녀회·청년회 행사에 <b>꾸준히</b> 참여</li><li>명절·경조사 소식이 오면 작게라도 마음 표시</li><li>농사 일을 배우겠다고 먼저 묻기 — 어르신들이 좋아하십니다</li><li>마을 일에 의견을 낼 땐 1년 정도는 듣는 쪽으로</li><li>마을마다 회비나 공동 작업 규칙이 다르니 이장님께 먼저 물어보기</li></ul><h2 id="sec3">갈등이 생겼을 때</h2><p>주차, 소음, 밭 경계, 쓰레기처럼 작은 일에서 갈등이 시작되는 경우가 많습니다. 바로 맞서기보다 이장님이나 오래 산 이웃에게 먼저 상의하면 풀리는 경우가 많아요.</p><h2 id="sec4">외로움이 길어질 때</h2><p>이주 초기 고립감은 흔한 일입니다. 가족 모두가 같은 속도로 적응하지 않는다는 점도 기억해 주세요. 동호회·도서관 프로그램·커뮤니티 모임이 도움이 되고, 마음이 오래 무거우면 정신건강상담전화(1577-0199)처럼 전문가와 이야기할 수 있는 곳도 있어요.</p><div class="callout"><span class="ci">💡</span><div><b>운영자 메모</b><p>마을살이 경험이 있다면 커뮤니티 자유게시판에 나눠 주세요. 먼저 온 사람의 이야기가 새로 오는 분께 가장 큰 도움이 됩니다.</p></div></div></div>
+    
 <div class="src-box"><h4>출처 · 참고</h4><ul><li><a href="https://bravo.etoday.co.kr/view/atc_view/17239">브라보마이라이프 — 귀촌 정착의 어려움</a></li><li><a href="clubs.html">제주이음 동호회 게시판</a></li></ul></div></article>
     <aside class="art-side" id="art-side"></aside>
   </div>
@@ -99,7 +100,9 @@
     '<div class="art-sum"><h4>3줄 요약</h4><ul>' + g.summary.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div>' +
     '<div class="art-body">' + body +
       (g.tip ? '<div class="callout"><span class="ci">💡</span><div><b>운영자 메모</b><p>' + esc(g.tip) + '</p></div></div>' : '') +
-    '</div>' + pathNext +
+    '</div>' +
+    (g.id === "living-cost" ? '<a class="sv-banner" href="survey.html" style="margin:22px 0 0"><span class="sb-ico">📝</span><div><b>여러분의 한 달 생활비를 알려 주세요</b><p>제주 사는 분들의 실제 생활비를 모아 이 글보다 더 정확한 \'제주 실제 생활비\'로 공개할게요.</p></div><em>설문 참여하기 ›</em></a>' : '') +
+    pathNext +
     '<div class="src-box"><h4>출처 · 참고</h4><ul>' + (g.sources||[]).map(function(s){
         var ext = /^https?:/.test(s[1]);
         return '<li><a href="' + s[1] + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(s[0]) + '</a></li>';

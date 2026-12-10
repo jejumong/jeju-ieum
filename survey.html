@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>제주살이 한 달 생활비 설문 — 제주이음</title>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="제주이음"><meta property="og:title" content="제주살이 한 달 생활비 설문 — 제주이음"><meta property="og:description" content="제주에 사는 사람들이 직접 알려 주는 한 달 생활비. 주거·난방·식비·자동차 등 항목별로 적어 주시면 모인 답을 정리해 '제주 실제 생활비' 결과로 공개합니다."><meta property="og:url" content="https://jejuieum.com/survey.html"><meta property="og:image" content="https://jejuieum.com/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://jejuieum.com/survey.html"><!--/og-->
 <meta name="description" content="제주에 사는 사람들이 직접 알려 주는 한 달 생활비. 주거·난방·식비·자동차 등 항목별로 적어 주시면 모인 답을 정리해 '제주 실제 생활비' 결과로 공개합니다.">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -59,8 +60,24 @@
 .sv-bar .g{height:9px;border-radius:99px;background:var(--bg-2)}
 .sv-lock{margin-top:12px;padding:14px 16px;border-radius:12px;background:#fff8ee;border:1px solid #f3dfc3;font-size:13.5px;color:#8a5a1a;line-height:1.6}
 .sv-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#ffe9cc;color:#a85a00;font-size:12px;font-weight:800;margin-bottom:8px}
+.sv-steps{display:flex;gap:6px}.sv-steps span{flex:1;text-align:center;padding:9px 4px;border-radius:10px;background:var(--bg-2);font-size:13.5px;font-weight:700;color:var(--ink-4)}
+.sv-steps span.on{background:var(--sea);color:#fff}.sv-steps span.done{background:#eef6ff;color:var(--sea-700)}
+.sv-nav{display:flex;gap:8px}.sv-prev{flex:0 0 110px;height:54px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--ink-3);cursor:pointer}
+.sv-sec[hidden]{display:none}.sv-mini{display:none}
 @media (max-width:900px){.sv-wrap{grid-template-columns:1fr}.sv-side{position:static}.sv-rgrid{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.sv-two{grid-template-columns:1fr}.sv-it{grid-template-columns:1fr 120px}.sv-sec{padding:16px}.sv-rgrid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .sv-side{display:none}.sv-mini{display:block;margin:0 0 4px;font-size:12.5px;color:var(--ink-3);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;order:-1}
+  .sv-wrap{display:flex;flex-direction:column;gap:12px}
+  .sv-sec{padding:14px 14px}.sv-sec .hint{font-size:12.5px;margin-bottom:10px}.sv-q{margin-bottom:10px}.sv-q > b{font-size:13.5px;margin-bottom:5px}
+  .sv-chips{gap:5px}.sv-chips span{padding:6px 10px;font-size:13px}
+  .sv-two{gap:8px}.sv-num input{padding:8px 10px;font-size:16px}
+  .sv-items{grid-template-columns:1fr 1fr;gap:8px}.sv-it{grid-template-columns:1fr;gap:4px;padding:0;border:0}
+  .sv-it b{font-size:13px}.sv-it small{display:none}.sv-it .jeju{display:none}
+  .sv-total{padding:11px 14px}.sv-total b{font-size:20px}
+  .sv-res{margin-top:22px}.sv-res .lead{font-size:13px}.sv-rgrid{grid-template-columns:1fr;gap:8px}.sv-rc{padding:12px}.sv-rc b{font-size:16px}
+  .sv-bars,.sv-lock,.sv-rc:not(:first-child){display:none}
+  .page-head h1{font-size:22px}
+}
 </style>
 </head>
 <body data-active="guide">
@@ -77,7 +94,8 @@
 <main class="wrap">
   <div class="sv-wrap">
     <form class="sv-form" id="sv" onsubmit="return false">
-      <section class="sv-sec">
+      <div class="sv-steps" id="steps"><span class="on">1 우리 집</span><span>2 생활비</span><span>3 한마디</span></div>
+      <section class="sv-sec" data-step="1">
         <h2><span class="n">1</span>우리 집은 이래요</h2>
         <p class="hint">같은 제주라도 가족 수와 동네, 집 형태에 따라 생활비가 크게 달라서 꼭 필요한 정보만 여쭤봐요.</p>
         <div class="sv-q"><b>함께 사는 사람</b>
@@ -97,7 +115,7 @@
         </div>
       </section>
 
-      <section class="sv-sec">
+      <section class="sv-sec" data-step="2" hidden>
         <h2><span class="n">2</span>한 달에 이만큼 써요</h2>
         <p class="hint">정확하지 않아도 괜찮아요. 대략 <b>만 원 단위</b>로 적어 주세요. 모르는 칸은 비워 두셔도 됩니다.</p>
         <div class="sv-seg" id="mode"><button type="button" data-v="items" class="on">항목별로 적기 (추천)</button><button type="button" data-v="total">총액만 적기</button></div>
@@ -111,16 +129,17 @@
         </div>
       </section>
 
-      <section class="sv-sec">
+      <section class="sv-sec" data-step="3" hidden>
         <h2><span class="n">3</span>한마디 남겨 주세요 <small style="font-weight:600;color:var(--ink-4);font-size:13px">(선택)</small></h2>
         <p class="hint">육지와 비교해 가장 많이 들거나 오히려 덜 드는 것, 아끼는 나만의 방법 등 무엇이든 좋아요. 좋은 이야기는 결과 페이지에 이름 없이 소개될 수 있어요.</p>
         <textarea placeholder="예: 겨울 등유값이 생각보다 많이 들어서 거실에만 난방을 해요."></textarea>
       </section>
 
-      <button type="button" class="sv-submit" id="go">설문 보내기</button>
+      <div class="sv-nav"><button type="button" class="sv-prev" id="prev" hidden>‹ 이전</button><button type="button" class="sv-submit" id="go">다음 ›</button></div>
       <p class="hint" style="text-align:center;margin:0">시안 화면이라 아직 저장되지 않아요.</p>
     </form>
 
+    <p class="sv-mini">📊 지금까지 <b>0</b>/30명 · 🔒 이름·연락처는 묻지 않아요 · 30명이 모이면 결과 공개</p>
     <aside class="sv-side">
       <div class="sv-card">
         <h3>📊 지금까지 모인 답</h3>
@@ -175,6 +194,14 @@
       '<div class="sv-num"><input type="number" min="0" inputmode="numeric" data-i="' + i + '" aria-label="' + it[0].slice(2) + ' 금액"><span>만 원</span></div></div>'; }).join("");
   function sum(){ var t = 0; box.querySelectorAll("input").forEach(function(x){ t += +x.value || 0; }); document.getElementById("tot").textContent = t.toLocaleString("ko-KR") + "만 원"; }
   box.addEventListener("input", sum);
+  /* 3단계로 나눠 한 화면씩 — 휴대폰에서 세로로 너무 길지 않게 */
+  var step = 1, go = document.getElementById("go"), prev = document.getElementById("prev");
+  function show(){ document.querySelectorAll("[data-step]").forEach(function(x){ x.hidden = +x.dataset.step !== step; });
+    [].forEach.call(document.getElementById("steps").children, function(x, i){ x.className = i + 1 === step ? "on" : i + 1 < step ? "done" : ""; });
+    prev.hidden = step === 1; go.textContent = step === 3 ? "설문 보내기" : "다음 ›";
+    var t = document.getElementById("steps").getBoundingClientRect().top + scrollY - 90; if (scrollY > t) scrollTo(0, t); }
+  go.onclick = function(){ if (step < 3) { step++; show(); } };
+  prev.onclick = function(){ if (step > 1) { step--; show(); } };
   document.getElementById("mode").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return;
     [].forEach.call(this.children, function(x){ x.classList.toggle("on", x === b); });
     document.getElementById("itemsBox").hidden = b.dataset.v !== "items"; document.getElementById("totalBox").hidden = b.dataset.v !== "total"; });

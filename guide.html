@@ -100,7 +100,8 @@
         '<div class="gh-btns">' + CATS.map(function(c){ return '<a href="' + catUrl(c[0]) + '"><span>' + I(c[1]) + '</span><b>' + esc(c[0]) + '</b><small>' + nCat(c[0]) + '편</small></a>'; }).join("") + '</div></section>' +
       '<section class="gh-panel tool"><a class="gh-head" href="tools.html"><span class="gh-ico">' + I("tool", 24) + '</span><div><h2>생활도구</h2><p>매일 쓰는 제주 생활 도구</p></div><em>›</em></a>' +
         '<div class="gh-btns">' + TOOLS.map(function(t){ return '<a href="' + t[2] + '"><span>' + I(t[0]) + '</span><b>' + esc(t[1]) + '</b></a>'; }).join("") + '</div></section>' +
-    '</div>';
+    '</div>' +
+    '<a class="sv-banner" href="survey.html"><span class="sb-ico">📝</span><div><b>제주살이, 한 달 기본 생활비는 얼마나 드나요?</b><p>제주에 사는 분들의 실제 생활비를 모아 공개해요. 이름·연락처 없이 3분이면 끝나요.</p></div><em>설문 참여하기 ›</em></a>';
     strip.style.display = "none";
     document.querySelector(".gd-top p").textContent = "상황이나 주제로 골라 읽고, 생활도구도 바로 써 보세요.";
   } else if (view === "stage" || view === "topic") {
