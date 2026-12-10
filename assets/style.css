@@ -2536,3 +2536,4 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .sv-banner em{position:relative;z-index:1;font-style:normal;font-weight:800;color:#c45a00;background:#fff;padding:13px 22px;border-radius:999px;font-size:16px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .sv-banner:hover em{transform:translateY(-1px)}
 @media (max-width:640px){.dd-survey small{display:none}.sv-banner{flex-wrap:wrap;padding:18px;gap:12px}.sv-banner .sb-ico{width:48px;height:48px;flex-basis:48px;font-size:26px}.sv-banner b{font-size:17px}.sv-banner em{width:100%;text-align:center;padding:12px}}
+.gnb-item:last-child .dropdown{left:auto;right:0}
