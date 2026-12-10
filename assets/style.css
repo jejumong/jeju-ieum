@@ -2552,7 +2552,7 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .page-head .inner > div:has(> .sub-tabs){flex:1;width:100%}
 
 /* 제주살이 가이드 펼침 메뉴 — 화면을 덜 가리게 낮고 좁게 (2026-12) */
-.dropdown:has(.dd-cards){width:660px;padding:14px}
+.dropdown:has(.dd-cards){width:700px;padding:14px}
 .dd-cards{gap:8px}
 .dd-card{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:0;align-items:center;padding:12px 12px 12px}
 .dd-card .dc-ico{width:34px;height:34px;border-radius:10px;grid-row:1}
