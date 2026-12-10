@@ -7,6 +7,6 @@ var EVENTS = [
   { id: "living-cost-2026", type: "설문", ico: "📝", status: "open",
     title: "제주살이, 한 달 기본 생활비는 얼마나 드나요?",
     desc: "제주에 사는 분들의 실제 생활비를 모아 '제주 진짜 생활비'로 공개해요. 항목별로 적거나 총액만 적어도 돼요.",
-    who: "제주에 사는 분 누구나", time: "3분", start: "2026-12-10", end: "", goal: 30,
+    who: "제주에 사는 분 누구나", time: "3분", start: "2026-12-10", end: "", goal: 10,
     href: "survey.html", result: "" }
 ];
