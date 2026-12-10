@@ -12,7 +12,7 @@ $CFG = require __DIR__ . '/config.php';
 const JI_SCHEMA = 22;
 /* 설문 목록 — 새 설문은 여기와 assets/events-data.js 에 함께 추가 */
 const SURVEYS = [
-  'living-cost-2026' => ['goal' => 30,
+  'living-cost-2026' => ['goal' => 10,
     'items' => ['rent', 'heat', 'util', 'phone', 'groceries', 'eat', 'car', 'ship', 'edu', 'med', 'etc'],
     'choices' => ['area' => ['제주시 동 지역', '서귀포시 동 지역', '동쪽 읍·면', '서쪽 읍·면', '남쪽 읍·면', '북쪽 읍·면'],
       'house' => ['아파트', '빌라·연립', '단독주택·돌담집', '타운하우스', '원룸·기타'], 'own' => ['연세', '월세', '전세', '자가'],

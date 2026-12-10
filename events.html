@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f74d0">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261210g">
+<link rel="stylesheet" href="assets/style.css?v=20261210h">
 <style>
 .ev-hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-bottom:22px}
 .ev-why{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
@@ -68,7 +68,7 @@
   <div class="ev-idea"><span style="font-size:28px">💡</span><div><b>이런 걸 물어봐 주세요</b><p>제주 사는 분들께 궁금한 주제가 있다면 알려 주세요. 다음 설문으로 만들어 볼게요.</p></div><a class="btn soft" href="contact.html?type=%EC%84%A4%EB%AC%B8%20%EC%A3%BC%EC%A0%9C%20%EC%A0%9C%EC%95%88">설문 주제 제안하기</a></div>
 </main>
 
-<script src="assets/events-data.js?v=20261210g"></script>
+<script src="assets/events-data.js?v=20261210h"></script>
 <script>
 (function(){
   var ST = { open: "진행 중", soon: "곧 시작", result: "결과 공개", closed: "끝남" };
@@ -84,8 +84,8 @@
       return '<a class="ev-card ' + e.status + '" href="' + (e.status === "result" && e.result ? e.result : e.href) + '"><span class="ev-ico">' + e.ico + '</span><div>' +
         '<div class="ev-meta"><span class="ev-st ' + e.status + '">' + ST[e.status] + '</span><span class="ev-ty">' + esc(e.type) + '</span></div>' +
         '<h2>' + esc(e.title) + '</h2><p>' + esc(e.desc) + '</p>' +
-        '<div class="ev-info"><span>👥 ' + esc(e.who) + '</span><span>⏱ ' + esc(e.time) + '</span>' + (e.end ? '<span>📅 ' + e.end.replace(/-/g, ".") + '까지</span>' : '<span>📅 응답이 모이면 결과 공개</span>') + '</div>' +
-        (e.goal && e.status === "open" ? '<div class="ev-prog"><div class="g"><i style="width:' + Math.min(100, n / e.goal * 100) + '%"></i></div><small>지금까지 ' + n + '명 참여 · ' + e.goal + '명이 모이면 결과 공개</small></div>' : '') +
+        '<div class="ev-info"><span>👥 ' + esc(e.who) + '</span><span>⏱ ' + esc(e.time) + '</span>' + (e.end ? '<span>📅 ' + e.end.replace(/-/g, ".") + '까지</span>' : '<span>📅 ' + (e.goal || 10) + '명부터 결과 공개 · 계속 갱신</span>') + '</div>' +
+        (e.goal && e.status === "open" ? '<div class="ev-prog"><div class="g"><i style="width:' + Math.min(100, n / e.goal * 100) + '%"></i></div><small>지금까지 ' + n + '명 참여 · ' + (n >= e.goal ? '<b style="color:#1a7f37">결과 공개 중 · 응답이 늘 때마다 갱신</b>' : e.goal + '명이 모이면 결과 공개') + '</small></div>' : '') +
         '</div><span class="ev-go">' + (e.status === "result" ? "결과 보기 ›" : e.status === "open" ? "참여하기 ›" : "자세히 ›") + '</span></a>'; }).join("")
       : '<div class="ev-empty">' + (tab === "result" ? "아직 결과가 나온 설문이 없어요.<br>진행 중인 설문에 응답이 모이면 이곳에 결과가 올라와요." : "지금은 이 칸에 해당하는 설문·이벤트가 없어요.<br>새 소식이 생기면 이곳에서 가장 먼저 알려 드릴게요.") + '</div>';
   }
@@ -95,7 +95,7 @@
   draw();
 })();
 </script>
-<script src="assets/common.js?v=20261210g"></script>
-<script src="assets/db.js?v=20261210g"></script>
+<script src="assets/common.js?v=20261210h"></script>
+<script src="assets/db.js?v=20261210h"></script>
 </body>
 </html>
