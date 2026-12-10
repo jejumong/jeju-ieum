@@ -2538,9 +2538,15 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 @media (max-width:640px){.dd-survey small{display:none}.sv-banner{flex-wrap:wrap;padding:18px;gap:12px}.sv-banner .sb-ico{width:48px;height:48px;flex-basis:48px;font-size:26px}.sv-banner b{font-size:17px}.sv-banner em{width:100%;text-align:center;padding:12px}}
 .gnb-item:last-child .dropdown{left:auto;right:0}
 
-/* 참여·문의 묶음 탭 */
-.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.sub-tabs a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14.5px;font-weight:700;color:var(--ink-2)}
-.sub-tabs a:hover{border-color:var(--sea);color:var(--sea-700)}
-.sub-tabs a.on{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
-@media (max-width:640px){.sub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sub-tabs a{justify-content:center;padding:10px 8px;font-size:13.5px}}
+/* 참여·문의 묶음 탭 — 큼직한 카드 4칸 */
+.sub-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.sub-tabs a{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;background:#fff;border:2px solid var(--line);color:var(--ink);box-shadow:var(--sh-1);transition:border-color .15s,transform .15s}
+.sub-tabs a:hover{border-color:var(--sea);transform:translateY(-2px)}
+.sub-tabs .st-ico{flex:0 0 46px;height:46px;border-radius:12px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-size:24px}
+.sub-tabs .st-txt{display:flex;flex-direction:column;min-width:0}
+.sub-tabs b{font-size:16.5px;font-weight:800}.sub-tabs small{font-size:12.5px;color:var(--ink-4);margin-top:2px}
+.sub-tabs a.on{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 8px 20px rgba(31,116,208,.28)}
+.sub-tabs a.on .st-ico{background:rgba(255,255,255,.22)}.sub-tabs a.on small{color:rgba(255,255,255,.88)}
+@media (max-width:900px){.sub-tabs{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sub-tabs{gap:8px}.sub-tabs a{padding:12px;gap:10px}.sub-tabs .st-ico{flex-basis:38px;height:38px;font-size:20px}.sub-tabs b{font-size:15px}.sub-tabs small{display:none}}
+.page-head .inner > div:has(> .sub-tabs){flex:1;width:100%}

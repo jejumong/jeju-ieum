@@ -700,13 +700,13 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
   /* '참여·문의' 묶음 페이지(설문·이벤트, 문의·제보 등) 위쪽에 같은 묶음 메뉴를 탭으로 — 휴대폰처럼 펼침 메뉴가 없을 때도 다 보이게 */
   if (active === "contact") {
     var here = location.pathname.split("/").pop() || "", ty = new URLSearchParams(location.search).get("type") || "";
-    var SUB = [["📝", "설문·이벤트", "events.html", here === "events.html" || here === "survey.html"],
-      ["✉️", "문의·제보", "contact.html", here === "contact.html" && ty !== "정보 정정 요청"],
-      ["✍️", "정보 정정 요청", "contact.html?type=" + encodeURIComponent("정보 정정 요청") + "#ask", here === "contact.html" && ty === "정보 정정 요청"],
-      ["🏪", "입점·제휴 문의", "seller-request.html?board=" + encodeURIComponent("제주상점"), here === "seller-request.html"]];
+    var SUB = [["📝", "설문·이벤트", "events.html", here === "events.html" || here === "survey.html", "설문에 참여하고 결과 보기"],
+      ["✉️", "문의·제보", "contact.html", here === "contact.html" && ty !== "정보 정정 요청", "궁금한 점·동네 소식 알리기"],
+      ["✍️", "정보 정정 요청", "contact.html?type=" + encodeURIComponent("정보 정정 요청") + "#ask", here === "contact.html" && ty === "정보 정정 요청", "틀린 정보 바로잡기"],
+      ["🏪", "입점·제휴 문의", "seller-request.html?board=" + encodeURIComponent("제주상점"), here === "seller-request.html", "제주상점 입점·공구 제안"]];
     var ph = document.querySelector(".page-head .inner > div") || document.querySelector(".page-head .inner");
     if (ph) ph.insertAdjacentHTML("beforeend", '<nav class="sub-tabs" aria-label="참여·문의 메뉴">' + SUB.map(function (t) {
-      return '<a href="' + t[2] + '"' + (t[3] ? ' class="on" aria-current="page"' : '') + '><span>' + t[0] + '</span>' + t[1] + '</a>'; }).join("") + '</nav>');
+      return '<a href="' + t[2] + '"' + (t[3] ? ' class="on" aria-current="page"' : '') + '><span class="st-ico">' + t[0] + '</span><span class="st-txt"><b>' + t[1] + '</b><small>' + t[4] + '</small></span></a>'; }).join("") + '</nav>');
   }
 
   /* 일자리·장터 묶음 페이지: 헤더 아래 탭으로 서로 이동 */
