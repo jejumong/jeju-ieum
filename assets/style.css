@@ -2537,3 +2537,10 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .sv-banner:hover em{transform:translateY(-1px)}
 @media (max-width:640px){.dd-survey small{display:none}.sv-banner{flex-wrap:wrap;padding:18px;gap:12px}.sv-banner .sb-ico{width:48px;height:48px;flex-basis:48px;font-size:26px}.sv-banner b{font-size:17px}.sv-banner em{width:100%;text-align:center;padding:12px}}
 .gnb-item:last-child .dropdown{left:auto;right:0}
+
+/* 참여·문의 묶음 탭 */
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.sub-tabs a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14.5px;font-weight:700;color:var(--ink-2)}
+.sub-tabs a:hover{border-color:var(--sea);color:var(--sea-700)}
+.sub-tabs a.on{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+@media (max-width:640px){.sub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sub-tabs a{justify-content:center;padding:10px 8px;font-size:13.5px}}

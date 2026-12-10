@@ -697,6 +697,17 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
 
   document.body.insertAdjacentHTML("afterbegin", top);
   document.body.insertAdjacentHTML("beforeend", foot);
+  /* '참여·문의' 묶음 페이지(설문·이벤트, 문의·제보 등) 위쪽에 같은 묶음 메뉴를 탭으로 — 휴대폰처럼 펼침 메뉴가 없을 때도 다 보이게 */
+  if (active === "contact") {
+    var here = location.pathname.split("/").pop() || "", ty = new URLSearchParams(location.search).get("type") || "";
+    var SUB = [["📝", "설문·이벤트", "events.html", here === "events.html" || here === "survey.html"],
+      ["✉️", "문의·제보", "contact.html", here === "contact.html" && ty !== "정보 정정 요청"],
+      ["✍️", "정보 정정 요청", "contact.html?type=" + encodeURIComponent("정보 정정 요청") + "#ask", here === "contact.html" && ty === "정보 정정 요청"],
+      ["🏪", "입점·제휴 문의", "seller-request.html?board=" + encodeURIComponent("제주상점"), here === "seller-request.html"]];
+    var ph = document.querySelector(".page-head .inner > div") || document.querySelector(".page-head .inner");
+    if (ph) ph.insertAdjacentHTML("beforeend", '<nav class="sub-tabs" aria-label="참여·문의 메뉴">' + SUB.map(function (t) {
+      return '<a href="' + t[2] + '"' + (t[3] ? ' class="on" aria-current="page"' : '') + '><span>' + t[0] + '</span>' + t[1] + '</a>'; }).join("") + '</nav>');
+  }
 
   /* 일자리·장터 묶음 페이지: 헤더 아래 탭으로 서로 이동 */
   var TRADE_TABS = [["trade", "전체", "trade.html", "🧺"], ["jobs", "구인구직", "jobs.html", "💼"],
