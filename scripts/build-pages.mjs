@@ -333,7 +333,7 @@ const urls = [
   ...GUIDES.map((g) => [`guide/${g.id}.html`, g.updated, "0.8"]),
   ...SCHOOL_HOUSES.map((h) => [`house/${h.id}.html`, SCHOOL_HOUSES_CHECKED, "0.7"]),
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
-  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"],
+  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["events.html", today, "0.6"], ["survey.html", today, "0.7"],
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
   ...OPS.map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"]),
   ...NOTES.map((q) => [`note/${q.id}.html`, String(q.updated_at || q.created_at || "").slice(0, 10) || today, "0.8"])
