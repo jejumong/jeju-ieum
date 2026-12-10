@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261210b">
+<link rel="stylesheet" href="assets/style.css?v=20261210e">
 </head>
 <body data-active="article">
 
@@ -25,10 +25,10 @@
   <section class="related" id="related"></section>
 </main>
 
-<script src="assets/common.js?v=20261210b"></script>
-<script src="assets/db.js?v=20261210b"></script>
-<script src="assets/notify.js?v=20261210b"></script>
-<script src="assets/guide-data.js?v=20261210b"></script>
+<script src="assets/common.js?v=20261210e"></script>
+<script src="assets/db.js?v=20261210e"></script>
+<script src="assets/notify.js?v=20261210e"></script>
+<script src="assets/guide-data.js?v=20261210e"></script>
 <script>
 (function(){
   function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML; }
@@ -85,7 +85,9 @@
     '<div class="art-sum"><h4>3줄 요약</h4><ul>' + g.summary.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></div>' +
     '<div class="art-body">' + body +
       (g.tip ? '<div class="callout"><span class="ci">💡</span><div><b>운영자 메모</b><p>' + esc(g.tip) + '</p></div></div>' : '') +
-    '</div>' + pathNext +
+    '</div>' +
+    (g.id === "living-cost" ? '<a class="sv-banner" href="survey.html" style="margin:22px 0 0"><span class="sb-ico">📝</span><div><b>여러분의 한 달 생활비를 알려 주세요</b><p>제주 사는 분들의 실제 생활비를 모아 이 글보다 더 정확한 \'제주 실제 생활비\'로 공개할게요.</p></div><em>설문 참여하기 ›</em></a>' : '') +
+    pathNext +
     '<div class="src-box"><h4>출처 · 참고</h4><ul>' + (g.sources||[]).map(function(s){
         var ext = /^https?:/.test(s[1]);
         return '<li><a href="' + s[1] + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(s[0]) + '</a></li>';

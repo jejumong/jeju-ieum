@@ -92,6 +92,7 @@ function guideStatic(g) {
 <div class="art-meta"><span class="by">제주이음</span><span class="upd">✓ ${g.updated.replace(/-/g, ".")} 내용 확인</span><span>${g.min}분 읽기</span></div></header>
 <div class="art-sum"><h4>3줄 요약</h4><ul>${(g.summary || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
 <div class="art-body">${body}${g.tip ? `<div class="callout"><span class="ci">💡</span><div><b>운영자 메모</b><p>${esc(g.tip)}</p></div></div>` : ""}</div>
+    ${g.id === "living-cost" ? `<a class="sv-banner" href="survey.html" style="margin:22px 0 0"><span class="sb-ico">📝</span><div><b>여러분의 한 달 생활비를 알려 주세요</b><p>제주 사는 분들의 실제 생활비를 모아 이 글보다 더 정확한 '제주 실제 생활비'로 공개할게요.</p></div><em>설문 참여하기 ›</em></a>` : ""}
 <div class="src-box"><h4>출처 · 참고</h4><ul>${(g.sources || []).map((s) => `<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join("")}</ul></div>`;
 }
 const articleTpl = rd("article.html");

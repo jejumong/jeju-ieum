@@ -1029,6 +1029,51 @@ case 'admin_sched_list': {
 case 'admin_sched_cancel': {
   admin($R, true); q("DELETE FROM ji_scheduled WHERE id = ? AND status IN ('wait','fail')", [(int)($R['id'] ?? 0)]); out(true);
 }
+case 'survey_submit': {   // 설문 응답 저장 — 로그인한 회원만, 설문마다 한 번 (다시 내면 고쳐 씀)
+  $u = me($R);
+  $sid = (string)($R['sid'] ?? '');
+  if (!isset(SURVEYS[$sid])) fail('없는 설문이에요');
+  $d = (array)($R['data'] ?? []); $S = SURVEYS[$sid];
+  $pick = function ($k, $list) use ($d) { $v = (string)($d[$k] ?? ''); return in_array($v, $list, true) ? $v : ''; };
+  $num = function ($v, $max) { $n = (int)round((float)$v); return $n < 0 ? 0 : ($n > $max ? $max : $n); };
+  $o = ['adults' => max(1, $num($d['adults'] ?? 1, 9)), 'kids' => $num($d['kids'] ?? 0, 9)];
+  foreach ($S['choices'] as $k => $list) $o[$k] = $pick($k, $list);
+  $o['mode'] = ($d['mode'] ?? '') === 'total' ? 'total' : 'items';
+  $o['items'] = [];
+  if ($o['mode'] === 'items') { foreach ($S['items'] as $k) { if (isset($d['items'][$k]) && $d['items'][$k] !== '' && $d['items'][$k] !== null) $o['items'][$k] = $num($d['items'][$k], 2000); } $o['total'] = array_sum($o['items']); }
+  else $o['total'] = $num($d['total'] ?? 0, 5000);
+  if ($o['total'] <= 0) fail('생활비를 한 칸 이상 적어 주세요');
+  $o['note'] = str($d['note'] ?? '', 500);
+  q("REPLACE INTO ji_survey (sid, user_id, data, created_at) VALUES (?,?,?,?)", [$sid, $u['id'], json_encode($o, JSON_UNESCAPED_UNICODE), now()]);
+  out(['count' => (int)one("SELECT COUNT(*) c FROM ji_survey WHERE sid=?", [$sid])['c']]);
+}
+case 'survey_stats': {   // 설문 참여 수와 (응답이 충분히 모이면) 중간값 결과 — 누구나 볼 수 있음, 한 사람의 답은 내보내지 않음
+  $sid = (string)($R['sid'] ?? '');
+  if (!isset(SURVEYS[$sid])) fail('없는 설문이에요');
+  $S = SURVEYS[$sid]; $rows = all("SELECT user_id, data FROM ji_survey WHERE sid=?", [$sid]); $n = count($rows);
+  $mine = false; $me = me($R, false);
+  if ($me) foreach ($rows as $r) if ($r['user_id'] === $me['id']) $mine = true;
+  $res = ['count' => $n, 'goal' => $S['goal'], 'mine' => $mine, 'result' => null];
+  if ($n >= $S['goal']) {
+    $D = array_map(function ($r) { return json_decode($r['data'], true) ?: []; }, $rows);
+    $med = function ($a) { $a = array_values(array_filter($a, function ($x) { return $x > 0; })); $c = count($a); if ($c < 5) return null; sort($a); return $c % 2 ? $a[intdiv($c, 2)] : ($a[$c / 2 - 1] + $a[$c / 2]) / 2; };
+    $col = function ($f) use ($D) { return array_map(function ($x) { return (float)($x['total'] ?? 0); }, array_values(array_filter($D, $f))); };
+    $r = ['all' => $med($col(function () { return true; })),
+      'one' => $med($col(function ($x) { return ($x['adults'] ?? 0) == 1 && ($x['kids'] ?? 0) == 0; })),
+      'two' => $med($col(function ($x) { return ($x['adults'] ?? 0) == 2 && ($x['kids'] ?? 0) == 0; })),
+      'kids' => $med($col(function ($x) { return ($x['kids'] ?? 0) > 0; })), 'items' => [], 'heat' => [], 'area' => []];
+    foreach ($S['items'] as $k) $r['items'][$k] = $med(array_map(function ($x) use ($k) { return (float)($x['items'][$k] ?? 0); }, $D));
+    foreach ($S['choices']['heat'] as $h) $r['heat'][$h] = $med(array_map(function ($x) use ($h) { return ($x['heat'] ?? '') === $h ? (float)($x['items']['heat'] ?? 0) : 0; }, $D));
+    foreach ($S['choices']['area'] as $a) $r['area'][$a] = $med($col(function ($x) use ($a) { return ($x['area'] ?? '') === $a; }));
+    $res['result'] = $r;
+  }
+  out($res);
+}
+case 'admin_survey_rows': {   // 관리자: 설문 응답 전체 (한마디 확인용)
+  admin($R, true);
+  $sid = (string)($R['sid'] ?? '');
+  out(array_map(function ($r) { return ['at' => $r['created_at'], 'data' => json_decode($r['data'], true)]; }, all("SELECT data, created_at FROM ji_survey WHERE sid=? ORDER BY created_at DESC", [$sid])));
+}
 case 'op_seo': {   // 운영자 글별 등록 방식 (search = 검색용 페이지만, both = 커뮤니티+검색, community = 커뮤니티만) — 검색용 페이지 만들기에서 읽음
   out(setting('op_seo', new stdClass()) ?: new stdClass());
 }

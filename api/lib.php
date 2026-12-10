@@ -9,7 +9,15 @@ if (!defined('JI_API')) { http_response_code(403); exit; }
 date_default_timezone_set('Asia/Seoul');
 $CFG = require __DIR__ . '/config.php';
 
-const JI_SCHEMA = 21;
+const JI_SCHEMA = 22;
+/* 설문 목록 — 새 설문은 여기와 assets/events-data.js 에 함께 추가 */
+const SURVEYS = [
+  'living-cost-2026' => ['goal' => 30,
+    'items' => ['rent', 'heat', 'util', 'phone', 'groceries', 'eat', 'car', 'ship', 'edu', 'med', 'etc'],
+    'choices' => ['area' => ['제주시 동 지역', '서귀포시 동 지역', '동쪽 읍·면', '서쪽 읍·면', '남쪽 읍·면', '북쪽 읍·면'],
+      'house' => ['아파트', '빌라·연립', '단독주택·돌담집', '타운하우스', '원룸·기타'], 'own' => ['연세', '월세', '전세', '자가'],
+      'heat' => ['기름(등유) 보일러', '도시가스', 'LPG 가스', '전기·심야전기', '잘 모르겠어요'], 'yr' => ['1년 미만', '1~3년', '3~10년', '10년 이상·토박이'], 'mon' => ['지난달', '1년 평균으로']]]
+];
 
 /* ── 응답 ── */
 function cors() {
@@ -205,6 +213,9 @@ function migrate($pdo) {
   if ($v < 21) {   // 유튜브 영상별 유입: 방문 기록·가입 회원에 추적 링크 이름(camp)
     try { $pdo->exec("ALTER TABLE ji_hits ADD COLUMN camp VARCHAR(60) NOT NULL DEFAULT ''"); } catch (Throwable $e) {}
     try { $pdo->exec("ALTER TABLE ji_users ADD COLUMN camp VARCHAR(60) NOT NULL DEFAULT ''"); } catch (Throwable $e) {}
+  }
+  if ($v < 22) {   // 설문·이벤트: 설문 응답 (한 사람이 설문마다 한 번, 다시 내면 고쳐 씀)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS ji_survey (sid VARCHAR(40) NOT NULL, user_id VARCHAR(36) NOT NULL, data MEDIUMTEXT NOT NULL, created_at DATETIME NOT NULL, PRIMARY KEY (sid, user_id), KEY (sid, created_at))$T");
   }
   $pdo->prepare("REPLACE INTO ji_meta (k, v) VALUES ('schema', ?)")->execute([JI_SCHEMA]);
 }

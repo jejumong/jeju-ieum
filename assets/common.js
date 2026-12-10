@@ -581,7 +581,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           ddCard("compass", "상황별로 보기", "guide.html?view=stage", "지금 내 상황에 맞는 글", ["이주 고민 중", "한달살기 준비", "막 이사 왔어요", "제주 사는 도민"]) +
           ddCard("book", "주제별로 보기", "guide.html?view=topic", "궁금한 주제로 골라 읽기", ["동네 고르기", "계절 생활", "집·생활", "아이랑 제주", "일·돈", "마을·관계"]) +
           ddCard("tool", "생활도구", "tools.html", "매일 쓰는 제주 생활 도구", ["열두 달 달력", "내 근처 찾기", "물때 시간표", "오일장 달력", "비구름·태풍 지도"]) +
-        '</div>' },
+        '</div><a class="dd-survey" href="survey.html"><span>📝</span><b>제주 사는 분들께 — 한 달 생활비 설문</b><small>3분 · 모인 답은 \'제주 실제 생활비\'로 공개해요</small><em>참여하기 ›</em></a>' },
     { id: "stay", label: "한달살기·이주", href: "stay.html" },
     { id: "school", label: "학교 연계 집", href: "school.html" },
     { id: "realestate", label: "부동산", href: "realestate.html",
@@ -594,7 +594,8 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
       dd: ddGroup("안내", [["공지사항", "community.html?board=공지"]].concat(boardLinks(["제주살이 기록"]))) +
           ddGroup("주제 게시판", boardLinks(["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙"])) +
           ddGroup("지역 게시판", boardLinks(["제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"])) },
-    { id: "contact", label: "문의·제보", href: "contact.html" }
+    { id: "contact", label: "참여·문의", href: "events.html", match: ["contact", "events", "survey"],
+      dd: '<a class="dd-survey" href="events.html" style="margin:0 0 14px"><span>📝</span><b style="flex:1">설문·이벤트</b><em>참여하기 ›</em></a>' + ddGroup("문의", [["문의·제보", "contact.html"], ["정보 정정 요청", "contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "contact.html?type=" + encodeURIComponent("입점·제휴 문의")]], "auto") }
   ];
 
   /* 휴대폰 메뉴: PC와 같은 7개 + '전체 메뉴'를 그림과 함께 4칸×2줄로 (스크롤하면 작게 접힘) */
@@ -606,7 +607,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
     ["부동산", "realestate.html", ["realestate"], mi('<path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/>')],
     ["일자리<br>·장터", "trade.html", ["trade", "jobs", "market", "shops", "clubs", "deals", "festivals", "contests"], mi('<path d="M4 9h16l-1 11H5zM8 9V6a4 4 0 0 1 8 0v3"/>')],
     ["동네<br>커뮤니티", "community.html", ["community"], mi('<path d="M4 5h16v11H9l-5 4z"/>')],
-    ["문의·제보", "contact.html", ["contact"], mi('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>')],
+    ["참여·문의", "events.html", ["contact", "events", "survey"], mi('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>')],
     ["전체 메뉴", "#allmenu", [], mi('<path d="M4 6h16M4 12h16M4 18h16"/>')]
   ];
   var gnbMobile = '<nav class="gnb-m" aria-label="메뉴">' + M_MENU.map(function (m) {
@@ -677,6 +678,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           '<a href="shops.html">제주상점</a>' +
         '</div>' +
         '<div class="footer-col"><h4>참여·안내</h4>' +
+          '<a href="events.html">설문·이벤트</a>' +
           '<a href="contact.html">문의·제보</a>' +
           '<a href="contact.html?type=' + encodeURIComponent("정보 정정 요청") + '">정보 정정 요청</a>' +
           '<a href="contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">입점·제휴 문의</a>' +
