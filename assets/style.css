@@ -2522,12 +2522,17 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .pv-content .pv-h{display:block;margin:6px 0 2px;padding-left:12px;border-left:4px solid var(--sea);font-size:18px;font-weight:800;line-height:1.45;color:var(--ink)}
 .pv-content .pv-h:first-child{margin-top:0}
 
-/* 생활비 설문 안내 (가이드 메뉴 띠 · 가이드 첫 화면 · 생활비 가이드 글 끝) */
-.dd-survey{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 14px;border-radius:12px;background:#fff8ee;border:1px solid #f3dfc3;color:var(--ink-2)}
-.dd-survey b{font-size:14px}.dd-survey small{color:var(--ink-4);font-size:12.5px;flex:1}.dd-survey em{font-style:normal;font-weight:800;color:#b55a00;font-size:13.5px;white-space:nowrap}
-.dd-survey:hover{border-color:#e8b97a}
-.sv-banner{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:16px 20px;border-radius:var(--r-lg);background:linear-gradient(120deg,#fff8ee,#fff);border:1px solid #f3dfc3;color:var(--ink)}
-.sv-banner .sb-ico{font-size:26px}.sv-banner b{font-size:16px}.sv-banner p{margin:3px 0 0;font-size:13.5px;color:var(--ink-3)}
-.sv-banner div{flex:1}.sv-banner em{font-style:normal;font-weight:800;color:#fff;background:#e8892c;padding:9px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
-.sv-banner:hover{border-color:#e8b97a}
-@media (max-width:640px){.dd-survey small{display:none}.sv-banner{flex-wrap:wrap;padding:14px 16px}.sv-banner em{width:100%;text-align:center}}
+/* 생활비 설문 안내 (가이드 메뉴 띠 · 가이드 첫 화면 · 생활비 가이드 글 끝) — 눈에 띄게 진한 주황 */
+.dd-survey{display:flex;align-items:center;gap:10px;margin-top:10px;padding:13px 16px;border-radius:12px;background:linear-gradient(100deg,#f07f1d,#f5a524);color:#fff;box-shadow:0 6px 16px rgba(240,127,29,.28)}
+.dd-survey span{font-size:18px}.dd-survey b{font-size:15px}.dd-survey small{color:rgba(255,255,255,.9);font-size:12.5px;flex:1}
+.dd-survey em{font-style:normal;font-weight:800;color:#c45a00;background:#fff;padding:7px 13px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+.dd-survey:hover{filter:brightness(1.05)}
+.sv-banner{display:flex;align-items:center;gap:18px;margin:6px 0 22px;padding:22px 26px;border-radius:20px;background:linear-gradient(110deg,#f07f1d 0%,#f5a524 100%);color:#fff;box-shadow:0 10px 26px rgba(240,127,29,.30);position:relative;overflow:hidden}
+.sv-banner::after{content:"";position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+.sv-banner .sb-ico{font-size:34px;width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex:0 0 60px}
+.sv-banner .sb-tag{display:inline-block;font-size:12px;font-weight:800;background:rgba(0,0,0,.14);padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.sv-banner b{display:block;font-size:20px;letter-spacing:-.01em}.sv-banner p{margin:4px 0 0;font-size:14px;color:rgba(255,255,255,.92)}
+.sv-banner div{flex:1;position:relative;z-index:1}
+.sv-banner em{position:relative;z-index:1;font-style:normal;font-weight:800;color:#c45a00;background:#fff;padding:13px 22px;border-radius:999px;font-size:16px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.sv-banner:hover em{transform:translateY(-1px)}
+@media (max-width:640px){.dd-survey small{display:none}.sv-banner{flex-wrap:wrap;padding:18px;gap:12px}.sv-banner .sb-ico{width:48px;height:48px;flex-basis:48px;font-size:26px}.sv-banner b{font-size:17px}.sv-banner em{width:100%;text-align:center;padding:12px}}
