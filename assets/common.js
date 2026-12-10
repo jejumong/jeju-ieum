@@ -595,7 +595,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           ddGroup("주제 게시판", boardLinks(["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙"])) +
           ddGroup("지역 게시판", boardLinks(["제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"])) },
     { id: "contact", label: "참여·문의", href: "events.html", match: ["contact", "events", "survey"],
-      dd: '<a class="dd-survey" href="events.html" style="margin:0 0 14px"><span>📝</span><b style="flex:1">설문·이벤트</b><em>참여하기 ›</em></a>' + ddGroup("문의", [["문의·제보", "contact.html"], ["정보 정정 요청", "contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "contact.html?type=" + encodeURIComponent("입점·제휴 문의")]], "auto") }
+      dd: ddGroup("참여", [["📝 설문·이벤트", "events.html"]], "auto") + ddGroup("문의", [["문의·제보", "contact.html"], ["정보 정정 요청", "contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "contact.html?type=" + encodeURIComponent("입점·제휴 문의")]], "auto") }
   ];
 
   /* 휴대폰 메뉴: PC와 같은 7개 + '전체 메뉴'를 그림과 함께 4칸×2줄로 (스크롤하면 작게 접힘) */
