@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제주살이 한 달 생활비 설문 — 제주이음</title>
+<meta name="description" content="제주에 사는 사람들이 직접 알려 주는 한 달 생활비. 주거·난방·식비·자동차 등 항목별로 적어 주시면 모인 답을 정리해 '제주 실제 생활비' 결과로 공개합니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f74d0">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
+<link rel="stylesheet" href="assets/style.css?v=20261210b">
+<style>
+.sv-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+.sv-form{display:grid;gap:14px}
+.sv-sec{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh-1)}
+.sv-sec h2{margin:0 0 4px;font-size:17px;display:flex;gap:8px;align-items:center}
+.sv-sec h2 .n{width:24px;height:24px;border-radius:50%;background:var(--sea);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.sv-sec .hint{margin:0 0 14px;font-size:13px;color:var(--ink-4)}
+.sv-q{margin-bottom:14px}.sv-q:last-child{margin-bottom:0}
+.sv-q > b{display:block;font-size:14px;margin-bottom:7px;color:var(--ink-2)}
+.sv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sv-chips label{position:relative}
+.sv-chips input{position:absolute;opacity:0}
+.sv-chips span{display:inline-block;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--ink-3);cursor:pointer;background:#fff}
+.sv-chips input:checked + span{border-color:var(--sea);background:#eef6ff;color:var(--sea-700)}
+.sv-chips input:focus-visible + span{outline:2px solid var(--sea);outline-offset:2px}
+.sv-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv-num{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.sv-num:focus-within{border-color:var(--sea)}
+.sv-num input{border:0;outline:0;padding:10px 12px;font:inherit;font-size:16px;width:100%;min-width:0;text-align:right}
+.sv-num span{padding:0 12px 0 4px;color:var(--ink-4);font-size:14px;white-space:nowrap}
+.sv-seg{display:flex;background:var(--bg-2);border-radius:10px;padding:3px;margin-bottom:14px}
+.sv-seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:10px 6px;font:inherit;font-size:14px;font-weight:700;color:var(--ink-3);cursor:pointer}
+.sv-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sv-items{display:grid;gap:8px}
+.sv-it{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sv-it:last-child{border-bottom:0}
+.sv-it b{font-size:14.5px}.sv-it small{display:block;font-size:12px;color:var(--ink-4);margin-top:2px}
+.sv-it .jeju{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fff3e2;color:#b55a00;font-size:11px;font-weight:700;vertical-align:1px}
+.sv-total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:14px 16px;border-radius:12px;background:#0f2a4a;color:#fff}
+.sv-total b{font-size:24px}
+.sv-sec textarea{width:100%;box-sizing:border-box;min-height:96px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:15px;resize:vertical}
+.sv-sec textarea:focus{outline:0;border-color:var(--sea)}
+.sv-submit{width:100%;height:54px;border:0;border-radius:14px;background:var(--sea);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.sv-side{position:sticky;top:84px;display:grid;gap:12px}
+.sv-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px}
+.sv-card h3{margin:0 0 8px;font-size:15px}
+.sv-card p,.sv-card li{font-size:13.5px;line-height:1.65;color:var(--ink-3);margin:0}
+.sv-card ul{margin:0;padding-left:18px}
+.sv-prog{height:8px;border-radius:99px;background:var(--bg-2);overflow:hidden;margin:10px 0 6px}.sv-prog i{display:block;height:100%;width:0;background:var(--sea)}
+.sv-res{margin-top:34px}
+.sv-res h2{font-size:21px;margin:0 0 6px}
+.sv-res .lead{color:var(--ink-3);font-size:14.5px;margin:0 0 16px}
+.sv-rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.sv-rc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.sv-rc small{font-size:12.5px;color:var(--ink-4)}.sv-rc b{display:block;font-size:22px;margin-top:4px;color:var(--ink-4)}
+.sv-bars{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.sv-bar .t{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;color:var(--ink-3)}
+.sv-bar .g{height:9px;border-radius:99px;background:var(--bg-2)}
+.sv-lock{margin-top:12px;padding:14px 16px;border-radius:12px;background:#fff8ee;border:1px solid #f3dfc3;font-size:13.5px;color:#8a5a1a;line-height:1.6}
+.sv-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:#ffe9cc;color:#a85a00;font-size:12px;font-weight:800;margin-bottom:8px}
+@media (max-width:900px){.sv-wrap{grid-template-columns:1fr}.sv-side{position:static}.sv-rgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sv-two{grid-template-columns:1fr}.sv-it{grid-template-columns:1fr 120px}.sv-sec{padding:16px}.sv-rgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-active="guide">
+
+<div class="page-head"><div class="inner">
+  <div>
+    <div class="crumb"><a href="index.html">홈</a> › <a href="guide.html">제주살이 가이드</a> › 한 달 생활비 설문</div>
+    <span class="sv-badge">📝 제주 사는 분들께 묻습니다</span>
+    <h1>제주살이, 한 달 기본 생활비는 얼마나 드나요?</h1>
+    <p>제주에 사는 분들의 실제 생활비를 모아 '제주 진짜 생활비'로 정리해 공개하려고 해요. 이름·연락처는 묻지 않고, 3분이면 끝납니다.</p>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <div class="sv-wrap">
+    <form class="sv-form" id="sv" onsubmit="return false">
+      <section class="sv-sec">
+        <h2><span class="n">1</span>우리 집은 이래요</h2>
+        <p class="hint">같은 제주라도 가족 수와 동네, 집 형태에 따라 생활비가 크게 달라서 꼭 필요한 정보만 여쭤봐요.</p>
+        <div class="sv-q"><b>함께 사는 사람</b>
+          <div class="sv-two"><div class="sv-num"><input type="number" min="1" max="9" value="2" aria-label="어른 수"><span>어른</span></div><div class="sv-num"><input type="number" min="0" max="9" value="0" aria-label="아이 수"><span>아이</span></div></div></div>
+        <div class="sv-q"><b>사는 곳</b><div class="sv-chips">
+          <label><input type="radio" name="area" checked><span>제주시 동 지역</span></label><label><input type="radio" name="area"><span>서귀포시 동 지역</span></label>
+          <label><input type="radio" name="area"><span>동쪽 읍·면</span></label><label><input type="radio" name="area"><span>서쪽 읍·면</span></label><label><input type="radio" name="area"><span>남쪽 읍·면</span></label><label><input type="radio" name="area"><span>북쪽 읍·면</span></label></div></div>
+        <div class="sv-q"><b>집 형태</b><div class="sv-chips">
+          <label><input type="radio" name="house" checked><span>아파트</span></label><label><input type="radio" name="house"><span>빌라·연립</span></label><label><input type="radio" name="house"><span>단독주택·돌담집</span></label><label><input type="radio" name="house"><span>타운하우스</span></label><label><input type="radio" name="house"><span>원룸·기타</span></label></div></div>
+        <div class="sv-q"><b>집 계약</b><div class="sv-chips">
+          <label><input type="radio" name="own" checked><span>연세</span></label><label><input type="radio" name="own"><span>월세</span></label><label><input type="radio" name="own"><span>전세</span></label><label><input type="radio" name="own"><span>자가</span></label></div></div>
+        <div class="sv-q"><b>난방 방식</b><div class="sv-chips">
+          <label><input type="radio" name="heat" checked><span>기름(등유) 보일러</span></label><label><input type="radio" name="heat"><span>도시가스</span></label><label><input type="radio" name="heat"><span>LPG 가스</span></label><label><input type="radio" name="heat"><span>전기·심야전기</span></label><label><input type="radio" name="heat"><span>잘 모르겠어요</span></label></div></div>
+        <div class="sv-two">
+          <div class="sv-q"><b>제주에 산 지</b><div class="sv-chips"><label><input type="radio" name="yr" checked><span>1년 미만</span></label><label><input type="radio" name="yr"><span>1~3년</span></label><label><input type="radio" name="yr"><span>3~10년</span></label><label><input type="radio" name="yr"><span>10년 이상·토박이</span></label></div></div>
+          <div class="sv-q"><b>어느 달 기준인가요?</b><div class="sv-chips"><label><input type="radio" name="mon" checked><span>지난달</span></label><label><input type="radio" name="mon"><span>1년 평균으로</span></label></div></div>
+        </div>
+      </section>
+
+      <section class="sv-sec">
+        <h2><span class="n">2</span>한 달에 이만큼 써요</h2>
+        <p class="hint">정확하지 않아도 괜찮아요. 대략 <b>만 원 단위</b>로 적어 주세요. 모르는 칸은 비워 두셔도 됩니다.</p>
+        <div class="sv-seg" id="mode"><button type="button" data-v="items" class="on">항목별로 적기 (추천)</button><button type="button" data-v="total">총액만 적기</button></div>
+        <div id="itemsBox">
+          <div class="sv-items" id="items"></div>
+          <div class="sv-total"><span>한 달 합계</span><b id="tot">0만 원</b></div>
+        </div>
+        <div id="totalBox" hidden>
+          <div class="sv-num" style="max-width:260px"><input type="number" min="0" inputmode="numeric" placeholder="예: 250" aria-label="한 달 생활비 총액"><span>만 원</span></div>
+          <p class="hint" style="margin:10px 0 0">총액만 적으면 '항목별 비교'에는 들어가지 않고 전체 평균에만 반영돼요.</p>
+        </div>
+      </section>
+
+      <section class="sv-sec">
+        <h2><span class="n">3</span>한마디 남겨 주세요 <small style="font-weight:600;color:var(--ink-4);font-size:13px">(선택)</small></h2>
+        <p class="hint">육지와 비교해 가장 많이 들거나 오히려 덜 드는 것, 아끼는 나만의 방법 등 무엇이든 좋아요. 좋은 이야기는 결과 페이지에 이름 없이 소개될 수 있어요.</p>
+        <textarea placeholder="예: 겨울 등유값이 생각보다 많이 들어서 거실에만 난방을 해요."></textarea>
+      </section>
+
+      <button type="button" class="sv-submit" id="go">설문 보내기</button>
+      <p class="hint" style="text-align:center;margin:0">시안 화면이라 아직 저장되지 않아요.</p>
+    </form>
+
+    <aside class="sv-side">
+      <div class="sv-card">
+        <h3>📊 지금까지 모인 답</h3>
+        <p><b style="font-size:22px;color:var(--ink)">0</b> / 30명</p>
+        <div class="sv-prog"><i></i></div>
+        <p>30명이 모이면 결과를 공개해요.</p>
+      </div>
+      <div class="sv-card">
+        <h3>🔒 이렇게 다뤄요</h3>
+        <ul><li>이름·연락처·정확한 주소는 묻지 않아요</li><li>한 사람의 답은 그대로 공개하지 않고, 모인 답의 <b>중간값</b>만 보여 드려요</li><li>로그인한 회원만 참여할 수 있어요 (같은 분이 여러 번 내는 것을 막기 위해)</li><li>1년에 한 번씩 새로 조사해 바뀌는 생활비를 기록해요</li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="sv-res">
+    <h2>제주 실제 생활비 — 조사 결과 (미리보기)</h2>
+    <p class="lead">응답이 모이면 이 자리에 아래처럼 정리돼요. 이 결과 페이지가 네이버·구글 검색에 노출되는 쪽입니다.</p>
+    <div class="sv-rgrid">
+      <div class="sv-rc"><small>1인 가구 한 달 생활비 (중간값)</small><b>[응답 모이면 표시]</b></div>
+      <div class="sv-rc"><small>2인 가구</small><b>[응답 모이면 표시]</b></div>
+      <div class="sv-rc"><small>아이 있는 가구</small><b>[응답 모이면 표시]</b></div>
+    </div>
+    <div class="sv-bars">
+      <div class="sv-bar"><div class="t"><span>🏠 주거</span><span>[중간값]</span></div><div class="g"></div></div>
+      <div class="sv-bar"><div class="t"><span>🔥 난방·연료 — 기름 보일러 vs 도시가스 비교</span><span>[중간값]</span></div><div class="g"></div></div>
+      <div class="sv-bar"><div class="t"><span>🛒 장보기</span><span>[중간값]</span></div><div class="g"></div></div>
+      <div class="sv-bar"><div class="t"><span>🚗 자동차</span><span>[중간값]</span></div><div class="g"></div></div>
+      <div class="sv-bar"><div class="t"><span>📦 택배 추가 배송비</span><span>[중간값]</span></div><div class="g"></div></div>
+    </div>
+    <div class="sv-lock">함께 보여 줄 것: 동네별(제주시·서귀포·읍면) 비교, 집 형태별 난방비, "육지보다 많이 드는 것" 순위, 참여자 한마디 모음, 조사 기간과 응답 수.</div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var ITEMS = [
+    ["🏠 집세", "월세, 또는 연세·전세 이자를 한 달로 나눈 금액", 0],
+    ["🔥 난방·연료", "등유·가스·심야전기 (겨울엔 늘어요)", 1],
+    ["💡 전기·수도", "", 0],
+    ["📱 통신", "휴대폰·인터넷·TV", 0],
+    ["🛒 장보기", "마트·오일장·온라인 장보기", 0],
+    ["🍜 외식·배달·카페", "", 0],
+    ["🚗 자동차", "기름·충전·보험·정비를 한 달로", 1],
+    ["📦 택배 추가 배송비", "제주라서 더 내는 배송비", 1],
+    ["🎒 교육·돌봄", "학원·방과후·돌봄 (해당 없으면 비움)", 0],
+    ["🏥 병원·약", "", 0],
+    ["🧺 생활용품·기타", "세제·옷·경조사 등", 0]
+  ];
+  var box = document.getElementById("items");
+  box.innerHTML = ITEMS.map(function(it, i){
+    return '<div class="sv-it"><div><b>' + it[0] + (it[2] ? '<span class="jeju">제주 특징</span>' : '') + '</b>' + (it[1] ? '<small>' + it[1] + '</small>' : '') + '</div>' +
+      '<div class="sv-num"><input type="number" min="0" inputmode="numeric" data-i="' + i + '" aria-label="' + it[0].slice(2) + ' 금액"><span>만 원</span></div></div>'; }).join("");
+  function sum(){ var t = 0; box.querySelectorAll("input").forEach(function(x){ t += +x.value || 0; }); document.getElementById("tot").textContent = t.toLocaleString("ko-KR") + "만 원"; }
+  box.addEventListener("input", sum);
+  document.getElementById("mode").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return;
+    [].forEach.call(this.children, function(x){ x.classList.toggle("on", x === b); });
+    document.getElementById("itemsBox").hidden = b.dataset.v !== "items"; document.getElementById("totalBox").hidden = b.dataset.v !== "total"; });
+})();
+</script>
+<script src="assets/common.js?v=20261210b"></script>
+</body>
+</html>
