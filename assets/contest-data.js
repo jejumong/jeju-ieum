@@ -1,7 +1,7 @@
 /* 제주에서 열리는 공모전 모음 — 운영자가 확인해서 넣는 목록
    start·end = 가장 최근(또는 올해) 접수 기간 (모르면 ""), cycle = 보통 열리는 때, next = 다음 회차 안내(예상이면 '예상'이라고 적기)
    cat: 아이디어 · 디자인·미술 · 사진·영상 · 글 · 창업  /  src = 확인한 출처 */
-var CONTESTS_CHECKED = "2026-12-07";
+var CONTESTS_CHECKED = "2026-12-14";
 var CONTESTS = [
   { id: "jeju-city-idea", name: "제주시 정책 아이디어 공모전 (3차)", org: "제주시", cat: "아이디어",
     who: "누구나 (사는 곳 상관없이, 혼자도 가능)", prize: "최우수 70만 원 · 우수 50만 원 · 장려 20만 원",
@@ -57,7 +57,12 @@ var CONTESTS = [
     who: "제주에 살거나 일하는 19~39세 청년 (개인·팀)", prize: "상금 대신 홍보 영상 제작·디자인·마케팅 컨설팅 지원 (20팀)",
     start: "2023-11-14", end: "2023-11-24", cycle: "2023년에 열렸어요", next: "다시 열리면 올려요",
     what: "1분 안에 제주를 보여 주는 관광 숏폼 영상",
-    src: "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202311150027" }
+    src: "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202311150027" },
+  { id: "odeungbong-school-name", name: "신설 초등학교(가칭 오등봉초) 교명 공모", org: "제주시교육지원청", cat: "아이디어",
+    who: "제주도민 누구나 (1인 1건)", prize: "선정작 50만 원 이내 상품권",
+    start: "", end: "2026-12-30", cycle: "2026년 12월에 열렸어요", next: "선정 결과는 2027년 1월 중 발표 예정",
+    what: "2028년 3월 제주시 오라동에 문을 열 공립 초등학교 이름과 제안 이유 (이메일·우편·방문·QR 온라인 응모)",
+    src: "https://www.fnnews.com/news/202612011551581606" }
 ];
 /* 상태: open(접수 중) · soon(마감 임박, 7일 이내) · ready(접수 예정) · past(지난 공모전) */
 function contestState(c, today) {
