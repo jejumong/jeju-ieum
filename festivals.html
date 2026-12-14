@@ -197,9 +197,11 @@ function openPop(p, m){
   pop.style.left = left + "px";
 }
 function closePop(){ document.getElementById("map-pop").classList.remove("show"); }
-document.getElementById("map-wrap").addEventListener("click", function(e){
+/* 창 바깥 어디를 눌러도 닫힘 (지도 밖 화면 포함) · Esc 키로도 닫힘 */
+document.addEventListener("click", function(e){
   if (!e.target.closest(".fest-dot") && !e.target.closest(".map-pop")) closePop();
 });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closePop(); });
 window.addEventListener("resize", closePop);
 
 /* ── 목록 렌더링 ── */
