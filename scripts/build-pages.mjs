@@ -247,6 +247,11 @@ const existing = new Set(fs.readdirSync(infoDir).filter((x) => x.endsWith(".html
 const OPS = [];
 // 같은 주제의 가이드가 있는 운영자 글 — 검색 대표 주소를 가이드로 모음 (페이지는 그대로 두고 사이트맵·RSS에서만 뺌)
 const OP_CANON = { waste: "guide/waste.html" };
+// 검색용 페이지에서만 쓰는 제목 (커뮤니티 글 제목은 그대로) — 사람들이 실제로 검색하는 말에 맞춤
+const OP_SEO_TITLE = {
+  "hobby-indoor": "제주 비 오는 날 가볼만한곳 — 어른도 좋은 실내 장소",
+  "edu-rainy": "제주 실내 가볼만한곳 — 아이랑 비 오는 날 가기 좋은 곳"
+};
 for (const o of OP_ALL) {
   if (!POSTED) { if (existing.has(o.k)) OPS.push(o); continue; }
   const s = SEO[o.k], q = POSTED.get(o.k), md = s && s.m ? s.m : (q ? "both" : "");
@@ -269,7 +274,8 @@ const opBody = (c) => { let n = 0; return String(c || "").split(/\n{2,}/).map((p
 const opToc = (c, FILE) => { const h = opHeads(c); return h.length >= 3 ? `<nav class="op-toc"><h4>목차</h4><ol>${h.map((t, i) => `<li><a href="${FILE}#sec${i}">${esc(t)}</a></li>`).join("")}</ol></nav>` : ""; };
 const opDate = (o) => (/^\d{4}-\d{2}-\d{2}/.test(o.at || "") ? o.at.slice(0, 10) : "");
 const boardHref = (b) => "community.html?board=" + encodeURIComponent(b);
-for (const o of OPS) {
+for (const o0 of OPS) {
+  const o = OP_SEO_TITLE[o0.k] ? { ...o0, title: OP_SEO_TITLE[o0.k] } : o0;
   const file = `info/${o.k}.html`;
   const desc = cut(o.content, 150);
   const rel = OPS.filter((x) => x.k !== o.k && x.board === o.board).slice(0, 5);
