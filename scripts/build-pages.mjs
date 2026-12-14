@@ -361,7 +361,7 @@ const JANG = jctx.window.JANG_MARKETS || [], jangState = jctx.window.jangState;
   for (const m of JANG) {
     const file = `jang/${m.k}.html`, nm = short(m), up = upcoming(m, 8), nx = up.find((x) => !x.q) || up[0];
     const label = m.d.map((x) => x % 10 === 0 ? 10 : x).join("·") + "일장";
-    const nextTxt = nx.today ? `오늘(${md(nx.d)}) 열려요` : `다음 장날 ${md(nx.d)}`;
+    const nextTxt = nx.today ? `오늘 ${md(nx.d)} 장 열려요` : `다음 장날 ${md(nx.d)}`;
     const same = JANG.filter((x) => x.k !== m.k && x.d.join() === m.d.join());
     const near = JANG.filter((x) => x.k !== m.k && x.s.split(" ")[0] === m.s.split(" ")[0] && !same.includes(x));
     const desc = `${m.n}은 매달 ${dayList(m).join("·")}일에 열립니다. ${nx.today ? "오늘 장이 열려요" : "다음 장날은 " + md(nx.d) + "이에요"}. 주소·전화번호와 앞으로 열리는 장날을 한눈에 볼 수 있어요.`;
