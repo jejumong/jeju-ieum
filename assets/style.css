@@ -2577,3 +2577,19 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .ob-v{color:var(--ink-2);font-weight:700;white-space:nowrap;font-size:13.5px}
 .op-note,.art-body p.op-note{display:block;font-size:12.5px !important;line-height:1.6;color:var(--ink-3) !important;margin:-4px 0 12px}
 @media(max-width:720px){.ob-row{grid-template-columns:minmax(56px,7.5em) 1fr auto;gap:8px;font-size:13px}.op-bars{padding:12px 12px}}
+
+/* 오일장별 페이지 (jang/) */
+.jg .art-head h1{font-size:30px}
+.jg-next{margin:18px 0 6px;padding:20px 22px;border-radius:var(--r-lg);background:var(--citrus-50);border:1px solid var(--citrus-100);border-left:6px solid var(--c);font-size:26px;font-weight:800;letter-spacing:-0.03em;color:var(--ink)}
+.jg-next small{display:block;font-size:13px;font-weight:800;color:var(--citrus-700);margin-bottom:2px}
+.jg-next em{font-style:normal;color:var(--c)}
+.jg h2{font-size:19px;font-weight:800;margin:26px 0 10px}
+.jg-up{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.jg-up li{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;color:var(--ink-2)}
+.jg-up li.t{background:var(--c);border-color:var(--c);color:#fff}
+.jg-up li.q{border-style:dashed;color:var(--ink-3);font-weight:600}
+.jg-rel h2{margin:26px 0 10px}.jg-rel ul.dots li a{color:var(--sea-700);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.jg-acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+@media(max-width:720px){.jg .art-head h1{font-size:24px}.jg-next{font-size:21px;padding:16px 18px}}
+.jg .jn-note{font-size:13.5px;color:var(--ink-3);line-height:1.75;background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--r);padding:14px 18px}
+.jg .jn-note b{color:var(--ink-2)}
