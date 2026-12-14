@@ -595,7 +595,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           ddGroup("주제 게시판", boardLinks(["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙"])) +
           ddGroup("지역 게시판", boardLinks(["제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"])) },
     { id: "contact", label: "참여·문의", href: "events.html", match: ["contact", "events", "survey"],
-      dd: ddGroup("참여", [["📝 설문·이벤트", "events.html"]], "auto") + ddGroup("문의", [["문의·제보", "contact.html"], ["정보 정정 요청", "contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "contact.html?type=" + encodeURIComponent("입점·제휴 문의")]], "auto") }
+      dd: ddGroup("참여", [["📝 설문·이벤트", "events.html"]], "auto") + ddGroup("문의", [["문의·제보", "contact.html"], ["정보 정정 요청", "/contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "/contact.html?type=" + encodeURIComponent("입점·제휴 문의")]], "auto") }
   ];
 
   /* 휴대폰 메뉴: PC와 같은 7개 + '전체 메뉴'를 그림과 함께 4칸×2줄로 (스크롤하면 작게 접힘) */
@@ -680,8 +680,8 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
         '<div class="footer-col"><h4>참여·안내</h4>' +
           '<a href="events.html">설문·이벤트</a>' +
           '<a href="contact.html">문의·제보</a>' +
-          '<a href="contact.html?type=' + encodeURIComponent("정보 정정 요청") + '">정보 정정 요청</a>' +
-          '<a href="contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">입점·제휴 문의</a>' +
+          '<a href="/contact.html?type=' + encodeURIComponent("정보 정정 요청") + '">정보 정정 요청</a>' +
+          '<a href="/contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">입점·제휴 문의</a>' +
           '<a href="about.html#principles">정보 운영 원칙</a>' +
         '</div>' +
       '</div>' +
@@ -690,7 +690,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
         '<div class="footer-links">' +
           '<a href="terms.html">이용약관</a>' +
           '<a href="privacy.html"><b>개인정보처리방침</b></a>' +
-          '<a href="contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">제휴문의</a>' +
+          '<a href="/contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">제휴문의</a>' +
         '</div>' +
       '</div></div>' +
     '</footer>';
@@ -702,7 +702,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
     var here = location.pathname.split("/").pop() || "", ty = new URLSearchParams(location.search).get("type") || "";
     var SUB = [["📝", "설문·이벤트", "events.html", here === "events.html" || here === "survey.html", "설문에 참여하고 결과 보기"],
       ["✉️", "문의·제보", "contact.html", here === "contact.html" && ty !== "정보 정정 요청", "궁금한 점·동네 소식 알리기"],
-      ["✍️", "정보 정정 요청", "contact.html?type=" + encodeURIComponent("정보 정정 요청") + "#ask", here === "contact.html" && ty === "정보 정정 요청", "틀린 정보 바로잡기"],
+      ["✍️", "정보 정정 요청", "/contact.html?type=" + encodeURIComponent("정보 정정 요청") + "#ask", here === "contact.html" && ty === "정보 정정 요청", "틀린 정보 바로잡기"],
       ["🏪", "입점·제휴 문의", "seller-request.html?board=" + encodeURIComponent("제주상점"), here === "seller-request.html", "제주상점 입점·공구 제안"]];
     var ph = document.querySelector(".page-head .inner > div") || document.querySelector(".page-head .inner");
     if (ph) ph.insertAdjacentHTML("beforeend", '<nav class="sub-tabs" aria-label="참여·문의 메뉴">' + SUB.map(function (t) {
