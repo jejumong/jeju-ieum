@@ -36,7 +36,7 @@ const cut = (s, n) => { s = strip(s).replace(/\s+/g, " ").trim(); return s.lengt
 const VER = (rd("index.html").match(/style\.css\?v=([\w]+)/) || [])[1] || "1";
 const stageLabel = (id) => (GUIDE_STAGES.find((s) => s.id === id) || {}).label || id;
 
-function page({ file, title, desc, active, body, jsonld, extraScripts = "", ogType = "article" }) {
+function page({ file, title, desc, active, body, jsonld, extraScripts = "", ogType = "article", canon = "" }) {
   const url = SITE + file;
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -45,7 +45,7 @@ function page({ file, title, desc, active, body, jsonld, extraScripts = "", ogTy
 <base href="../">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${canon ? SITE + canon : url}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="제주이음">
 <meta property="og:title" content="${esc(title)}">
@@ -245,6 +245,8 @@ try {
 const infoDir = path.join(ROOT, "info"); if (!fs.existsSync(infoDir)) fs.mkdirSync(infoDir);
 const existing = new Set(fs.readdirSync(infoDir).filter((x) => x.endsWith(".html")).map((x) => x.slice(0, -5)));
 const OPS = [];
+// 같은 주제의 가이드가 있는 운영자 글 — 검색 대표 주소를 가이드로 모음 (페이지는 그대로 두고 사이트맵·RSS에서만 뺌)
+const OP_CANON = { waste: "guide/waste.html" };
 for (const o of OP_ALL) {
   if (!POSTED) { if (existing.has(o.k)) OPS.push(o); continue; }
   const s = SEO[o.k], q = POSTED.get(o.k), md = s && s.m ? s.m : (q ? "both" : "");
@@ -272,7 +274,7 @@ for (const o of OPS) {
   const desc = cut(o.content, 150);
   const rel = OPS.filter((x) => x.k !== o.k && x.board === o.board).slice(0, 5);
   wr(file, page({
-    file, title: `${o.title} — 제주이음`, desc, active: "community",
+    file, title: `${o.title} — 제주이음`, desc, active: "community", canon: OP_CANON[o.k] || "",
     jsonld: { "@context": "https://schema.org", "@type": "Article", headline: o.title, description: desc, inLanguage: "ko", ...(opDate(o) ? { datePublished: opDate(o), dateModified: opDate(o) } : {}),
       author: { "@type": "Organization", name: "제주이음" }, publisher: { "@type": "Organization", name: "제주이음" }, mainEntityOfPage: SITE + file },
     body: `<main class="wrap" style="padding-top:28px;max-width:820px">
@@ -335,7 +337,7 @@ const urls = [
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
   ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["events.html", today, "0.6"], ["survey.html", today, "0.7"],
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
-  ...OPS.map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"]),
+  ...OPS.filter((o) => !OP_CANON[o.k]).map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"]),
   ...NOTES.map((q) => [`note/${q.id}.html`, String(q.updated_at || q.created_at || "").slice(0, 10) || today, "0.8"])
 ];
 wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
@@ -349,7 +351,7 @@ ${urls.map(([u, d, pr]) => `  <url><loc>${esc(SITE + u)}</loc><lastmod>${/^\d{4}
   const items = [
     ...GUIDES.map((g) => ({ t: g.title, u: `guide/${g.id}.html`, d: cut(g.lead, 200), date: g.updated })),
     ...PROGRAMS.filter((p) => p.id).map((p) => ({ t: p.title || p.name, u: `program/${p.id}.html`, d: cut(p.summary || p.desc || p.who || "", 200), date: PROGRAMS_CHECKED })),
-    ...OPS.map((o) => ({ t: o.title, u: `info/${o.k}.html`, d: cut(o.content, 200), date: opDate(o) || today }))
+    ...OPS.filter((o) => !OP_CANON[o.k]).map((o) => ({ t: o.title, u: `info/${o.k}.html`, d: cut(o.content, 200), date: opDate(o) || today }))
   ].filter((x) => x.t);
   wr("rss.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
