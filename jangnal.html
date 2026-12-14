@@ -217,10 +217,10 @@
   function drawList(){
     document.getElementById("jn-list").innerHTML = M.map(function(m){
       return '<div class="jn-card" id="m-' + m.k + '" style="--c:' + m.c + '">' +
-        '<div class="t"><div><b>' + esc(m.n) + '</b><div class="days">' + daysLabel(m) + ' · ' + esc(m.s) + '</div></div>' + '</div>' +
+        '<div class="t"><div><b><a href="jang/' + m.k + '.html" style="color:inherit;text-decoration:none">' + esc(m.n) + '</a></b><div class="days">' + daysLabel(m) + ' · ' + esc(m.s) + '</div></div>' + '</div>' +
         '<div class="next">' + nextOpen(m) + '</div>' +
         '<div class="addr">📍 ' + esc(m.addr) + '</div>' +
-        '<div class="acts"><a href="https://map.kakao.com/link/search/' + encodeURIComponent(m.q) + '" target="_blank" rel="noopener">카카오맵</a>' +
+        '<div class="acts"><a href="jang/' + m.k + '.html" style="background:#fff;border-color:var(--c);color:var(--ink)">장날 자세히 ›</a><a href="https://map.kakao.com/link/search/' + encodeURIComponent(m.q) + '" target="_blank" rel="noopener">카카오맵</a>' +
         '<a href="https://map.naver.com/p/search/' + encodeURIComponent(m.q) + '" target="_blank" rel="noopener">네이버지도</a>' +
         (m.tel ? '<a href="tel:' + m.tel + '">📞 ' + m.tel + '</a>' : '') + '</div></div>';
     }).join("");

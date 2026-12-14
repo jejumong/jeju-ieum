@@ -344,6 +344,90 @@ catch (e) { console.log("제주살이 기록 글 확인 실패 — note 페이�
   } else NOTES = had.map((f) => ({ id: f.slice(0, -5), created_at: "" }));   // 서버에 못 닿으면 있던 페이지를 사이트맵에 그대로
 }
 
+/* ───────── 오일장별 페이지 (jang/<k>.html) — "함덕오일장"처럼 장 이름으로 검색하는 사람에게 다음 장날을 바로 ─────────
+   하루 3번 다시 만들 때마다 다음 장날이 바뀌고, 화면에서도 jangnal-data.js 로 오늘 날짜에 맞춰 다시 계산 */
+const jctx = { window: {} }; vm.createContext(jctx);
+vm.runInContext(rd("assets/jangnal-data.js"), jctx, { filename: "jangnal-data.js" });
+const JANG = jctx.window.JANG_MARKETS || [], jangState = jctx.window.jangState;
+{
+  const jdir = path.join(ROOT, "jang"); if (!fs.existsSync(jdir)) fs.mkdirSync(jdir);
+  const k0 = new Date(Date.now() + 9 * 3600e3), T0 = new Date(k0.getUTCFullYear(), k0.getUTCMonth(), k0.getUTCDate());
+  const WD = ["일", "월", "화", "수", "목", "금", "토"];
+  const md = (d) => `${d.getMonth() + 1}월 ${d.getDate()}일(${WD[d.getDay()]})`;
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const short = (m) => m.n.replace(/ (민속|향토)?오일장.*$/, " 오일장").replace("제주시 오일장", "제주시 민속오일장");
+  const dayList = (m) => { const a = []; for (let t = 1; t <= 31; t++) if (m.d.some((x) => x % 10 === t % 10)) a.push(t); return a.filter((t) => t !== 31 || m.d.indexOf(1) < 0); };
+  const upcoming = (m, n) => { const out = []; for (let i = 0; out.length < n && i < 120; i++) { const d = new Date(T0); d.setDate(d.getDate() + i); const st = jangState(m, d); if (st) out.push({ d, q: st === 2, today: i === 0 }); } return out; };
+  for (const m of JANG) {
+    const file = `jang/${m.k}.html`, nm = short(m), up = upcoming(m, 8), nx = up.find((x) => !x.q) || up[0];
+    const label = m.d.map((x) => x % 10 === 0 ? 10 : x).join("·") + "일장";
+    const nextTxt = nx.today ? `오늘(${md(nx.d)}) 열려요` : `다음 장날 ${md(nx.d)}`;
+    const same = JANG.filter((x) => x.k !== m.k && x.d.join() === m.d.join());
+    const near = JANG.filter((x) => x.k !== m.k && x.s.split(" ")[0] === m.s.split(" ")[0] && !same.includes(x));
+    const desc = `${m.n}은 매달 ${dayList(m).join("·")}일에 열립니다. ${nx.today ? "오늘 장이 열려요" : "다음 장날은 " + md(nx.d) + "이에요"}. 주소·전화번호와 앞으로 열리는 장날을 한눈에 볼 수 있어요.`;
+    wr(file, page({
+      file, title: `${nm} 날짜 — ${nextTxt} — 제주이음`, desc, active: "",
+      jsonld: { "@context": "https://schema.org", "@type": "Place", name: m.n, alternateName: m.q, address: { "@type": "PostalAddress", streetAddress: m.addr, addressRegion: "제주특별자치도", addressCountry: "KR" }, ...(m.tel ? { telephone: m.tel } : {}), url: SITE + file },
+      extraScripts: `<script src="assets/jangnal-data.js?v=${VER}"></script>
+<script>(function(){ /* 화면을 연 날짜에 맞춰 다음 장날 다시 계산 */
+  var m = (window.JANG_MARKETS || []).filter(function(x){ return x.k === ${JSON.stringify(m.k)}; })[0]; if (!m) return;
+  var W = ["일","월","화","수","목","금","토"], T = jangTodayKST(), out = [];
+  for (var i = 0; out.length < 8 && i < 120; i++) { var d = new Date(T); d.setDate(d.getDate() + i); var s = jangState(m, d); if (s) out.push({ d: d, q: s === 2, t: i === 0 }); }
+  var f = function(d){ return (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + W[d.getDay()] + ")"; };
+  var nx = out.filter(function(x){ return !x.q; })[0] || out[0];
+  var big = document.getElementById("jg-next"); if (big) big.innerHTML = nx.t ? "<small>오늘</small>" + f(nx.d) + " <em>장이 열려요</em>" : "<small>다음 장날</small>" + f(nx.d);
+  var ul = document.getElementById("jg-up"); if (ul) ul.innerHTML = out.map(function(x){ return '<li class="' + (x.t ? "t" : "") + (x.q ? " q" : "") + '">' + f(x.d) + (x.t ? " · 오늘" : "") + (x.q ? " · 확인 필요" : "") + "</li>"; }).join("");
+})();</script>`,
+      body: `<main class="wrap" style="padding-top:28px;max-width:860px">
+  <div class="crumb"><a href="index.html">홈</a> › <a href="jangnal.html">오일장 달력</a> › ${esc(m.n)}</div>
+  <article class="art jg" style="--c:${m.c}">
+    <header class="art-head"><div class="chips"><span class="chip region">${esc(m.s)}</span><span class="chip stage">${label}</span></div>
+      <h1>${esc(nm)} 날짜 · 장날</h1>
+      <p class="lead">${esc(m.n)}은 날짜 끝자리가 ${m.d.map((x) => x % 10).join("·")}인 날, 매달 ${dayList(m).join("·")}일에 열립니다.</p></header>
+    <div class="jg-next" id="jg-next">${nx.today ? `<small>오늘</small>${md(nx.d)} <em>장이 열려요</em>` : `<small>다음 장날</small>${md(nx.d)}`}</div>
+    <h2>앞으로 열리는 장날</h2>
+    <ul class="jg-up" id="jg-up">${up.map((x) => `<li class="${x.today ? "t" : ""}${x.q ? " q" : ""}"><time datetime="${iso(x.d)}">${md(x.d)}</time>${x.today ? " · 오늘" : ""}${x.q ? " · 확인 필요" : ""}</li>`).join("")}</ul>
+    <h2>기본 정보</h2>
+    <div class="tbl-scroll"><table class="cmp two"><tbody>
+      <tr><th>장날</th><td>${label} — 매달 ${dayList(m).join("·")}일</td></tr>
+      <tr><th>주소</th><td>${esc(m.addr)}</td></tr>
+      ${m.tel ? `<tr><th>전화</th><td><a href="tel:${esc(m.tel)}">${esc(m.tel)}</a></td></tr>` : ""}
+      <tr><th>지역</th><td>${esc(m.s)}</td></tr>
+    </tbody></table></div>
+    <div class="jg-acts"><a class="btn soft" href="https://map.kakao.com/link/search/${encodeURIComponent(m.q)}" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="btn soft" href="https://map.naver.com/p/search/${encodeURIComponent(m.q)}" target="_blank" rel="noopener">네이버지도에서 보기</a></div>
+    <div class="art-body jg-rel">${same.length ? `<h2>같은 날 열리는 오일장</h2><ul class="dots">${same.map((x) => `<li><a href="jang/${x.k}.html">${esc(x.n)}</a> · ${esc(x.s)}</li>`).join("")}</ul>` : ""}
+    ${near.length ? `<h2>가까운 다른 오일장</h2><ul class="dots">${near.map((x) => `<li><a href="jang/${x.k}.html">${esc(x.n)}</a> · ${x.d.map((y) => y % 10 === 0 ? 10 : y).join("·")}일장</li>`).join("")}</ul>` : ""}</div>
+    <div class="jn-note" style="margin-top:22px"><b>꼭 확인</b> — 명절(설·추석) 앞뒤나 태풍 때는 장날이 바뀌거나 쉴 수 있어요. ${m.d.indexOf(1) > -1 ? "31일에 열리는지는 자료마다 달라서 '확인 필요'로 표시했어요. " : ""}${m.d.indexOf(10) > -1 || m.d.indexOf(5) > -1 ? "2월처럼 30일이 없는 달의 장날도 가기 전에 확인해 주세요. " : ""}여는 시간은 시장마다 달라요.</div>
+    <p style="margin:24px 0"><a class="btn ghost" href="jangnal.html">← 제주 오일장 9곳 달력 전체 보기</a></p>
+  </article>
+</main>`
+    }));
+  }
+}
+
+/* ───────── 축제정보: 구글 '이벤트' 검색 결과용 구조화 데이터 (festivals.html <head>) ─────────
+   festivals-data.js 는 한 줄에 축제 하나(JSON) — 끝나지 않았고 화면에 보이는(시작 21일 전부터) 축제만 넣음 */
+{
+  const FEST = rd("assets/festivals-data.js").split("\n").map((l) => l.trim().replace(/,$/, "")).filter((l) => l.startsWith('{"id"'))
+    .map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
+  const k0 = new Date(Date.now() + 9 * 3600e3), todayK = k0.toISOString().slice(0, 10);
+  const lim = new Date(k0.getTime() + 21 * 864e5).toISOString().slice(0, 10);
+  const evs = FEST.filter((f) => f.start && f.end && f.end >= todayK && f.start <= lim).map((f) => {
+    const org = (String(f.content || "").match(/주최:\s*([^·\n]+)/) || [])[1];
+    return { "@context": "https://schema.org", "@type": "Event", name: f.title, startDate: f.start, endDate: f.end,
+      eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: { "@type": "Place", name: f.loc || "제주", address: { "@type": "PostalAddress", streetAddress: f.loc || "", addressRegion: "제주특별자치도", addressCountry: "KR" },
+        ...(f.lat && f.lng ? { geo: { "@type": "GeoCoordinates", latitude: f.lat, longitude: f.lng } } : {}) },
+      description: cut(String(f.content || "").split(/\n\n/)[0], 200), image: [SITE + "assets/og-image.png"], url: SITE + "view.html?id=" + f.id,
+      ...(org ? { organizer: { "@type": "Organization", name: org.trim() } } : {}) };
+  });
+  let fh = rd("festivals.html");
+  const blk = `<!--ev--><script type="application/ld+json">${JSON.stringify(evs).replace(/</g, "\\u003c")}</script><!--/ev-->`;
+  fh = /<!--ev-->[\s\S]*?<!--\/ev-->/.test(fh) ? fh.replace(/<!--ev-->[\s\S]*?<!--\/ev-->/, evs.length ? blk : "") : fh.replace("</head>", (evs.length ? blk + "\n" : "") + "</head>");
+  fs.writeFileSync(path.join(ROOT, "festivals.html"), fh);
+  console.log(`축제 이벤트 정보 ${evs.length}개`);
+}
+
 /* ───────── sitemap.xml · robots.txt ───────── */
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
@@ -356,6 +440,7 @@ const urls = [
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
   ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["events.html", today, "0.6"], ["survey.html", today, "0.7"],
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
+  ...JANG.map((m) => [`jang/${m.k}.html`, today, "0.8"]),
   ...OPS.filter((o) => !OP_CANON[o.k]).map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"]),
   ...NOTES.map((q) => [`note/${q.id}.html`, String(q.updated_at || q.created_at || "").slice(0, 10) || today, "0.8"])
 ];
