@@ -51,6 +51,7 @@ table.adm-t .ttl small{color:var(--ink-4);font-size:12px}
 .bd.user{background:#fff1e3;color:#b35604}
 .num{width:76px;border:1px solid #dfe4ea;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;text-align:right}
 .num.saved{border-color:#17a06a;background:#effaf4}
+.num{cursor:ns-resize}.num:focus{cursor:text}.num.wheeling{border-color:#2b8ce6;background:#eef6ff}
 .sw{position:relative;display:inline-block;width:42px;height:24px;cursor:pointer}
 .sw input{display:none}
 .sw i{position:absolute;inset:0;background:#d7dde4;border-radius:99px;transition:.2s}
@@ -856,7 +857,7 @@ function boardOptions(sel, withAll){
     ALL_BOARDS.map(function(b){ return '<option' + (sel===b?' selected':'') + '>' + b + '</option>'; }).join("");
 }
 function drawPosts(){
-  M().innerHTML = '<h1>게시글 관리</h1><p class="sub">모든 게시판의 글을 열람하고 수정·삭제할 수 있습니다.' + (isBoss() ? ' 조회수·좋아요 칸은 숫자를 바꾸고 Enter를 누르면 바로 저장됩니다.' : '') + '</p>' +
+  M().innerHTML = '<h1>게시글 관리</h1><p class="sub">모든 게시판의 글을 열람하고 수정·삭제할 수 있습니다.' + (isBoss() ? ' 조회수·좋아요 칸은 숫자를 바꾸고 Enter를 누르면 바로 저장됩니다. 칸 위에 마우스를 올리고 휠을 돌려도 1씩(Shift를 누르면 10씩) 바뀌고, 멈추면 저장돼요.' : '') + '</p>' +
     '<div class="panel"><div class="toolbar">' +
       '<select id="f-board">' + boardOptions(postBoard, true) + '</select>' +
       '<input type="search" id="f-q" placeholder="제목·작성자·내용 검색" value="' + esc(postQ) + '">' +
@@ -900,6 +901,26 @@ function drawPostTable(){
   bindRowControls(document.getElementById("post-table"));
   paintBulk("posts");
 }
+/* 조회수·좋아요 칸: 칸을 누르지 않고 마우스를 올린 채 휠을 돌리면 숫자가 바로 오르내림
+   한 칸 1씩, Shift를 누른 채 돌리면 10씩 · 휠을 멈추고 0.6초 뒤 저장(Enter와 같은 저장) */
+(function(){
+  var acc = 0, tm = null, cur = null;
+  function commit(){ if (cur) { cur.dispatchEvent(new Event("change", { bubbles: true })); cur.classList.remove("wheeling"); } cur = null; }
+  document.addEventListener("wheel", function(e){
+    var inp = e.target.closest && e.target.closest("input.num");
+    if (!inp || inp.disabled || inp.readOnly) return;
+    e.preventDefault();   // 페이지가 같이 스크롤되지 않게
+    if (cur && cur !== inp) { clearTimeout(tm); commit(); }
+    var dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+    if (!dy && e.shiftKey) dy = e.deltaX;   // Shift+휠을 가로 스크롤로 보내는 브라우저
+    acc += dy; if (Math.abs(acc) < 40) return;   // 트랙패드처럼 잘게 들어오는 움직임은 모아서 한 칸
+    var steps = Math.round(acc / 100) || (acc > 0 ? 1 : -1); acc = 0;
+    var step = e.shiftKey ? 10 : 1;
+    inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) - steps * step);
+    cur = inp; inp.classList.add("wheeling");
+    clearTimeout(tm); tm = setTimeout(commit, 600);
+  }, { passive: false });
+})();
 function bindRowControls(root){
   root.querySelectorAll("input.num").forEach(function(inp){
     function save(){
