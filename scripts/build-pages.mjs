@@ -266,10 +266,23 @@ const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => {
 });
 // ■ 로 시작하는 줄은 소제목(h2)으로 바꿈 — 검색엔진이 글 구조를 읽을 수 있게
 const opHeads = (c) => String(c || "").split("\n").filter((l) => /^■\s*/.test(l)).map((l) => l.replace(/^■\s*/, "").trim());
+// 표(| 줄)·막대그래프(▮ 줄)·작은 글씨(※ 줄) — 커뮤니티 글(common.js contentHtml)과 같은 규칙
+const richKind = (t) => (/^\|.*\|$/.test(t) ? "tbl" : /^▮\s*\S/.test(t) ? "bar" : /^※\s*\S/.test(t) ? "note" : "");
+const richTable = (rows) => { const cells = rows.map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim())); const [head, ...body] = cells;
+  return `<div class="tbl-scroll op-tbl"><table class="cmp${head.length <= 2 ? " two" : ""}"><thead><tr>${head.map((c) => `<th>${linkify(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => (j ? `<td${c.length <= 9 ? ' class="nw"' : ""}>${linkify(c)}</td>` : `<th>${linkify(c)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`; };
+const richBars = (rows) => { const it = rows.map((r) => { const a = r.replace(/^▮\s*/, "").split("|").map((c) => c.trim()); return { l: a[0], v: parseFloat(String(a[1] || "0").replace(/,/g, "")) || 0, s: a[2] || a[1] || "" }; });
+  const mx = Math.max(1, ...it.map((x) => x.v));
+  return `<div class="op-bars">${it.map((x) => `<div class="ob-row"><span class="ob-l">${linkify(x.l)}</span><span class="ob-t"><i style="width:${Math.max(x.v ? 2 : 0, Math.round((x.v / mx) * 100))}%"></i></span><span class="ob-v">${linkify(x.s)}</span></div>`).join("")}</div>`; };
+const richText = (txt) => { const L = txt.split("\n"); let out = "", buf = [];
+  const flush = () => { const t = buf.join("\n").trim(); if (t) out += `<p>${linkify(t).replace(/\n/g, "<br>")}</p>`; buf = []; };
+  for (let i = 0; i < L.length;) { const k = richKind(L[i].trim());
+    if (!k) { buf.push(L[i]); i++; continue; }
+    flush(); const blk = []; while (i < L.length && richKind(L[i].trim()) === k) blk.push(L[i++].trim());
+    out += k === "tbl" ? richTable(blk) : k === "bar" ? richBars(blk) : blk.map((t) => `<p class="op-note">${linkify(t)}</p>`).join(""); }
+  flush(); return out; };
 const opBody = (c) => { let n = 0; return String(c || "").split(/\n{2,}/).map((para) => {
   const m = para.match(/^■\s*([^\n]+)\n?([\s\S]*)$/);
-  const p = (t) => (t.trim() ? `<p>${linkify(t.trim()).replace(/\n/g, "<br>")}</p>` : "");
-  return m ? `<h2 id="sec${n++}">${esc(m[1].trim())}</h2>${p(m[2])}` : p(para);
+  return m ? `<h2 id="sec${n++}">${esc(m[1].trim())}</h2>${richText(m[2])}` : richText(para);
 }).join(""); };
 const opToc = (c, FILE) => { const h = opHeads(c); return h.length >= 3 ? `<nav class="op-toc"><h4>목차</h4><ol>${h.map((t, i) => `<li><a href="${FILE}#sec${i}">${esc(t)}</a></li>`).join("")}</ol></nav>` : ""; };
 const opDate = (o) => (/^\d{4}-\d{2}-\d{2}/.test(o.at || "") ? o.at.slice(0, 10) : "");

@@ -305,16 +305,39 @@ function linkCardHtml(url, info) {
   return '<a class="lk-card" href="' + url.replace(/"/g, "&quot;") + '"' + (ext ? ' target="_blank" rel="noopener nofollow ugc"' : '') + '>' + linkCardInner(url, info) + '</a>';
 }
 function contentHtml(text, links) {
-  // 주소만 있는 줄은 링크 상자로
-  var lines = String(text || "").split("\n"), out = "";
-  lines.forEach(function (l, i) {
-    var t = l.trim();
-    if (/^https?:\/\/[^\s]+$/i.test(t)) { out += linkCardHtml(t, links && links[t]); return; }
+  // 주소만 있는 줄은 링크 상자로, | 로 시작하는 줄 묶음은 표로, ▮ 줄 묶음은 막대그래프로
+  var lines = String(text || "").split("\n"), out = "", i = 0;
+  while (i < lines.length) {
+    var t = lines[i].trim(), last = i === lines.length - 1;
+    var kind = richKind(t);
+    if (kind) {
+      var blk = [];
+      while (i < lines.length && richKind(lines[i].trim()) === kind) { blk.push(lines[i].trim()); i++; }
+      out += kind === "tbl" ? richTable(blk, inlineLinks) : richBars(blk, inlineLinks);
+      if (i < lines.length && !lines[i].trim()) i++;   // 표·그래프 바로 뒤 빈 줄 하나는 간격으로 대신
+      continue;
+    }
+    if (/^https?:\/\/[^\s]+$/i.test(t)) { out += linkCardHtml(t, links && links[t]); i++; continue; }
     // ■ 로 시작하는 줄은 소제목으로 (검색용 페이지와 같은 모양)
-    if (/^■\s*\S/.test(t)) { out += '<span class="pv-h">' + inlineLinks(t.replace(/^■\s*/, "")) + '</span>'; return; }
-    out += inlineLinks(l) + (i < lines.length - 1 ? "\n" : "");
-  });
+    if (/^■\s*\S/.test(t)) { out += '<span class="pv-h">' + inlineLinks(t.replace(/^■\s*/, "")) + '</span>'; i++; continue; }
+    // ※ 로 시작하는 줄은 작은 글씨 출처·참고
+    if (/^※\s*\S/.test(t)) { out += '<span class="op-note">' + inlineLinks(t) + '</span>'; i++; continue; }
+    out += inlineLinks(lines[i]) + (last ? "" : "\n"); i++;
+  }
   return out;
+}
+/* 표·막대그래프 (커뮤니티 글과 검색용 페이지가 같은 규칙) */
+function richKind(t) { return /^\|.*\|$/.test(t) ? "tbl" : (/^▮\s*\S/.test(t) ? "bar" : ""); }
+function richTable(rows, fmt) {
+  var cells = rows.map(function (r) { return r.replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }); });
+  var head = cells[0], body = cells.slice(1);
+  return '<div class="tbl-scroll op-tbl"><table class="cmp' + (head.length <= 2 ? ' two' : '') + '"><thead><tr>' + head.map(function (c) { return '<th>' + fmt(c) + '</th>'; }).join("") +
+    '</tr></thead><tbody>' + body.map(function (r) { return '<tr>' + r.map(function (c, j) { return j ? '<td' + (c.length <= 9 ? ' class="nw"' : '') + '>' + fmt(c) + '</td>' : '<th>' + fmt(c) + '</th>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+}
+function richBars(rows, fmt) {
+  var it = rows.map(function (r) { var a = r.replace(/^▮\s*/, "").split("|").map(function (c) { return c.trim(); }); return { l: a[0], v: parseFloat(String(a[1] || "0").replace(/,/g, "")) || 0, s: a[2] || a[1] || "" }; });
+  var mx = Math.max.apply(null, it.map(function (x) { return x.v; }).concat([1]));
+  return '<div class="op-bars">' + it.map(function (x) { return '<div class="ob-row"><span class="ob-l">' + fmt(x.l) + '</span><span class="ob-t"><i style="width:' + Math.max(x.v ? 2 : 0, Math.round(x.v / mx * 100)) + '%"></i></span><span class="ob-v">' + fmt(x.s) + '</span></div>'; }).join("") + '</div>';
 }
 function inlineLinks(text) {
   var d = document.createElement("div"); d.textContent = text || ""; var h = d.innerHTML;

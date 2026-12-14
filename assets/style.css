@@ -2563,3 +2563,17 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .dd-card .dc-items i{font-size:12.5px;padding:3px 9px}
 .dd-survey{margin-top:8px;padding:8px 12px;box-shadow:none;border-radius:10px}
 .dd-survey b{font-size:13.5px;flex:1}.dd-survey small{display:none}.dd-survey em{padding:4px 10px;font-size:12.5px}
+/* 운영자 글 표·막대그래프 (커뮤니티 글·검색용 페이지 공통) */
+.op-tbl{white-space:normal;margin:12px 0 16px;background:#fff}
+.op-tbl table.cmp{font-size:14px;min-width:520px}
+.op-tbl table.cmp.two{min-width:0}
+.op-tbl td.nw{white-space:nowrap}
+.op-tbl table.cmp td,.op-tbl table.cmp th{padding:10px 12px}
+.op-bars{white-space:normal;display:flex;flex-direction:column;gap:7px;margin:12px 0 14px;padding:16px 18px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--r)}
+.ob-row{display:grid;grid-template-columns:minmax(64px,9.5em) 1fr auto;align-items:center;gap:10px;font-size:14px;line-height:1.4}
+.ob-l{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.ob-t{height:14px;background:#fff;border-radius:99px;overflow:hidden;border:1px solid var(--line-2)}
+.ob-t i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),#5fa8e6);border-radius:99px}
+.ob-v{color:var(--ink-2);font-weight:700;white-space:nowrap;font-size:13.5px}
+.op-note,.art-body p.op-note{display:block;font-size:12.5px !important;line-height:1.6;color:var(--ink-3) !important;margin:-4px 0 12px}
+@media(max-width:720px){.ob-row{grid-template-columns:minmax(56px,7.5em) 1fr auto;gap:8px;font-size:13px}.op-bars{padding:12px 12px}}
