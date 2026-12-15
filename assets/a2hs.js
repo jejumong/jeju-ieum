@@ -37,6 +37,8 @@
 
   function show() {
     if (document.getElementById("ji-a2hs") || blocked()) return;
+    /* 홈의 '오늘의 제주' 창이 떠 있거나 곧 뜰 예정이면 기다렸다가, 그 창을 닫은 뒤에 띄움 (창 두 개가 겹치지 않게) */
+    if (document.getElementById("tdSheet") || window.__tdWillOpen) { window.__a2Queued = true; return; }
     var st = document.createElement("style");
     st.textContent =
       "#ji-a2hs{position:fixed;inset:0;z-index:9995;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,22,40,.45);animation:a2f .2s ease}" +
@@ -74,6 +76,7 @@
       else ls("ji_a2hs_until", String(Date.now() + 3600e3));   // '확인했어요'(바깥 누름 포함)는 1시간 뒤 다시
       if (ios) ls("ji_push_ios", String(Date.now() + 7 * 864e5));   // 아이폰: 같은 내용의 아래쪽 알림 띠는 일주일 쉼
       w.remove();
+      if (typeof window.__a2Closed === "function") window.__a2Closed();   // 기다리던 '오늘의 제주' 창이 있으면 이어서
     };
     w.querySelector(".a2-ok").onclick = function () { close("ok"); };
     w.querySelectorAll(".a2-sub button").forEach(function (b) { b.onclick = function () { close(b.dataset.k); }; });
@@ -83,6 +86,7 @@
       deferred.userChoice.then(function (r) { deferred = null; if (r && r.outcome === "accepted") { ls("ji_a2hs_never", "1"); w.remove(); } });
     };
   }
+  window.__a2Show = show;
   window.JI_A2HS = { show: function () { ls("ji_a2hs_until", "0"); ls("ji_a2hs_never", "0"); show(); } };
   var go = function () { setTimeout(show, 900); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
