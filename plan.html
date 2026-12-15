@@ -30,7 +30,8 @@
 .pl-seg button.on.doing{border-color:#f59f00;background:#fff8e6;color:#b45309}
 .pl-feed a{display:block;padding:11px 0;border-top:1px solid var(--line-2);font-size:14.5px;color:var(--ink);text-decoration:none;line-height:1.5}
 .pl-feed em{font-style:normal;font-size:12px;font-weight:800;color:#d9480f;margin-right:6px}
-.pl-edit{font-size:14px;font-weight:700;color:var(--sea-700);background:none;border:0;cursor:pointer;padding:4px 0;font-family:inherit;white-space:nowrap}
+.pl-edit{font-size:13.5px;font-weight:800;color:var(--sea-700);background:#eef6ff;border:1px solid #cfe3fb;border-radius:999px;cursor:pointer;padding:6px 12px;font-family:inherit;white-space:nowrap}
+.pl-edit:hover{background:#e2efff}
 .pl-f label.t{display:block;font-size:14px;font-weight:800;margin:14px 0 7px;color:var(--ink-2)}
 .pl-f input.pl-num,.pl-f textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;box-sizing:border-box}
 .pl-ym{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}
@@ -101,7 +102,7 @@
     var dd = dday(p), pg = progress(p);
     var tags = (p.areas || []).concat([p.adults ? "어른 " + p.adults + "명" : "", p.kids ? "아이 " + p.kids + "명" + (p.school && p.school !== "아이 없음" ? " · " + p.school : "") : "", p.house || "", p.budget ? "집세 월 " + p.budget + "만 원" : ""]).filter(Boolean);
     return '<div class="' + (sample ? "pl-sample" : "") + '"><section class="pl-card"><div class="pl-top"><div><div class="pl-sub">' + (p.ym ? (+p.ym.slice(0, 4)) + "년 " + (+p.ym.slice(5, 7)) + "월 이주 목표" : "이주 시기 미정") + '</div>' +
-      '<div class="pl-dday">' + (dd == null ? "D-?" : dd > 0 ? "D-" + dd : dd === 0 ? "D-DAY" : "이주 " + (-dd) + "일째") + '</div></div>' + (sample ? "" : '<button class="pl-edit" id="edit">계획 고치기</button>') + '</div>' +
+      '<div class="pl-dday">' + (dd == null ? "D-?" : dd > 0 ? "D-" + dd : dd === 0 ? "D-DAY" : "이주 " + (-dd) + "일째") + '</div></div>' + (sample ? "" : '<button class="pl-edit" id="edit">✏️ 계획 고치기</button>') + '</div>' +
       '<div class="pl-tags">' + tags.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("") + '</div>' +
       '<div class="pl-pg"><span>이주 준비</span><em>' + pg + '%</em></div><div class="pl-bar"><i style="width:' + pg + '%"></i></div>' +
       '<ul class="pl-ck">' + CK.map(function(c){ var v = (p.ck || {})[c[0]] || "";
