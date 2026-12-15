@@ -32,9 +32,10 @@
 .pl-feed em{font-style:normal;font-size:12px;font-weight:800;color:#d9480f;margin-right:6px}
 .pl-edit{font-size:14px;font-weight:700;color:var(--sea-700);background:none;border:0;cursor:pointer;padding:4px 0;font-family:inherit;white-space:nowrap}
 .pl-f label.t{display:block;font-size:14px;font-weight:800;margin:14px 0 7px;color:var(--ink-2)}
-.pl-f input[type=number],.pl-f textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;box-sizing:border-box}
-.pl-ym{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pl-ym select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;box-sizing:border-box;color:var(--ink)}
+.pl-f input.pl-num,.pl-f textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;box-sizing:border-box}
+.pl-ym{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}
+.pl-ym select{width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#6b7280 50%),linear-gradient(135deg,#6b7280 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px !important;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;box-sizing:border-box;color:var(--ink)}
+.pl-two>div{min-width:0}
 .pl-two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pl-two span{display:block;font-size:12.5px;color:var(--ink-4);margin-bottom:4px}
 .pl-chips{display:flex;flex-wrap:wrap;gap:6px}
 .pl-chips label{position:relative}.pl-chips input{position:absolute;opacity:0}
@@ -117,7 +118,7 @@
       '<label class="t">언제쯤 이주할 계획인가요?</label><div class="pl-ym"><select id="ymY"><option value="">년도</option>' + (function(){ var o = "", y0 = jangTodayKST().getFullYear(); for (var y = y0; y <= y0 + 5; y++) o += '<option' + ((p.ym || "").slice(0, 4) == y ? " selected" : "") + '>' + y + '</option>'; return o; })() + '</select>' +
         '<select id="ymM"><option value="">월</option>' + (function(){ var o = ""; for (var m = 1; m <= 12; m++) o += '<option value="' + ("0" + m).slice(-2) + '"' + ((p.ym || "").slice(5, 7) == ("0" + m).slice(-2) ? " selected" : "") + '>' + m + '월</option>'; return o; })() + '</select></div>' +
       '<label class="t">관심 있는 지역 (여러 곳 고를 수 있어요)</label>' + chips("areas", AREAS, p.areas, true) +
-      '<label class="t">함께 오는 가족</label><div class="pl-two"><div><span>어른</span><input type="number" inputmode="numeric" pattern="[0-9]*" id="adults" min="1" max="9" value="' + (p.adults || 1) + '"></div><div><span>아이</span><input type="number" inputmode="numeric" pattern="[0-9]*" id="kids" min="0" max="9" value="' + (p.kids || 0) + '"></div><div><span>집세 예산 (월, 만 원)</span><input type="number" inputmode="numeric" pattern="[0-9]*" id="budget" min="0" max="9999" value="' + (p.budget || "") + '" placeholder="예: 80"></div></div>' +
+      '<label class="t">함께 오는 가족</label><div class="pl-two"><div><span>어른</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="pl-num" id="adults" value="' + (p.adults || 1) + '"></div><div><span>아이</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="pl-num" id="kids" value="' + (p.kids || 0) + '"></div><div><span>집세 예산 (월, 만 원)</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="pl-num" id="budget" value="' + (p.budget || "") + '" placeholder="예: 80"></div></div>' +
       '<label class="t">아이 학교</label>' + chips("school", SCHOOLS, p.school || "아이 없음") +
       '<label class="t">찾는 집</label>' + chips("house", HOUSES, p.house || "아직 모름") +
       '<label class="t">메모 (나만 보여요)</label><textarea id="memo" rows="3" maxlength="500" placeholder="예: 바다 가까운 조용한 동네, 아이 학교까지 걸어서">' + esc(p.memo || "") + '</textarea>' +
@@ -138,6 +139,7 @@
       plan.ck = plan.ck || {}; plan.ck[seg.dataset.k] = b.dataset.v; draw(); save(plan, true); }; });
   }
   function bindForm(){
+    box.querySelectorAll(".pl-num").forEach(function(x){ x.addEventListener("input", function(){ var v = x.value.replace(/[^0-9]/g, ""); if (v !== x.value) x.value = v; }); });
     document.getElementById("save").onclick = function(){
       var vals = function(n){ return [].map.call(document.querySelectorAll('input[name="' + n + '"]:checked'), function(x){ return x.value; }); };
       var yy = document.getElementById("ymY").value, mm = document.getElementById("ymM").value;
