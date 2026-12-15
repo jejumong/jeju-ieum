@@ -589,6 +589,9 @@ html,body{touch-action:pan-x pan-y}
 .tm-quick button{border:1px solid #e3e7ec;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-3);cursor:pointer}
 .tm-quick button:hover{border-color:var(--sea);color:var(--sea)}
 @media (max-width:760px){ .tm-date{width:100%;justify-content:space-between} .tm-date input{flex:1;min-width:0;font-size:16px} }
+.td-acts{display:grid;grid-template-columns:repeat(3,max-content);gap:8px;margin-top:14px}
+.td-acts .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;margin:0;box-sizing:border-box;line-height:1.2;white-space:nowrap}
+@media(max-width:640px){.td-acts{grid-template-columns:1fr 1fr}.td-acts .btn{width:100%;padding:12px 8px}.td-acts .btn.primary{grid-column:1/-1}}
 </style>
 </head>
 <body data-admin>
@@ -1466,7 +1469,7 @@ if (SRV) {
       '<label style="display:block;font-weight:700;margin:6px 0">사진</label><input type="file" id="td-file" accept="image/*">' +
       '<label style="display:block;font-weight:700;margin:14px 0 6px">찍은 곳 (예: 한동리 바닷가 · 오전 8시)</label><input id="td-place" maxlength="40" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit">' +
       '<label style="display:block;font-weight:700;margin:14px 0 6px">오늘의 한 줄 (100자 안쪽)</label><textarea id="td-line" maxlength="120" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea>' +
-      '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" id="td-save">오늘로 저장</button><button class="btn ghost" id="td-clear">오늘 것 지우기</button><a class="btn soft" href="../index.html" target="_blank">홈에서 보기 ↗</a></div><p class="sub" id="td-msg" style="margin-top:10px"></p></div>';
+      '<div class="td-acts"><button class="btn primary" id="td-save">오늘로 저장</button><button class="btn ghost" id="td-clear">오늘 것 지우기</button><a class="btn soft" href="../index.html" target="_blank">홈에서 보기 ↗</a></div><p class="sub" id="td-msg" style="margin-top:10px"></p></div>';
     var prev = document.getElementById("td-prev"), msg = document.getElementById("td-msg");
     function show(u){ img = u || ""; prev.style.backgroundImage = img ? 'url("' + img + '")' : ""; prev.textContent = img ? "" : "사진 없음"; }
     JIDB.call("today").then(function(t){ cur = t; if (t && t.d === k) { show(t.img); document.getElementById("td-place").value = t.place || ""; document.getElementById("td-line").value = t.line || ""; msg.textContent = "오늘 올린 내용이 홈에 나오고 있어요 (" + (t.at || "") + ")"; } else msg.textContent = t && t.d ? "마지막으로 올린 날: " + t.d + " — 오늘은 아직 올리지 않았어요" : "아직 올린 적이 없어요"; }, function(){});

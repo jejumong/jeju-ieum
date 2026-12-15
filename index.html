@@ -330,6 +330,15 @@ function hico(k, sz){ sz = sz || 20; return '<svg viewBox="0 0 24 24" width="' +
     /* 창이 열려 있는 동안 오늘 사진이 늦게 도착하면: 창을 닫지 않고 안의 내용만 바꿈 */
     if ($("tdSheet")) { var tmp = document.createElement("div"); tmp.innerHTML = pop; $("tdSheet").innerHTML = tmp.querySelector("#tdSheet").innerHTML; bind(); }
     chip.onclick = openPop;
+    /* PC: 카드 사진을 누르면 크게 보기 — 사진이나 바깥 아무 곳을 누르거나 Esc 로 닫힘 */
+    var cp = document.querySelector("#tdCard .td-photo");
+    if (cp) { cp.style.cursor = "zoom-in"; cp.title = "크게 보기"; cp.onclick = function(){
+      if ($("tdZoom")) return;
+      document.body.insertAdjacentHTML("beforeend", '<div class="td-zoom" id="tdZoom" role="dialog" aria-label="오늘의 제주 사진"><img src="' + esc(img) + '" alt="오늘의 제주 사진">' + (place ? '<span>📍 ' + esc(place) + '</span>' : '') + '</div>');
+      var z = $("tdZoom"), shut = function(){ z.classList.remove("on"); document.removeEventListener("keydown", key2); setTimeout(function(){ z.remove(); }, 200); };
+      var key2 = function(e){ if (e.key === "Escape") shut(); };
+      z.onclick = shut; document.addEventListener("keydown", key2);
+      requestAnimationFrame(function(){ z.classList.add("on"); }); }; }
     var seen = null; try { seen = sessionStorage.getItem("ji_td_seen"); } catch (e) {}
     if (!render.started && mobile() && ls("ji_td_hide") !== key && seen !== key) setTimeout(openPop, 500);
     render.started = true;
