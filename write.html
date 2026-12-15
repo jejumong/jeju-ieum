@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261215b">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
 </head>
 <body data-active="">
 
@@ -198,7 +198,7 @@
 </main>
 
 <script src="assets/kmap.js?v=20261215b"></script>
-<script src="assets/common.js?v=20261215b"></script>
+<script src="assets/common.js?v=20261216a"></script>
 <script src="assets/db.js?v=20261215b"></script>
 <script src="assets/notify.js?v=20261215b"></script>
 <script src="assets/seed-trade.js?v=20261215b"></script>
@@ -417,24 +417,8 @@ document.getElementById("fest-name-find").addEventListener("click", function (e)
 
 /* 게시판별 말머리 — 부동산은 매물 종류(학교 근처·일년살이 포함) */
 function toggleExtra() {
-  var HEADS = {
-    "부동산": ["선택 안 함", "매매", "연세", "월세", "단기", "일년살이", "학교근처"],
-    "구인구직": ["구인", "알바", "단기·계절", "재택", "구직"],
-    "중고사고팔기": ["팝니다", "삽니다", "교환", "나눔", "기타"],
-    "동호회": ["운동·아웃도어", "문화·취미", "육아·가족", "봉사·마을", "공부·자기계발", "기타"],
-    "자유게시판": ["선택 안 함", "자유", "일상", "인사", "후기", "나눔", "고민"],
-    "질문하기": ["선택 안 함", "질문", "집·이사", "아이·학교", "병원·건강", "일·돈", "생활", "해결"],
-    "제주살이 기록": ["선택 안 함", "이주 준비", "생활 정보", "계절·날씨", "집·동네", "아이랑", "일·돈"],
-    "최신뉴스": ["선택 안 함", "뉴스", "공고", "행정", "날씨·재난", "교통"],
-    "생활정보": ["선택 안 함", "정보", "꿀팁", "행정", "쇼핑·택배", "집 관리", "후기"],
-    "취미·여행": ["선택 안 함", "오름·숲길", "바다", "맛집·카페", "가볼 만한 곳", "취미", "정보", "후기"],
-    "교육": ["선택 안 함", "질문", "정보", "학교", "방과후·학원", "체험", "농어촌유학"],
-    "건강웰빙": ["선택 안 함", "질문", "정보", "병원·약국", "운동", "마음 건강", "먹거리"],
-    "제주북쪽": ["선택 안 함", "자유", "질문", "동네소식", "정보", "맛집·카페", "나눔"], "제주동쪽": ["선택 안 함", "자유", "질문", "동네소식", "정보", "맛집·카페", "나눔"], "제주서쪽": ["선택 안 함", "자유", "질문", "동네소식", "정보", "맛집·카페", "나눔"], "제주남쪽": ["선택 안 함", "자유", "질문", "동네소식", "정보", "맛집·카페", "나눔"],
-    "제주상점": ["맛집·카페", "생활·수리", "건강·의료", "교육·학원", "농수산 직판", "숙박·체험", "기타"],
-    "축제정보": ["선택 안 함", "축제", "공연·음악", "전시·문화", "체험·행사", "마켓·장터", "먹거리", "자연·계절"],
-    "_": ["선택 안 함", "자유", "질문", "정보", "후기", "나눔"]
-  };
+  var HEADS = window.BOARD_HEADS;   // 목록은 common.js 에 (관리자 콘솔과 같이 씀)
+
   var v = document.getElementById("board").value;
   var trade = ["구인구직", "부동산", "중고사고팔기", "특가공구"].indexOf(v) > -1;
   document.getElementById("extra-trade").style.display = trade ? "block" : "none";
