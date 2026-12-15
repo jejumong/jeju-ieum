@@ -173,7 +173,7 @@ case 'account_delete': {
   q("DELETE FROM ji_club_joins WHERE applicant = ?", [$u['id']]);
   $joined = one("SELECT created_at FROM ji_users WHERE id = ?", [$u['id']])['created_at'] ?? null;
   q("DELETE FROM ji_users WHERE id = ?", [$u['id']]);
-  q("DELETE FROM ji_settings WHERE k = ?", ['al:' . $u['id']]);
+  q("DELETE FROM ji_settings WHERE k = ?", ['al:' . $u['id']]); q("DELETE FROM ji_settings WHERE k = ?", ['pl:' . $u['id']]); q("DELETE FROM ji_quiz WHERE vid = ?", [$u['id']]);
   log_leave($joined, false);
   q("DELETE FROM ji_suspend_log WHERE user_id = ?", [$u['id']]);   // 탈퇴하면 이름이 남는 기록은 지움
   q("UPDATE ji_reports SET reporter_nick = '(탈퇴한 회원)' WHERE reporter = ?", [$u['id']]);
@@ -1047,6 +1047,42 @@ case 'survey_submit': {   // 설문 응답 저장 — 로그인한 회원만, �
   q("REPLACE INTO ji_survey (sid, user_id, data, created_at) VALUES (?,?,?,?)", [$sid, $u['id'], json_encode($o, JSON_UNESCAPED_UNICODE), now()]);
   out(['count' => (int)one("SELECT COUNT(*) c FROM ji_survey WHERE sid=?", [$sid])['c']]);
 }
+case 'quiz_answer': {   // 오늘의 퀴즈 답 — 로그인 없이도 (브라우저 번호 cid), 날짜마다 한 번만 (고칠 수 없음)
+  $d = (string)($R['d'] ?? ''); $pick = (int)($R['pick'] ?? -1);
+  if ($d !== date('Y-m-d')) fail('오늘 문제만 풀 수 있어요');
+  if ($pick < 0 || $pick > 3) fail('보기를 골라 주세요');
+  $vid = quiz_vid($R); if (!$vid) fail('참여 정보가 올바르지 않아요');
+  $ok = q("INSERT IGNORE INTO ji_quiz (qid, vid, pick, created_at) VALUES (?,?,?,?)", [$d, $vid, $pick, now()])->rowCount() > 0;
+  $mine = one("SELECT pick FROM ji_quiz WHERE qid=? AND vid=?", [$d, $vid]);
+  out(['saved' => $ok, 'pick' => $mine ? (int)$mine['pick'] : $pick, 'total' => (int)one("SELECT COUNT(*) c FROM ji_quiz WHERE qid=?", [$d])['c']]);
+}
+case 'quiz_stats': {   // 날짜별 참여 수 — 지난 날짜만 보기별 수를 공개 (오늘 문제는 답이 드러나지 않게 참여 수만), 내 답과 내 참여 날짜
+  $days = array_slice(array_values(array_filter((array)($R['days'] ?? []), function ($x) { return is_string($x) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $x); })), 0, 40);
+  $today = date('Y-m-d'); $vid = quiz_vid($R); $res = [];
+  foreach ($days as $d) {
+    $o = ['total' => (int)one("SELECT COUNT(*) c FROM ji_quiz WHERE qid=?", [$d])['c']];
+    if ($d < $today) { $o['by'] = [0, 0, 0, 0]; foreach (all("SELECT pick, COUNT(*) c FROM ji_quiz WHERE qid=? GROUP BY pick", [$d]) as $r) if ($r['pick'] >= 0 && $r['pick'] <= 3) $o['by'][(int)$r['pick']] = (int)$r['c']; }
+    $res[$d] = $o;
+  }
+  $mine = [];
+  if ($vid) foreach (all("SELECT qid, pick FROM ji_quiz WHERE vid=? ORDER BY qid DESC LIMIT 400", [$vid]) as $r) $mine[$r['qid']] = (int)$r['pick'];
+  out(['days' => $res, 'mine' => $mine]);
+}
+case 'today': {   // 오늘의 제주: 운영자가 올린 오늘 사진·한 줄 (누구나)
+  out(setting('today', null));
+}
+case 'plan_get': { $u = me($R); out(setting('pl:' . $u['id'], null)); }   // ji_settings 키는 40자까지라 'pl:' + 회원 id
+case 'plan_save': {   // 내 이주 계획 (회원만) — 정해진 칸만 저장
+  $u = me($R); $d = (array)($R['plan'] ?? []);
+  $ym = preg_match('/^\d{4}-\d{2}$/', (string)($d['ym'] ?? '')) ? $d['ym'] : '';
+  $areas = array_slice(array_values(array_filter(array_map(function ($x) { return str($x, 20); }, (array)($d['areas'] ?? [])))), 0, 6);
+  $house = in_array($d['house'] ?? '', ['연세', '월세', '전세', '매매', '학교 연계 집', '아직 모름'], true) ? $d['house'] : '';
+  $ck = []; foreach (['house', 'school', 'work', 'car', 'move'] as $k) { $v = $d['ck'][$k] ?? ''; $ck[$k] = in_array($v, ['', 'doing', 'done', 'na'], true) ? $v : ''; }
+  $o = ['ym' => $ym, 'areas' => $areas, 'adults' => max(1, min(9, (int)($d['adults'] ?? 1))), 'kids' => max(0, min(9, (int)($d['kids'] ?? 0))),
+        'school' => str($d['school'] ?? '', 20), 'house' => $house, 'budget' => max(0, min(9999, (int)($d['budget'] ?? 0))), 'ck' => $ck, 'memo' => str($d['memo'] ?? '', 500), 'at' => date('Y-m-d H:i')];
+  q("REPLACE INTO ji_settings (k, v, updated_at) VALUES (?,?,?)", ['pl:' . $u['id'], json_encode($o, JSON_UNESCAPED_UNICODE), now()]);
+  out($o);
+}
 case 'survey_stats': {   // 설문 참여 수와 (응답이 충분히 모이면) 중간값 결과 — 누구나 볼 수 있음, 한 사람의 답은 내보내지 않음
   $sid = (string)($R['sid'] ?? '');
   if (!isset(SURVEYS[$sid])) fail('없는 설문이에요');
@@ -1093,7 +1129,7 @@ case 'admin_op_seo': {   // 운영자 글 등록 방식 저장 — items: [{k, m
 }
 case 'admin_set': {
   $me = admin($R); $k = $R['k'] ?? '';
-  if (!in_array($k, ['admin_ov', 'notices'], true)) fail('저장할 수 없는 항목이에요');
+  if (!in_array($k, ['admin_ov', 'notices', 'today'], true)) fail('저장할 수 없는 항목이에요');
   if ($k === 'admin_ov' && ($me['role'] ?? '') !== 'admin' && is_array($R['v'] ?? null)) {
     // 스텝: 프리미엄·조회수·좋아요는 바꿀 수 없음 → 저장된 값을 그대로 둠
     $old = setting('admin_ov', []); $old = is_array($old) ? $old : []; $nv = $R['v'];
@@ -1135,7 +1171,7 @@ case 'admin_user_delete': {   // 관리자만: 회원 탈퇴 처리 (관리자 �
     q("DELETE FROM ji_comments WHERE author = ?", [$id]);
   }
   q("DELETE FROM ji_sessions WHERE user_id = ?", [$id]); q("DELETE FROM ji_notifications WHERE user_id = ?", [$id]);
-  q("DELETE FROM ji_club_joins WHERE applicant = ?", [$id]); q("DELETE FROM ji_settings WHERE k = ?", ['al:' . $id]);
+  q("DELETE FROM ji_club_joins WHERE applicant = ?", [$id]); q("DELETE FROM ji_settings WHERE k = ?", ['al:' . $id]); q("DELETE FROM ji_settings WHERE k = ?", ['pl:' . $id]); q("DELETE FROM ji_quiz WHERE vid = ?", [$id]);
   $joined = one("SELECT created_at FROM ji_users WHERE id = ?", [$id])['created_at'] ?? null;
   q("DELETE FROM ji_users WHERE id = ?", [$id]);
   if ($joined) log_leave($joined, true);

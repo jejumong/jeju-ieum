@@ -438,7 +438,7 @@ const urls = [
   ...GUIDES.map((g) => [`guide/${g.id}.html`, g.updated, "0.8"]),
   ...SCHOOL_HOUSES.map((h) => [`house/${h.id}.html`, SCHOOL_HOUSES_CHECKED, "0.7"]),
   ...PROGRAMS.filter((p) => p.id).map((p) => [`program/${p.id}.html`, PROGRAMS_CHECKED, "0.7"]),
-  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["events.html", today, "0.6"], ["survey.html", today, "0.7"],
+  ["festivals.html", today, "0.6"], ["contests.html", today, "0.6"], ["events.html", today, "0.6"], ["survey.html", today, "0.7"], ["quiz.html", today, "0.7"],
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
   ...JANG.map((m) => [`jang/${m.k}.html`, today, "0.8"]),
   ...OPS.filter((o) => !OP_CANON[o.k]).map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"]),

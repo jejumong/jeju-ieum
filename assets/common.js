@@ -617,8 +617,8 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
       dd: ddGroup("안내", [["공지사항", "community.html?board=공지"]].concat(boardLinks(["제주살이 기록"]))) +
           ddGroup("주제 게시판", boardLinks(["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙"])) +
           ddGroup("지역 게시판", boardLinks(["제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"])) },
-    { id: "contact", label: "참여·문의", href: "events.html", match: ["contact", "events", "survey"],
-      dd: ddGroup("참여", [["📝 설문·이벤트", "events.html"]], "auto") + ddGroup("문의", [["문의·제보", "contact.html"], ["정보 정정 요청", "/contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "/contact.html?type=" + encodeURIComponent("입점·제휴 문의")]], "auto") }
+    { id: "contact", label: "참여·문의", href: "events.html", match: ["contact", "events", "survey", "quiz"],
+      dd: ddGroup("참여", [["📝 설문·이벤트", "events.html"], ["🧩 오늘의 퀴즈", "quiz.html"]], "auto") + ddGroup("문의", [["문의·제보", "contact.html"], ["정보 정정 요청", "/contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "/contact.html?type=" + encodeURIComponent("입점·제휴 문의")]], "auto") }
   ];
 
   /* 휴대폰 메뉴: PC와 같은 7개 + '전체 메뉴'를 그림과 함께 4칸×2줄로 (스크롤하면 작게 접힘) */
@@ -701,7 +701,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           '<a href="shops.html">제주상점</a>' +
         '</div>' +
         '<div class="footer-col"><h4>참여·안내</h4>' +
-          '<a href="events.html">설문·이벤트</a>' +
+          '<a href="events.html">설문·이벤트</a>' + '<a href="quiz.html">오늘의 퀴즈</a>' +
           '<a href="contact.html">문의·제보</a>' +
           '<a href="/contact.html?type=' + encodeURIComponent("정보 정정 요청") + '">정보 정정 요청</a>' +
           '<a href="/contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">입점·제휴 문의</a>' +
@@ -724,6 +724,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
   if (active === "contact") {
     var here = location.pathname.split("/").pop() || "", ty = new URLSearchParams(location.search).get("type") || "";
     var SUB = [["📝", "설문·이벤트", "events.html", here === "events.html" || here === "survey.html", "설문에 참여하고 결과 보기"],
+      ["🧩", "오늘의 퀴즈", "quiz.html", here === "quiz.html", "하루 한 문제, 내일 정답"],
       ["✉️", "문의·제보", "contact.html", here === "contact.html" && ty !== "정보 정정 요청", "궁금한 점·동네 소식 알리기"],
       ["✍️", "정보 정정 요청", "/contact.html?type=" + encodeURIComponent("정보 정정 요청") + "#ask", here === "contact.html" && ty === "정보 정정 요청", "틀린 정보 바로잡기"],
       ["🏪", "입점·제휴 문의", "seller-request.html?board=" + encodeURIComponent("제주상점"), here === "seller-request.html", "제주상점 입점·공구 제안"]];

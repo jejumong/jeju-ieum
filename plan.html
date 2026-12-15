@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 이주 계획 — 제주이음</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f74d0">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
+<link rel="stylesheet" href="assets/style.css?v=20261215a">
+<style>
+.pl-wrap{max-width:760px}
+.pl-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:14px;box-shadow:var(--sh-1)}
+.pl-card h2{margin:0 0 8px;font-size:17px}
+.pl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pl-dday{font-size:40px;font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1.1}
+.pl-sub{font-size:13.5px;color:var(--ink-3)}
+.pl-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pl-tags span{font-size:12.5px;background:#e7f5ff;color:#1971c2;border-radius:99px;padding:3px 10px;font-weight:700}
+.pl-pg{display:flex;justify-content:space-between;margin-top:16px;font-size:14px;font-weight:800}.pl-pg em{font-style:normal;color:#12b886}
+.pl-bar{height:12px;border-radius:99px;background:#eef0f3;overflow:hidden;margin:8px 0 2px}.pl-bar i{display:block;height:12px;background:linear-gradient(90deg,#20c997,#12b886);border-radius:99px;transition:width .3s}
+.pl-ck{list-style:none;margin:10px 0 0;padding:0}
+.pl-ck li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line-2);font-size:15px}
+.pl-ck li small{display:block;font-size:12.5px;color:var(--ink-4);margin-top:1px}
+.pl-seg{display:flex;gap:4px;flex:none}
+.pl-seg button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink-3);cursor:pointer}
+.pl-seg button.on{border-color:#12b886;background:#effaf4;color:#0b7a55}
+.pl-seg button.on[data-v=""]{border-color:#adb5bd;background:#f1f3f5;color:#495057}
+.pl-seg button.on.doing{border-color:#f59f00;background:#fff8e6;color:#b45309}
+.pl-feed a{display:block;padding:11px 0;border-top:1px solid var(--line-2);font-size:14.5px;color:var(--ink);text-decoration:none;line-height:1.5}
+.pl-feed em{font-style:normal;font-size:12px;font-weight:800;color:#d9480f;margin-right:6px}
+.pl-edit{font-size:14px;font-weight:700;color:var(--sea-700);background:none;border:0;cursor:pointer;padding:4px 0;font-family:inherit;white-space:nowrap}
+.pl-f label.t{display:block;font-size:14px;font-weight:800;margin:14px 0 7px;color:var(--ink-2)}
+.pl-f input[type=month],.pl-f input[type=number],.pl-f textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;box-sizing:border-box}
+.pl-two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.pl-two span{display:block;font-size:12.5px;color:var(--ink-4);margin-bottom:4px}
+.pl-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pl-chips label{position:relative}.pl-chips input{position:absolute;opacity:0}
+.pl-chips span{display:inline-block;padding:7px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--ink-3);cursor:pointer;background:#fff}
+.pl-chips input:checked + span{border-color:var(--sea);background:#eef6ff;color:var(--sea-700)}
+.pl-btn{display:block;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;font-size:15.5px;margin-top:18px;cursor:pointer}
+.pl-lock{text-align:center;padding:30px 20px}
+.pl-lock .btns{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.pl-sample{opacity:.55;pointer-events:none;filter:saturate(.6)}
+@media(max-width:560px){.pl-ck li{flex-direction:column;align-items:flex-start}.pl-two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-active="">
+
+<div class="page-head"><div class="inner">
+  <div>
+    <div class="crumb"><a href="index.html">홈</a> › <a href="profile.html">내 정보</a> › 내 이주 계획</div>
+    <h1>📋 내 이주 계획</h1>
+    <p>이주 목표와 관심 지역을 적어 두면 D-day와 준비 상황, 관심 지역 소식을 한 곳에서 볼 수 있어요.</p>
+  </div>
+</div></div>
+
+<main class="wrap pl-wrap" id="pl"></main>
+
+<script src="assets/common.js?v=20261215a"></script>
+<script src="assets/db.js?v=20261215a"></script>
+<script src="assets/jangnal-data.js?v=20261215a"></script>
+<script src="assets/school-housing-data.js?v=20261215a"></script>
+<script src="assets/programs-data.js?v=20261215a"></script>
+<script>
+(function(){
+  var box = document.getElementById("pl");
+  var esc = function(t){ var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; };
+  var AREAS = ["제주시 동 지역", "애월읍", "한림읍", "한경면", "조천읍", "구좌읍", "우도면", "서귀포시 동 지역", "대정읍", "안덕면", "남원읍", "표선면", "성산읍", "아직 모름"];
+  var MKT = { "제주시 동 지역": ["jeju"], "조천읍": ["hamdeok"], "구좌읍": ["sehwa"], "한림읍": ["hallim"], "한경면": ["hallim"], "서귀포시 동 지역": ["sgp", "jungmun"], "대정읍": ["daejeong"], "안덕면": ["daejeong"], "표선면": ["pyoseon"], "남원읍": ["pyoseon"], "성산읍": ["goseong"] };
+  var HOUSES = ["연세", "월세", "전세", "매매", "학교 연계 집", "아직 모름"];
+  var SCHOOLS = ["아이 없음", "어린이집·유치원", "초등학생", "중·고등학생"];
+  var CK = [["house", "🏠 집 구하기", "계약까지"], ["school", "🏫 학교·전학", "아이가 있다면"], ["work", "💼 일·수입", "제주에서 할 일 정하기"], ["car", "🚗 차량", "배로 싣고 오기·현지 구입"], ["move", "📦 이사·신구간", "이삿짐·전입신고"]];
+  var plan = null, editing = false, isNew = /new=1/.test(location.search);
+
+  function dday(p){ if (!p.ym) return null; var t = jangTodayKST(), d = new Date(+p.ym.slice(0, 4), +p.ym.slice(5, 7) - 1, 1); return Math.round((d - t) / 864e5); }
+  function progress(p){ var tot = 0, got = 0; CK.forEach(function(c){ var v = (p.ck || {})[c[0]] || ""; if (v === "na") return; tot++; got += v === "done" ? 1 : v === "doing" ? 0.5 : 0; }); return tot ? Math.round(got / tot * 100) : 0; }
+
+  function feed(p){
+    var out = [], T = jangTodayKST(), W = ["일","월","화","수","목","금","토"];
+    var ks = []; (p.areas || []).forEach(function(a){ (MKT[a] || []).forEach(function(k){ if (ks.indexOf(k) < 0) ks.push(k); }); });
+    var jm = [];
+    ks.forEach(function(k){ var m = JANG_MARKETS.filter(function(x){ return x.k === k; })[0]; if (!m) return;
+      for (var i = 0; i < 10; i++) { var d = new Date(T); d.setDate(d.getDate() + i); if (jangState(m, d) === 1) {
+        jm.push([i, [i === 0 ? "오늘" : i === 1 ? "내일" : "D-" + i, m.n + (i === 0 ? "이 열려요" : " · " + (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + W[d.getDay()] + ")"), "jang/" + k + ".html"]]); break; } } });
+    jm.sort(function(a, b){ return a[0] - b[0]; }).forEach(function(x){ out.push(x[1]); });
+    var hs = (window.SCHOOL_HOUSES || []).filter(function(h){ return (p.areas || []).some(function(a){ return (h.village || "").indexOf(a) === 0; }); });
+    if (hs.length) out.push(["학교 연계 집", "관심 지역에 " + hs.length + "곳 — " + hs.slice(0, 3).map(function(h){ return h.school; }).join("·") + (hs.length > 3 ? " 외" : "") + (hs.some(function(h){ return h.status === "open"; }) ? " (모집 중 있음)" : ""), "school.html"]);
+    var op = (window.PROGRAMS || []).filter(function(x){ return x.status === "open"; });
+    if (op.length) out.push(["모집 중", "이주·정착 지원 프로그램 " + op.length + "개가 지금 신청을 받고 있어요", "stay.html#programs-top"]);
+    var dd = dday(p);
+    if (dd != null && p.ym && (+p.ym.slice(5, 7) <= 3) && dd > 0) out.push(["신구간", "1월 말~2월 초 신구간에 이사·계약이 몰려요. 집은 12월부터 알아보는 게 좋아요", "guide/region.html"]);
+    out.push(["가이드", "이사 첫 달 정착 체크리스트 — 행정부터 마을 인사까지", "guide/settle-checklist.html"]);
+    return out;
+  }
+
+  function view(p, sample){
+    var dd = dday(p), pg = progress(p);
+    var tags = (p.areas || []).concat([p.adults ? "어른 " + p.adults + "명" : "", p.kids ? "아이 " + p.kids + "명" + (p.school && p.school !== "아이 없음" ? " · " + p.school : "") : "", p.house || "", p.budget ? "집세 월 " + p.budget + "만 원" : ""]).filter(Boolean);
+    return '<div class="' + (sample ? "pl-sample" : "") + '"><section class="pl-card"><div class="pl-top"><div><div class="pl-sub">' + (p.ym ? (+p.ym.slice(0, 4)) + "년 " + (+p.ym.slice(5, 7)) + "월 이주 목표" : "이주 시기 미정") + '</div>' +
+      '<div class="pl-dday">' + (dd == null ? "D-?" : dd > 0 ? "D-" + dd : dd === 0 ? "D-DAY" : "이주 " + (-dd) + "일째") + '</div></div>' + (sample ? "" : '<button class="pl-edit" id="edit">계획 고치기</button>') + '</div>' +
+      '<div class="pl-tags">' + tags.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("") + '</div>' +
+      '<div class="pl-pg"><span>이주 준비</span><em>' + pg + '%</em></div><div class="pl-bar"><i style="width:' + pg + '%"></i></div>' +
+      '<ul class="pl-ck">' + CK.map(function(c){ var v = (p.ck || {})[c[0]] || "";
+        return '<li><div>' + c[1] + '<small>' + c[2] + '</small></div><div class="pl-seg" data-k="' + c[0] + '">' + [["", "시작 전"], ["doing", "진행 중"], ["done", "완료"], ["na", "해당 없음"]].map(function(o){
+          return '<button data-v="' + o[0] + '" class="' + (v === o[0] ? "on " + (o[0] === "doing" ? "doing" : "") : "") + '">' + o[1] + '</button>'; }).join("") + '</div></li>'; }).join("") + '</ul></section>' +
+      '<section class="pl-card pl-feed"><h2>내 관심 지역 소식</h2>' + feed(p).map(function(f){ return '<a href="' + f[2] + '"><em>' + esc(f[0]) + '</em>' + esc(f[1]) + '</a>'; }).join("") + '</section></div>';
+  }
+
+  function form(p){
+    p = p || { adults: 2, kids: 0, areas: [], ck: {} };
+    var chips = function(name, list, sel, multi){ return '<div class="pl-chips">' + list.map(function(v){ var on = multi ? (sel || []).indexOf(v) > -1 : sel === v;
+      return '<label><input type="' + (multi ? "checkbox" : "radio") + '" name="' + name + '" value="' + esc(v) + '"' + (on ? " checked" : "") + '><span>' + esc(v) + '</span></label>'; }).join("") + '</div>'; };
+    return '<section class="pl-card pl-f"><h2>' + (plan ? "계획 고치기" : "내 이주 계획 만들기") + '</h2><p class="pl-sub">나중에 언제든 고칠 수 있어요. 회원 정보에만 저장되고 다른 사람에게는 보이지 않아요.</p>' +
+      '<label class="t">언제쯤 이주할 계획인가요?</label><input type="month" id="ym" value="' + esc(p.ym || "") + '" min="2026-01" max="2035-12">' +
+      '<label class="t">관심 있는 지역 (여러 곳 고를 수 있어요)</label>' + chips("areas", AREAS, p.areas, true) +
+      '<label class="t">함께 오는 가족</label><div class="pl-two"><div><span>어른</span><input type="number" id="adults" min="1" max="9" value="' + (p.adults || 1) + '"></div><div><span>아이</span><input type="number" id="kids" min="0" max="9" value="' + (p.kids || 0) + '"></div><div><span>집세 예산 (월, 만 원)</span><input type="number" id="budget" min="0" max="9999" value="' + (p.budget || "") + '" placeholder="예: 80"></div></div>' +
+      '<label class="t">아이 학교</label>' + chips("school", SCHOOLS, p.school || "아이 없음") +
+      '<label class="t">찾는 집</label>' + chips("house", HOUSES, p.house || "아직 모름") +
+      '<label class="t">메모 (나만 보여요)</label><textarea id="memo" rows="3" maxlength="500" placeholder="예: 바다 가까운 조용한 동네, 아이 학교까지 걸어서">' + esc(p.memo || "") + '</textarea>' +
+      '<button class="pl-btn" id="save">저장하기</button></section>';
+  }
+
+  function draw(){
+    if (!currentUser()) {
+      box.innerHTML = '<section class="pl-card pl-lock"><div style="font-size:40px">📋</div><h2 style="font-size:19px">회원이면 누구나 내 이주 계획을 만들 수 있어요</h2><p class="pl-sub">목표 시기와 관심 지역을 적어 두면 D-day, 준비 진행률, 관심 지역 오일장·학교 연계 집 소식을 모아 보여 드려요.</p>' +
+        '<div class="btns"><a class="btn primary" href="signup.html">무료 가입하기</a><a class="btn soft" href="login.html?next=' + encodeURIComponent("plan.html") + '">로그인</a></div></section>' +
+        '<p class="pl-sub" style="margin:4px 0 8px">이렇게 보여요 (예시)</p>' + view({ ym: "2027-03", areas: ["구좌읍", "조천읍"], adults: 2, kids: 2, school: "초등학생", house: "연세", ck: { school: "done", car: "done", work: "doing" } }, true);
+      return;
+    }
+    if (!plan || editing) { box.innerHTML = form(plan); bindForm(); return; }
+    box.innerHTML = view(plan);
+    document.getElementById("edit").onclick = function(){ editing = true; draw(); scrollTo(0, 0); };
+    box.querySelectorAll(".pl-seg").forEach(function(seg){ seg.onclick = function(e){ var b = e.target.closest("button"); if (!b) return;
+      plan.ck = plan.ck || {}; plan.ck[seg.dataset.k] = b.dataset.v; draw(); save(plan, true); }; });
+  }
+  function bindForm(){
+    document.getElementById("save").onclick = function(){
+      var vals = function(n){ return [].map.call(document.querySelectorAll('input[name="' + n + '"]:checked'), function(x){ return x.value; }); };
+      var p = { ym: document.getElementById("ym").value, areas: vals("areas"), adults: +document.getElementById("adults").value || 1, kids: +document.getElementById("kids").value || 0,
+        budget: +document.getElementById("budget").value || 0, school: vals("school")[0] || "", house: vals("house")[0] || "", memo: document.getElementById("memo").value, ck: (plan && plan.ck) || {} };
+      if (!p.ym) { alert("이주 시기를 골라 주세요. 아직 정하지 않았다면 대략적인 달을 골라도 괜찮아요."); return; }
+      save(p);
+    };
+  }
+  function save(p, quiet){
+    var b = document.getElementById("save"); if (b) { b.disabled = true; b.textContent = "저장 중…"; }
+    JIDB.call("plan_save", { plan: p }).then(function(r){ plan = r; editing = false; try { localStorage.setItem("ji_plan", JSON.stringify(r)); } catch (e) {} if (!quiet) { draw(); scrollTo(0, 0); } },
+      function(e){ if (b) { b.disabled = false; b.textContent = "저장하기"; } alert(e.message); });
+  }
+  draw();
+  if (currentUser()) JIDB.call("plan_get", {}).then(function(r){ plan = r; try { localStorage.setItem("ji_plan", JSON.stringify(r)); } catch (e) {} editing = !r; draw(); }, function(){ box.innerHTML = '<p class="pl-sub">계획을 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>'; });
+})();
+</script>
+</body>
+</html>

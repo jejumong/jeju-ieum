@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 제주살이 퀴즈 — 제주이음</title>
+<meta name="description" content="하루 한 문제, 제주에 살면 알아 두면 좋은 것들. 신구간, 클린하우스 요일, 오일장, 연세까지 — 정답과 해설은 다음 날 공개돼요.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f74d0">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
+<link rel="stylesheet" href="assets/style.css?v=20261215a">
+<style>
+.qz-wrap{max-width:720px}
+.qz-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.qz-stat div{background:#fffaf2;border:1px solid #fde2b8;border-radius:12px;padding:10px 6px;text-align:center;font-size:12.5px;color:var(--ink-3)}
+.qz-stat b{display:block;font-size:21px;color:#d9480f;letter-spacing:-.02em}
+.qz-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:14px;box-shadow:var(--sh-1)}
+.qz-card .sub{font-size:12.5px;color:var(--ink-4);font-weight:700}
+.qz-card h3{margin:5px 0 6px;font-size:16px;line-height:1.5}
+.qz-q{font-size:19px;font-weight:800;line-height:1.5;margin:8px 0 14px;color:var(--ink);letter-spacing:-.02em}
+.qz-opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:8px;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink-2);background:#fff;cursor:pointer}
+.qz-opt:hover:not(:disabled){border-color:var(--sea);background:#f6faff}
+.qz-opt.sel{border-color:var(--sea);background:#eef6ff;color:var(--ink)}
+.qz-opt:disabled{cursor:default}
+.qz-opt.ok{border-color:#12b886;background:#effaf4;color:#0b7a55}
+.qz-opt.no{border-color:#fa5252;background:#fff5f5;color:#c92a2a}
+.qz-opt .pct{float:right;font-size:13px;color:var(--ink-4);font-weight:700}
+.qz-done{background:#f1f8f4;border:1px solid #cdebd9;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.65;color:#2b6a46;margin-top:6px}
+.qz-bar{height:10px;background:#eef0f3;border-radius:99px;overflow:hidden;margin:8px 0 4px}.qz-bar i{display:block;height:100%;background:#f59f00;border-radius:99px}
+.qz-ex{font-size:14.5px;line-height:1.75;color:var(--ink-2);margin:10px 0 0}
+.qz-ex a{color:var(--sea-700);font-weight:700}
+.qz-btn{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:15px;margin-top:10px;cursor:pointer}
+.qz-btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.qz-past a{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line-2);font-size:14.5px;color:var(--ink);text-decoration:none;cursor:pointer}
+.qz-past a small{color:var(--ink-4);white-space:nowrap}
+.qz-past .det{display:none;padding:2px 0 12px}.qz-past .det.on{display:block}
+</style>
+</head>
+<body data-active="contact">
+
+<div class="page-head"><div class="inner">
+  <div>
+    <div class="crumb"><a href="index.html">홈</a> › <a href="events.html">참여·문의</a> › 오늘의 퀴즈</div>
+    <h1>🧩 오늘의 제주살이 퀴즈</h1>
+    <p>하루 한 문제, 정답과 해설은 다음 날 공개돼요. 로그인 없이도 풀 수 있어요.</p>
+  </div>
+</div></div>
+
+<main class="wrap qz-wrap">
+  <div class="qz-stat"><div><b id="stStreak">0일</b>연속 참여</div><div><b id="stRight">0 / 0</b>맞힌 문제</div><div><b id="stToday">-</b>오늘 참여</div></div>
+  <section class="qz-card" id="yest" hidden></section>
+  <section class="qz-card" id="today"></section>
+  <section class="qz-card qz-past" id="past" hidden></section>
+</main>
+
+<script src="assets/common.js?v=20261215a"></script>
+<script src="assets/db.js?v=20261215a"></script>
+<script src="assets/quiz-data.js?v=20261215a"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(t){ var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; };
+  var cid = quizCid(), T = quizTodayKey(), Y = quizTodayKey(-1), Q = quizFor(T);
+  var md = function(k){ return (+k.slice(5, 7)) + "월 " + (+k.slice(8, 10)) + "일"; };
+  var days = []; for (var i = 0; i < 30; i++) { var k = quizTodayKey(-i); if (quizIndex(k) < 0) break; days.push(k); }
+  var stats = { days: {}, mine: {} };
+  /* 서버가 안 될 때도 이 브라우저에서 고른 답은 기억 */
+  function localMine(){ try { return JSON.parse(localStorage.getItem("ji_quiz_mine") || "{}"); } catch (e) { return {}; } }
+  function saveLocal(k, p){ try { var m = localMine(); m[k] = p; localStorage.setItem("ji_quiz_mine", JSON.stringify(m)); } catch (e) {} }
+  function mine(){ var m = localMine(); for (var k in stats.mine) m[k] = stats.mine[k]; return m; }
+  function link(q){ return q.link ? ' <a href="' + q.link[1] + '">' + esc(q.link[0]) + ' ›</a>' : ""; }
+
+  function drawToday(){
+    var box = $("today"); if (!Q) { box.innerHTML = '<p class="qz-ex">퀴즈는 ' + md(QUIZ_START) + '부터 시작해요.</p>'; return; }
+    var my = mine()[T], tot = (stats.days[T] || {}).total;
+    box.innerHTML = '<div class="sub">오늘의 문제 · ' + md(T) + '</div><div class="qz-q">Q. ' + esc(Q.q) + '</div>' +
+      Q.o.map(function(o, i){ return '<button class="qz-opt' + (my === i ? " sel" : "") + '" data-i="' + i + '"' + (my != null ? " disabled" : "") + '>' + esc(o) + '</button>'; }).join("") +
+      (my != null ? '<div class="qz-done">✅ 답을 골랐어요! 정답과 해설은 <b>내일</b>(자정이 지나면) 공개됩니다.' + (tot ? ' 지금까지 ' + tot + '명이 참여했어요.' : '') + '</div>' +
+        '<button class="qz-btn ghost" id="share">친구에게 문제 보내기</button>' : '');
+    box.querySelectorAll(".qz-opt:not(:disabled)").forEach(function(b){ b.onclick = function(){ pick(+b.dataset.i); }; });
+    var sh = $("share"); if (sh) sh.onclick = function(){ var u = location.origin + "/quiz.html", t = "오늘의 제주살이 퀴즈 — " + Q.q;
+      if (navigator.share) navigator.share({ title: "제주이음 퀴즈", text: t, url: u }).catch(function(){}); else { navigator.clipboard && navigator.clipboard.writeText(t + "\n" + u); alert("문제 주소를 복사했어요. 카톡에 붙여 넣어 보내 보세요."); } };
+  }
+  function pick(i){
+    saveLocal(T, i); stats.mine[T] = i; drawToday(); drawStat();
+    JIDB.call("quiz_answer", { d: T, pick: i, cid: cid }).then(function(r){ stats.mine[T] = r.pick; saveLocal(T, r.pick); (stats.days[T] = stats.days[T] || {}).total = r.total; drawToday(); drawStat(); }, function(){});
+  }
+  function result(k, q, open){
+    var st = stats.days[k] || {}, by = st.by, tot = by ? by.reduce(function(a, b){ return a + b; }, 0) : 0, my = mine()[k];
+    var pct = function(i){ return tot ? Math.round(by[i] / tot * 100) : null; };
+    return q.o.map(function(o, i){ var c = i === q.a ? " ok" : (my === i ? " no" : ""); var p = pct(i);
+      return '<button class="qz-opt' + c + '" disabled>' + (i === q.a ? "✅ " : (my === i ? "✖ " : "")) + esc(o) + (p != null ? '<span class="pct">' + p + '%</span>' : '') + '</button>'; }).join("") +
+      '<p class="qz-ex">' + esc(q.ex) + link(q) + '</p>' + (tot ? '' : '<p class="qz-ex" style="font-size:13px;color:var(--ink-4)">참여 기록이 아직 없어요.</p>');
+  }
+  function drawYest(){
+    var q = quizFor(Y), box = $("yest"); if (!q) { box.hidden = true; return; }
+    var st = stats.days[Y] || {}, by = st.by, tot = by ? by.reduce(function(a, b){ return a + b; }, 0) : 0, rate = tot ? Math.round(by[q.a] / tot * 100) : null;
+    box.hidden = false;
+    box.innerHTML = '<div class="sub">어제 문제 · 정답 공개</div><h3>Q. ' + esc(q.q) + '</h3>' +
+      (rate != null ? '<div class="qz-bar"><i style="width:' + rate + '%"></i></div><div class="sub">맞힌 사람 ' + rate + '% · ' + tot + '명 참여</div>' : '') + result(Y, q);
+  }
+  function drawPast(){
+    var ks = days.filter(function(k){ return k < Y; }), box = $("past"); if (!ks.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = '<h3 style="margin:0 0 6px;font-size:16px">지난 문제</h3>' + ks.map(function(k){ var q = quizFor(k), st = stats.days[k] || {}, by = st.by, tot = by ? by.reduce(function(a, b){ return a + b; }, 0) : 0;
+      return '<a data-k="' + k + '">' + md(k) + ' · ' + esc(q.q) + ' <small>' + (tot ? "정답률 " + Math.round(by[q.a] / tot * 100) + "%" : "") + ' ›</small></a><div class="det" id="d' + k + '"></div>'; }).join("");
+    box.querySelectorAll("a[data-k]").forEach(function(a){ a.onclick = function(){ var d = $("d" + a.dataset.k); if (!d.innerHTML) d.innerHTML = result(a.dataset.k, quizFor(a.dataset.k)); d.classList.toggle("on"); }; });
+  }
+  function drawStat(){
+    var m = mine(), s = 0, right = 0, n = 0;
+    for (var i = 0; i < days.length; i++) { if (m[days[i]] == null) { if (i === 0) continue; break; } s++; }
+    days.forEach(function(k){ if (k < T && m[k] != null) { n++; if (m[k] === quizFor(k).a) right++; } });
+    $("stStreak").textContent = s + "일"; $("stRight").textContent = right + " / " + n;
+    var tt = (stats.days[T] || {}).total; $("stToday").textContent = tt != null ? tt + "명" : "-";
+  }
+  function all(){ drawYest(); drawToday(); drawPast(); drawStat(); }
+  all();
+  JIDB.call("quiz_stats", { days: days, cid: cid }).then(function(r){ stats = r || stats; stats.days = stats.days || {}; stats.mine = stats.mine || {}; if (Array.isArray(stats.mine)) stats.mine = {}; if (Array.isArray(stats.days)) stats.days = {}; all(); }, function(){});
+})();
+</script>
+</body>
+</html>

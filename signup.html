@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261214h">
+<link rel="stylesheet" href="assets/style.css?v=20261215a">
 </head>
 <body data-active="">
 
@@ -63,10 +63,10 @@
   </div>
 </div>
 
-<script src="assets/common.js?v=20261214h"></script>
-<script src="assets/db.js?v=20261214h"></script>
-<script src="assets/notify.js?v=20261214h"></script>
-<script src="assets/admin-data.js?v=20261214h"></script>
+<script src="assets/common.js?v=20261215a"></script>
+<script src="assets/db.js?v=20261215a"></script>
+<script src="assets/notify.js?v=20261215a"></script>
+<script src="assets/admin-data.js?v=20261215a"></script>
 <script>
 if (currentUser()) location.href = "index.html";
 
@@ -91,7 +91,7 @@ function doSignup() {
     var btn = document.querySelector(".btn.primary.block"); btn.disabled = true; btn.textContent = "가입 중…";
     JIDB.ready.then(function(){ return JIDB.signUp(email, pw, nick, region); }).then(function(r){
       if (r.needConfirm) { alert("거의 다 됐어요! " + email + " 로 보낸 확인 메일의 링크를 누르면 가입이 끝나요."); location.href = "login.html"; }
-      else { alert(nick + "님, 가입을 환영합니다! 🍊"); location.href = "index.html"; }
+      else { alert(nick + "님, 가입을 환영합니다! 🍊"); location.href = /^도외/.test(region) ? "plan.html?new=1" : "index.html"; }   // 이주 준비 중이면 내 이주 계획 만들기로
     }).catch(function(e){
       btn.disabled = false; btn.textContent = "가입하기";
       var m = String(e && e.message || e);

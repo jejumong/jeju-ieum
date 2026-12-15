@@ -9,7 +9,7 @@ if (!defined('JI_API')) { http_response_code(403); exit; }
 date_default_timezone_set('Asia/Seoul');
 $CFG = require __DIR__ . '/config.php';
 
-const JI_SCHEMA = 22;
+const JI_SCHEMA = 23;
 /* 설문 목록 — 새 설문은 여기와 assets/events-data.js 에 함께 추가 */
 const SURVEYS = [
   'living-cost-2026' => ['goal' => 10,
@@ -217,6 +217,9 @@ function migrate($pdo) {
   if ($v < 22) {   // 설문·이벤트: 설문 응답 (한 사람이 설문마다 한 번, 다시 내면 고쳐 씀)
     $pdo->exec("CREATE TABLE IF NOT EXISTS ji_survey (sid VARCHAR(40) NOT NULL, user_id VARCHAR(36) NOT NULL, data MEDIUMTEXT NOT NULL, created_at DATETIME NOT NULL, PRIMARY KEY (sid, user_id), KEY (sid, created_at))$T");
   }
+  if ($v < 23) {   // 오늘의 퀴즈: 날짜(qid)마다 한 사람(vid = 회원 id 또는 'a:' + 브라우저 번호) 한 번
+    $pdo->exec("CREATE TABLE IF NOT EXISTS ji_quiz (qid CHAR(10) NOT NULL, vid VARCHAR(40) NOT NULL, pick TINYINT NOT NULL, created_at DATETIME NOT NULL, PRIMARY KEY (qid, vid), KEY (vid))$T");
+  }
   $pdo->prepare("REPLACE INTO ji_meta (k, v) VALUES ('schema', ?)")->execute([JI_SCHEMA]);
 }
 
@@ -347,6 +350,8 @@ function log_suspend($uid, $nick, $action, $until, $reason, $by) {
 function log_leave($joined, $byAdmin) {
   try { q("INSERT INTO ji_leaves (left_at, joined_at, by_admin) VALUES (?,?,?)", [now(), $joined ?: null, $byAdmin ? 1 : 0]); } catch (Throwable $e) {}
 }
+/* 퀴즈 참여자 번호: 로그인했으면 회원 id, 아니면 브라우저가 만든 번호 앞에 'a:' */
+function quiz_vid($R) { $u = me($R, false); if ($u) return $u['id']; $c = preg_replace('/[^a-z0-9]/', '', strtolower((string)($R['cid'] ?? ''))); return strlen($c) >= 12 ? 'a:' . substr($c, 0, 32) : ''; }
 function setting($k, $def) { $r = one("SELECT v FROM ji_settings WHERE k = ?", [$k]); return $r ? json_decode($r['v'], true) : $def; }
 /* ── 사진 ── */
 function upload_dir() { return dirname(__DIR__) . '/uploads'; }   // www/jeju/uploads
