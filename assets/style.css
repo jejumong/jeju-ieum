@@ -2047,6 +2047,10 @@ html.pv-lb-open,html.pv-lb-open body{overflow:hidden}
 .chip.h-free{background:#f0f2f5;color:#4d5967}
 .chip.h-news{background:#eef0fd;color:#4150c2}
 .chip.h-place{background:#fdf0e6;color:#a8560f}
+/* 말머리 색 (common.js HEAD_CLS) */
+.chip.c-blue{background:#e1edfb;color:#2c5fa3}.chip.c-green{background:#dbf1e5;color:#1d754a}.chip.c-orange{background:#fbe5d2;color:#9d5217}
+.chip.c-purple{background:#ebe3fb;color:#6142b3}.chip.c-yellow{background:#f5edc2;color:#7a600a}.chip.c-teal{background:#d6eff0;color:#11737a}
+.chip.c-indigo{background:#e7e2fb;color:#5038b5}.chip.c-gray{background:#eceef1;color:#4d5967}
 
 /* 알림·쪽지 선택 */
 .sel-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 2px 6px}
