@@ -1,0 +1,23 @@
+# 운영자 글 문구 고치기 — Actions 탭에서 직접 실행. apply=no 면 바뀔 줄만 보여 주고, yes 면 서버 글에 반영
+name: 운영자 글 문구 고치기
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "no / yes"
+        required: true
+        default: "no"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: 고치기
+        env:
+          DB_PASS: ${{ secrets.CAFE24_DB_PASSWORD }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          export KEY=$(printf 'jeju-cron|%s' "$DB_PASS" | sha256sum | cut -d' ' -f1)
+          node scripts/op-text-fix.mjs
