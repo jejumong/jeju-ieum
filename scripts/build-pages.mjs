@@ -405,6 +405,14 @@ const JANG = jctx.window.JANG_MARKETS || [], jangState = jctx.window.jangState;
   }
 }
 
+/* ───────── 학교 연계 집: 제목·설명 속 "학교살리기 주택 N곳" 숫자를 목록 수에 맞춤 ───────── */
+{
+  const n = SCHOOL_HOUSES.length;
+  const sh = rd("school.html");
+  const nh = sh.replace(/학교살리기 주택 \d+곳/g, `학교살리기 주택 ${n}곳`);
+  if (nh !== sh) { fs.writeFileSync(path.join(ROOT, "school.html"), nh); console.log("school.html 숫자 →", n); }
+}
+
 /* ───────── 축제정보: 구글 '이벤트' 검색 결과용 구조화 데이터 (festivals.html <head>) ─────────
    festivals-data.js 는 한 줄에 축제 하나(JSON) — 끝나지 않았고 화면에 보이는(시작 21일 전부터) 축제만 넣음 */
 {
