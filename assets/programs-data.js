@@ -19,15 +19,15 @@ var PROGRAM_CATS = [
 
 var PROGRAMS = [
   /* ── 체류 체험 ── */
-  { id: "p01", cat: "체류 체험", tags: ["청년"], status: "wait", top: true,
+  { id: "p01", cat: "체류 체험", tags: ["청년"], status: "open", top: true,
     name: "청춘정거장 in 제주 (런케이션)", org: "제주도 · 제주관광공사",
     who: "제주 밖에 사는 만 19~39세 청년",
     what: "한주살이(7일 이상) 14만 원 + 교육비 최대 5만 원 / 한달살이(14일 이상) 1박 1만 원씩 최대 30만 원 + 교육비 최대 10만 원, 30일 이상이면 5만 원 추가",
     cond: "읍·면 지역 숙소 이용, 오리엔테이션 참석, SNS에 제주살이 콘텐츠 올리기",
-    when: "2026 여름 시즌 5.27~6.17 접수 (마감) — 첫날에만 약 700명 신청",
+    when: "2026 겨울 시즌 12.20까지 접수 (제주 인구정책 통합플랫폼) — 12.29 또는 2027.1.15부터 체류 시작, 한주살이 최대 19만 원·한달살이 최대 45만 원. 지난 일정: 여름 시즌 5.27~6.17 접수 (마감)",
     contact: "제주관광공사 064-740-6925",
     url: "https://www.jeju.go.kr/move/prog/place02.htm",
-    src: [["제주愛in 체류 프로그램", "https://www.jeju.go.kr/move/prog/place02.htm"], ["파이낸셜뉴스 2026.5", "https://www.fnnews.com/news/202605291330075055"]] },
+    src: [["제주愛in 체류 프로그램", "https://www.jeju.go.kr/move/prog/place02.htm"], ["파이낸셜뉴스 2026.5", "https://www.fnnews.com/news/202605291330075055"], ["국민일보 2026.12.14 (겨울 시즌)", "https://www.kmib.co.kr/article/20261214500616"], ["청년개발자신문 2026.12.15 (겨울 시즌)", "https://www.devtimes.co.kr/news/586825"]] },
 
   { id: "p02", cat: "체류 체험", tags: [], status: "wait", top: true,
     name: "안전 인증 농어촌민박 한 달 살기", org: "제주도 · 제주관광공사",
