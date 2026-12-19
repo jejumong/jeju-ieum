@@ -22,39 +22,28 @@ window.OP_POSTS = [
 | 1.1(금) | 서귀포 겨울바다 국제펭귄수영대회 | 중문색달해수욕장 | 구경 무료 |
 
 ■ 크리스마스까지
-· 제주 비치 크리스마스 — 12월 24일까지 서귀포 자구리문화예술공원에서 열려요. 낮에는 마켓과 체험, 해가 지면 트리와 조명이 켜집니다. 19일(토)에는 선우정아와 정진운의 라이브 공연이 있어요
-https://www.jejumaeil.net/news/articleView.html?idxno=407101
-· 제주 크리스마스 빌리지 — 제주성안교회 앞마당이 크리스마스 마을이 됐어요. 19일(토)에는 커피소년·제이레빗 정혜선 공연이 있고, 점등 뒤 저녁이 가장 예쁩니다
-https://www.newsnjeju.com/news/articleView.html?idxno=304484
-· 제주현대미술관 크리스마스 아트 마켓 — 19일 오전 11시~오후 4시. 제주 작가들의 판화·도자·목공예를 사고, 행사 날에는 오후 6시까지 전시실이 모두 무료예요
-https://www.gukjenews.com/news/articleView.html?idxno=3774158
-· 탐라도서관 — 24~25일 미션지를 채우면 선물을 주는 어린이 체험, 25일 오후 2시 야외정원 재즈 콘서트(신청 없이 관람)가 열립니다
-https://www.newsnjeju.com/news/articleView.html?idxno=306514
-· 제주항공우주박물관 — 24~25일 쿠키·잼 마켓과 어린이 체험이 열려요. 19~22일, 24~26일은 누구나 관람료 3천 원입니다
-https://www.headlinejeju.co.kr/news/articleView.html?idxno=602897
+· 제주 비치 크리스마스 — 12월 24일까지 서귀포 자구리문화예술공원에서 열려요. 낮에는 마켓과 체험, 해가 지면 트리와 조명이 켜집니다. 19일(토)에는 선우정아와 정진운의 라이브 공연이 있어요 [제주매일 기사](https://www.jejumaeil.net/news/articleView.html?idxno=407101)
+· 제주 크리스마스 빌리지 — 제주성안교회 앞마당이 크리스마스 마을이 됐어요. 19일(토)에는 커피소년·제이레빗 정혜선 공연이 있고, 점등 뒤 저녁이 가장 예쁩니다 [뉴스N제주 기사](https://www.newsnjeju.com/news/articleView.html?idxno=304484)
+· 제주현대미술관 크리스마스 아트 마켓 — 19일 오전 11시~오후 4시. 제주 작가들의 판화·도자·목공예를 사고, 행사 날에는 오후 6시까지 전시실이 모두 무료예요 [국제뉴스 기사](https://www.gukjenews.com/news/articleView.html?idxno=3774158)
+· 탐라도서관 — 24~25일 미션지를 채우면 선물을 주는 어린이 체험, 25일 오후 2시 야외정원 재즈 콘서트(신청 없이 관람)가 열립니다 [뉴스N제주 기사](https://www.newsnjeju.com/news/articleView.html?idxno=306514)
+· 제주항공우주박물관 — 24~25일 쿠키·잼 마켓과 어린이 체험이 열려요. 19~22일, 24~26일은 누구나 관람료 3천 원입니다 [헤드라인제주 기사](https://www.headlinejeju.co.kr/news/articleView.html?idxno=602897)
 
 ■ 연말 공연
-· 제주아트센터 송년음악회 — 19일 오후 5시, 제주교향악단과 합창단의 베토벤 교향곡 9번
-https://www.headlinejeju.co.kr/news/articleView.html?idxno=602474
-· 나윤선 Merry Jazz-mas in Jeju — 27일 오후 5시, 제주문예회관 대극장(만 7세 이상)
-https://www.jejusori.net/news/articleView.html?idxno=508846
-· 예술공간 이아 윈터 살롱 — 30일까지, 새해 소원 소책자·트리 장식 만들기를 신청 없이 즐길 수 있어요. 월요일과 25일은 쉽니다
-https://www.headlinejeju.co.kr/news/articleView.html?idxno=602998
+· 제주아트센터 송년음악회 — 19일 오후 5시, 제주교향악단과 합창단의 베토벤 교향곡 9번 [헤드라인제주 기사](https://www.headlinejeju.co.kr/news/articleView.html?idxno=602474)
+· 나윤선 Merry Jazz-mas in Jeju — 27일 오후 5시, 제주문예회관 대극장(만 7세 이상) [제주의소리 기사](https://www.jejusori.net/news/articleView.html?idxno=508846)
+· 예술공간 이아 윈터 살롱 — 30일까지, 새해 소원 소책자·트리 장식 만들기를 신청 없이 즐길 수 있어요. 월요일과 25일은 쉽니다 [헤드라인제주 기사](https://www.headlinejeju.co.kr/news/articleView.html?idxno=602998)
 
 ■ 새해 첫날
-· 성산일출축제 — 12월 31일 밤 카운트다운부터 1월 1일 새벽 해맞이까지 이어져요. 지난해에는 해맞이 등반권을 미리 신청한 사람만 새벽 등반이 가능했으니 올해 신청 공지를 꼭 확인하세요
-https://www.sunrisefestival.kr/
-· 산굼부리 — 1월 1일 오전 6시부터 떡국을 준비한 양만큼 무료로 나눠 줘요. 오전 6~9시에 들어가면 입장료도 받지 않습니다
-https://www.newsnjeju.com/news/articleView.html?idxno=306060
-· 서귀포 겨울바다 국제펭귄수영대회 — 1월 1일 오전 9시 30분부터 중문색달해수욕장. 입수 참가 접수는 이미 마감됐지만, 공연과 놀이는 누구나 구경할 수 있어요
-https://www.headlinejeju.co.kr/news/articleView.html?idxno=603183
+· 성산일출축제 — 12월 31일 밤 카운트다운부터 1월 1일 새벽 해맞이까지 이어져요. 지난해에는 해맞이 등반권을 미리 신청한 사람만 새벽 등반이 가능했으니 올해 신청 공지를 꼭 확인하세요 [공식 누리집](https://www.sunrisefestival.kr/)
+· 산굼부리 — 1월 1일 오전 6시부터 떡국을 준비한 양만큼 무료로 나눠 줘요. 오전 6~9시에 들어가면 입장료도 받지 않습니다 [뉴스N제주 기사](https://www.newsnjeju.com/news/articleView.html?idxno=306060)
+· 서귀포 겨울바다 국제펭귄수영대회 — 1월 1일 오전 9시 30분부터 중문색달해수욕장. 입수 참가 접수는 이미 마감됐지만, 공연과 놀이는 누구나 구경할 수 있어요 [헤드라인제주 기사](https://www.headlinejeju.co.kr/news/articleView.html?idxno=603183)
 
 ■ 가기 전에
 · 12월 밤바다와 새벽 오름은 바람이 매우 차요. 두꺼운 외투, 장갑, 핫팩을 챙기세요
 · 요즘 제주는 비 오는 날이 잦습니다. 야외 행사는 출발 전 날씨와 운영 여부를 확인하세요
 · 새해 첫날 성산·중문 주변은 길이 크게 막혀요. 주차와 셔틀버스 안내를 미리 봐 두면 편합니다
 
-※ 날짜·요금은 각 기사와 공식 안내 기준이에요. 바뀔 수 있으니 가기 전에 출처를 한 번 더 확인하세요.
+※ 날짜·요금은 각 줄 끝 기사·공식 안내 기준이에요. 바뀔 수 있으니 가기 전에 출처를 한 번 더 확인하세요.
 
 함께 보면 좋은 글
 제주 새해 해돋이 명소 — 2027년 첫해 보러 가기

@@ -31,7 +31,7 @@ const { GUIDES, GUIDE_PATH, GUIDE_STAGES, PROGRAMS, PROGRAM_STATUS, PROGRAMS_CHE
         SCHOOL_HOUSES, SCHOOL_HOUSE_STATUS, SCHOOL_HOUSE_SOURCES, SCHOOL_HOUSES_CHECKED } = ctx;
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const strip = (s) => String(s || "").replace(/<[^>]+>/g, "");
+const strip = (s) => String(s || "").replace(/<[^>]+>/g, "").replace(/\[([^\]\n]{1,80})\]\((https?:\/\/[^\s)]+)\)/g, "$1");
 const cut = (s, n) => { s = strip(s).replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const VER = (rd("index.html").match(/style\.css\?v=([\w]+)/) || [])[1] || "1";
 const stageLabel = (id) => (GUIDE_STAGES.find((s) => s.id === id) || {}).label || id;
@@ -260,9 +260,10 @@ for (const o of OP_ALL) {
 }
 if (POSTED) { const keep = new Set(OPS.map((o) => o.k));
   for (const k of existing) if (!keep.has(k)) fs.unlinkSync(path.join(infoDir, k + ".html")); }
-const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => {
-  const href = u.replace(/&amp;/g, "&"); const local = href.replace(SITE, "");
-  return `<a href="${href.indexOf(SITE) === 0 ? esc(local) : esc(href)}"${href.indexOf(SITE) === 0 ? "" : ' target="_blank" rel="noopener"'}>${u}</a>`;
+// [이름](주소) 는 이름만 보이는 링크로, 주소만 있으면 주소 그대로 링크로 (common.js inlineLinks 와 같은 규칙)
+const linkify = (t) => esc(t).replace(/\[([^\]\n]{1,80})\]\((https?:\/\/[^\s)<]+)\)|https?:\/\/[^\s<]+/g, (m, label, url) => {
+  const u = url || m; const href = u.replace(/&amp;/g, "&"); const local = href.replace(SITE, ""); const own = href.indexOf(SITE) === 0;
+  return `<a href="${own ? esc(local) : esc(href)}"${own ? "" : ' target="_blank" rel="noopener"'}>${label || u}${label && !own ? " ↗" : ""}</a>`;
 });
 // ■ 로 시작하는 줄은 소제목(h2)으로 바꿈 — 검색엔진이 글 구조를 읽을 수 있게
 const opHeads = (c) => String(c || "").split("\n").filter((l) => /^■\s*/.test(l)).map((l) => l.replace(/^■\s*/, "").trim());
