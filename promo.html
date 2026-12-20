@@ -118,7 +118,7 @@
       <div class="pr-f w"><label class="t" for="pf-one">한 줄 소개 <small>(60자)</small></label><input id="pf-one" maxlength="60" placeholder="이웃에게 한 문장으로 소개해 주세요"></div>
       <div class="pr-f"><label class="t" for="pf-hours">쉬는 날·운영 시간 <small>(선택)</small></label><input id="pf-hours" maxlength="60" placeholder="예: 수·목 휴무, 8시~17시"></div>
       <div class="pr-f"><label class="t" for="pf-tel">전화 <small>(선택)</small></label><input id="pf-tel" maxlength="20" inputmode="tel" placeholder="064-000-0000"></div>
-      <div class="pr-f w"><label class="t">링크 <small>(최대 3개 · 홈페이지·인스타·앱·예약·스토어)</small></label><div id="pf-links"></div></div>
+      <div class="pr-f w"><label class="t">링크 <small>(최대 3개 · 홈페이지·인스타·유튜브·앱·예약·스토어)</small></label><div id="pf-links"></div></div>
       <div class="pr-f w"><label class="t" for="pf-perk">🎁 제주이음 회원 혜택 <small>(선택 — 적으면 '도민 혜택' 배지가 붙어요)</small></label><input id="pf-perk" maxlength="60" placeholder="예: 제주이음 보고 왔다고 하면 음료 500원 할인"></div>
       <div class="pr-f w"><label class="t">사진 <small>(최대 5장, 첫 사진이 대표)</small></label><div class="pr-photos" id="pf-photos"></div><input type="file" id="pf-file" accept="image/*" multiple hidden></div>
       <div class="pr-f w"><label class="t" for="pf-body">자세한 소개</label><textarea id="pf-body" maxlength="5000" placeholder="메뉴·가격·위치·운영하게 된 이야기 등을 자유롭게 적어 주세요"></textarea></div>
@@ -134,7 +134,7 @@
   <div class="pr-rules">📌 <b>이용 규칙</b> — ① 회원 본인이 운영하는 곳만 (대행·홍보업체 글 금지) ② 한 사람이 3곳까지, 2주마다 '끌어올리기' 1번 ③ 주소·전화는 운영진이 확인하면 <b style="color:var(--moss)">✔ 확인</b> 표시가 붙어요 ④ 사실과 다른 내용이나 가짜 추천은 숨겨요</div>
 </main>
 
-<script src="assets/common.js?v=20261220b"></script>
+<script src="assets/common.js?v=20261220c"></script>
 <script src="assets/db.js?v=20261220a"></script>
 <script src="assets/notify.js?v=20261215b"></script>
 <script src="assets/seed-trade.js?v=20261215b"></script>
@@ -145,7 +145,7 @@
 var BOARD = "이웃 홍보판";
 var CATS = [["가게·카페", "☕", "#ffe2c2"], ["숙소·펜션", "🏡", "#d3e7fa"], ["체험·클래스", "🎨", "#ebe3fb"], ["농수산 직판", "🍊", "#dbf1e5"], ["생활 서비스", "🛠", "#eceef1"], ["앱·홈페이지", "📱", "#e3e5fb"]];
 var AREAS = ["제주시", "동쪽", "서쪽", "서귀포", "온라인"];
-var LINK_KINDS = [["home", "홈페이지"], ["insta", "인스타"], ["app", "앱 받기"], ["book", "예약"], ["store", "스토어"]];
+var LINK_KINDS = [["home", "홈페이지"], ["insta", "인스타"], ["youtube", "유튜브"], ["app", "앱 받기"], ["book", "예약"], ["store", "스토어"]];
 var F = { cat: "all", area: "all", perk: false, sort: "new" };
 var SERVER = null;   // 이 게시판 전체 (서버에서 받아 옴)
 

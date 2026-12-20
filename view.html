@@ -95,7 +95,7 @@
 </main>
 
 <script src="assets/kmap.js?v=20261215b"></script>
-<script src="assets/common.js?v=20261220b"></script>
+<script src="assets/common.js?v=20261220c"></script>
 <script src="assets/db.js?v=20261220a"></script>
 <script src="assets/notify.js?v=20261215b"></script>
 <script src="assets/seed-trade.js?v=20261215b"></script>
@@ -121,7 +121,7 @@ var TRADE_PAGE = {
 
 /* 이웃 홍보판: 분류·지역·시간·전화·혜택·링크 */
 function promoBox(p){
-  var x = p.extra || {}, KN = { home: "홈페이지", insta: "인스타", app: "앱 받기", book: "예약", store: "스토어" };
+  var x = p.extra || {}, KN = { home: "홈페이지", insta: "인스타", youtube: "유튜브", app: "앱 받기", book: "예약", store: "스토어" };
   var links = (Array.isArray(x.plinks) ? x.plinks : []).filter(function (l) { return /^https?:\/\/[^\s"'<>]+$/i.test(l.u || ""); })
     .map(function (l) { return '<a class="btn ghost" href="' + esc(l.u) + '" target="_blank" rel="noopener nofollow ugc">' + esc(KN[l.k] || "링크") + ' ↗</a>'; });
   if (x.tel) links.push('<a class="btn ghost" href="tel:' + esc(String(x.tel).replace(/[^0-9+]/g, "")) + '">📞 전화</a>');

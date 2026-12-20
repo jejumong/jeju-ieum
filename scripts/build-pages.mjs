@@ -443,7 +443,7 @@ try {
   BIZ = ((await apiCall("post_list", { board: "이웃 홍보판" })) || []).filter((q) => !q.hidden && q.title);
   const bdir = path.join(ROOT, "biz"); if (!fs.existsSync(bdir)) fs.mkdirSync(bdir);
   const keep = new Set();
-  const KN = { home: "홈페이지", insta: "인스타그램", app: "앱 받기", book: "예약", store: "스토어" };
+  const KN = { home: "홈페이지", insta: "인스타그램", youtube: "유튜브", app: "앱 받기", book: "예약", store: "스토어" };
   const okUrl = (u) => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || ""));
   for (const q of BIZ) {
     const x = q.extra || {}, slug = String(q.id).slice(0, 8), file = `biz/${slug}.html`; keep.add(slug + ".html");
@@ -452,7 +452,7 @@ try {
     const links = (Array.isArray(x.plinks) ? x.plinks : []).filter((l) => okUrl(l.u));
     const photos = (Array.isArray(x.photos) ? x.photos : []).filter(okUrl);
     const ld = x.area === "온라인"
-      ? { "@context": "https://schema.org", "@type": q.head === "앱·홈페이지" ? "SoftwareApplication" : "Organization", name: q.title, description: q.meta || "", url: links[0] ? links[0].u : SITE + file, ...(q.head === "앱·홈페이지" ? { applicationCategory: "LifestyleApplication", operatingSystem: "Android, iOS, Web" } : {}) }
+      ? { "@context": "https://schema.org", "@type": q.head === "앱·홈페이지" && !(x.plinks || []).some((l) => l.k === "youtube") ? "SoftwareApplication" : "Organization", name: q.title, description: q.meta || "", url: links[0] ? links[0].u : SITE + file, ...(q.head === "앱·홈페이지" && !(x.plinks || []).some((l) => l.k === "youtube") ? { applicationCategory: "LifestyleApplication", operatingSystem: "Android, iOS, Web" } : {}) }
       : { "@context": "https://schema.org", "@type": q.head === "숙소·펜션" ? "LodgingBusiness" : q.head === "가게·카페" ? "LocalBusiness" : "LocalBusiness", name: q.title, description: q.meta || "",
           address: { "@type": "PostalAddress", streetAddress: q.loc || "", addressRegion: "제주특별자치도", addressCountry: "KR" }, ...(x.tel ? { telephone: x.tel } : {}), ...(photos[0] ? { image: photos[0] } : {}), url: SITE + file,
           ...(links.length ? { sameAs: links.map((l) => l.u) } : {}) };

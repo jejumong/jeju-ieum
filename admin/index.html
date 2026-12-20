@@ -607,7 +607,7 @@ document.addEventListener("touchmove", function(e){ if (e.touches && e.touches.l
 (function(){ var last = 0; document.addEventListener("touchend", function(e){ var n = Date.now(); if (n - last < 300 && !e.target.closest("input,textarea,select,button,a")) e.preventDefault(); last = n; }, { passive: false }); })();
 </script>
 <script>window.JI_AUTH_NS = "admin";   // 관리자 로그인은 사이트와 따로</script>
-<script src="../assets/common.js?v=20261220b"></script>
+<script src="../assets/common.js?v=20261220c"></script>
 <script src="../assets/db.js?v=20261214c"></script>
 <script src="../assets/notify.js?v=20261214c"></script>
 <script src="../assets/seed-trade.js?v=20261214c"></script>
@@ -618,7 +618,7 @@ document.addEventListener("touchmove", function(e){ if (e.touches && e.touches.l
 <script src="../assets/photos.js?v=20261214c"></script>
 <script src="../assets/admin-data.js?v=20261214c"></script>
 <script src="../assets/kmap.js?v=20261214c"></script>
-<script src="../assets/op-posts.js?v=20261219b"></script>
+<script src="../assets/op-posts.js?v=20261220a"></script>
 <script>
 /* ─────────────────────────────────────────────
    제주이음 관리자 콘솔
@@ -1682,8 +1682,8 @@ if (SRV) {
       function DK(k){ return "op_draft:" + k; }   // 함수 선언이어야 첫 화면(paint)이 그려질 때도 수정한 내용을 읽음
       function draft(k){ try { var v = localStorage.getItem(DK(k)); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
       function setDraft(k, v){ try { if (v) localStorage.setItem(DK(k), JSON.stringify(v)); else localStorage.removeItem(DK(k)); } catch (e) {} }
-      function cur(i){ var p = L[i], d = draft(p.k); return d ? { k: p.k, board: d.board || p.board, head: d.head, title: d.title, content: d.content, edited: true } : p; }
-      function extraOf(p){ return p.edited ? { op: p.k, op_edit: 1 } : { op: p.k }; }
+      function cur(i){ var p = L[i], d = draft(p.k); return d ? { k: p.k, board: d.board || p.board, head: d.head, title: d.title, content: d.content, loc: p.loc, meta: p.meta, x: p.x, edited: true } : p; }
+      function extraOf(p){ var e = p.edited ? { op: p.k, op_edit: 1 } : { op: p.k }; if (p.x) Object.keys(p.x).forEach(function(k){ e[k] = p.x[k]; }); return e; }
       /* 검색용 페이지만 등록한 글: 고친 내용으로 등록했으면 그 내용 */
       function soCur(i){ var p = L[i], x = SEO[p.k]; return x && x.t ? { k: p.k, board: x.b || p.board, head: x.h || "", title: x.t, content: x.c || p.content, edited: true } : p; }
       /* 등록 방식 저장 (list: [{k, m, p?}]) */
@@ -1709,7 +1709,7 @@ if (SRV) {
             if (mode === "search" || i >= pick.length) return res();
             var p = pick[i]; if (onStep) onStep(i);
             linksOf(p.content).then(function(lk){ var ex = extraOf(p); if (lk) ex.links = lk;
-              return JIDB.call("post_create", { board: p.board, head: p.head || "", title: p.title, content: p.content, extra: ex }); })
+              return JIDB.call("post_create", { board: p.board, head: p.head || "", title: p.title, content: p.content, loc: p.loc || "", meta: p.meta || "", extra: ex }); })
               .then(function(){ ok++; next(i + 1); }, function(e){ e.ok = ok; rej(e); });
           })(0);
         }).then(function(){ return setSeo(pick.map(function(p){ return { k: p.k, m: mode, p: p }; })); })
