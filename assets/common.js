@@ -610,9 +610,9 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
     { id: "school", label: "학교 연계 집", href: "school.html" },
     { id: "realestate", label: "부동산", href: "realestate.html",
       dd: ddGroup("부동산", [["매물 보기", "realestate.html"], ["매물 등록", "write.html?board=부동산"]], "auto") },
-    { id: "trade", label: "일자리·장터", href: "trade.html", match: ["jobs", "market", "shops", "clubs", "deals", "festivals", "contests"],
+    { id: "trade", label: "일자리·장터", href: "trade.html", match: ["jobs", "market", "shops", "promo", "clubs", "deals", "festivals", "contests"],
       dd: ddGroup("일자리", [["구인구직", "jobs.html"], ["전체 한눈에", "trade.html"]]) +
-          ddGroup("사고팔기", [["중고사고팔기", "market.html"], ["제주상점", "shops.html"], ["특가공구", "deals.html"]]) +
+          ddGroup("사고팔기", [["중고사고팔기", "market.html"], ["제주상점", "shops.html"], ["특가공구", "deals.html"], ["📣 이웃 홍보판", "promo.html"]]) +
           ddGroup("함께하기", [["동호회", "clubs.html"], ["축제정보", "festivals.html"], ["공모전", "contests.html"]]) },
     { id: "community", label: "동네 커뮤니티", href: "community.html",
       dd: ddGroup("안내", [["공지사항", "community.html?board=공지"]].concat(boardLinks(["제주살이 기록"]))) +
@@ -629,7 +629,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
     ["한달살기<br>·이주", "stay.html", ["stay"], mi('<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3"/>')],
     ["학교<br>연계 집", "school.html", ["school"], mi('<path d="M3 11l9-6 9 6M5 10v9h14v-9M10 19v-5h4v5"/>')],
     ["부동산", "realestate.html", ["realestate"], mi('<path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/>')],
-    ["일자리<br>·장터", "trade.html", ["trade", "jobs", "market", "shops", "clubs", "deals", "festivals", "contests"], mi('<path d="M4 9h16l-1 11H5zM8 9V6a4 4 0 0 1 8 0v3"/>')],
+    ["일자리<br>·장터", "trade.html", ["trade", "jobs", "market", "shops", "promo", "clubs", "deals", "festivals", "contests"], mi('<path d="M4 9h16l-1 11H5zM8 9V6a4 4 0 0 1 8 0v3"/>')],
     ["동네<br>커뮤니티", "community.html", ["community"], mi('<path d="M4 5h16v11H9l-5 4z"/>')],
     ["참여·문의", "events.html", ["contact", "events", "survey"], mi('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>')],
     ["전체 메뉴", "#allmenu", [], mi('<path d="M4 6h16M4 12h16M4 18h16"/>')]
@@ -699,7 +699,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
           '<a href="jobs.html">구인구직</a>' +
           '<a href="realestate.html">부동산 매물</a>' +
           '<a href="market.html">중고사고팔기</a>' +
-          '<a href="shops.html">제주상점</a>' +
+          '<a href="shops.html">제주상점</a>' + '<a href="promo.html">이웃 홍보판</a>' +
         '</div>' +
         '<div class="footer-col"><h4>참여·안내</h4>' +
           '<a href="events.html">설문·이벤트</a>' + '<a href="quiz.html">오늘의 퀴즈</a>' +
@@ -736,7 +736,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
 
   /* 일자리·장터 묶음 페이지: 헤더 아래 탭으로 서로 이동 */
   var TRADE_TABS = [["trade", "전체", "trade.html", "🧺"], ["jobs", "구인구직", "jobs.html", "💼"],
-    ["market", "중고사고팔기", "market.html", "📦"], ["shops", "제주상점", "shops.html", "🏪"], ["deals", "특가공구", "deals.html", "🍊"],
+    ["market", "중고사고팔기", "market.html", "📦"], ["shops", "제주상점", "shops.html", "🏪"], ["deals", "특가공구", "deals.html", "🍊"], ["promo", "이웃 홍보판", "promo.html", "📣"],
     ["clubs", "동호회", "clubs.html", "🏄"], ["festivals", "축제정보", "festivals.html", "🎉"], ["contests", "공모전", "contests.html", "🏆"]];
   var isTrade = TRADE_TABS.some(function (t) { return t[0] === active; });
   if (isTrade) {

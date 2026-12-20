@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261218d">
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
 <style>
 .post-view{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 34px;max-width:860px;margin:0 auto;box-shadow:var(--sh-2)}
 .pv-board{font-size:12px;font-weight:800;color:var(--sea-600);margin-bottom:9px;letter-spacing:.04em}
@@ -95,8 +95,8 @@
 </main>
 
 <script src="assets/kmap.js?v=20261215b"></script>
-<script src="assets/common.js?v=20261218d"></script>
-<script src="assets/db.js?v=20261215b"></script>
+<script src="assets/common.js?v=20261220a"></script>
+<script src="assets/db.js?v=20261220a"></script>
 <script src="assets/notify.js?v=20261215b"></script>
 <script src="assets/seed-trade.js?v=20261215b"></script>
 <script src="assets/seed-extra.js?v=20261215b"></script>
@@ -116,9 +116,20 @@ function esc(s){ var d=document.createElement("div"); d.textContent=s||""; retur
 
 var TRADE_PAGE = {
   "구인구직":"jobs.html", "부동산":"realestate.html", "중고사고팔기":"market.html",
-  "제주상점":"shops.html", "동호회":"clubs.html", "특가공구":"deals.html", "축제정보":"festivals.html"
+  "제주상점":"shops.html", "동호회":"clubs.html", "특가공구":"deals.html", "축제정보":"festivals.html", "이웃 홍보판":"promo.html"
 };
 
+/* 이웃 홍보판: 분류·지역·시간·전화·혜택·링크 */
+function promoBox(p){
+  var x = p.extra || {}, KN = { home: "홈페이지", insta: "인스타", app: "앱 받기", book: "예약", store: "스토어" };
+  var links = (Array.isArray(x.plinks) ? x.plinks : []).filter(function (l) { return /^https?:\/\/[^\s"'<>]+$/i.test(l.u || ""); })
+    .map(function (l) { return '<a class="btn ghost" href="' + esc(l.u) + '" target="_blank" rel="noopener nofollow ugc">' + esc(KN[l.k] || "링크") + ' ↗</a>'; });
+  if (x.tel) links.push('<a class="btn ghost" href="tel:' + esc(String(x.tel).replace(/[^0-9+]/g, "")) + '">📞 전화</a>');
+  if (p.loc && x.area !== "온라인") links.push('<a class="btn ghost" href="https://map.naver.com/p/search/' + encodeURIComponent(p.title + " " + p.loc) + '" target="_blank" rel="noopener">🗺️ 지도</a>');
+  return '<div class="pv-shop">' + [["🏷️ 분류", p.head], ["📍 지역", [x.area, p.loc].filter(Boolean).join(" · ")], ["🕘 운영 시간", x.hours], ["📞 전화", x.tel], ["🎁 회원 혜택", x.benefit], ["✔ 확인", x.ok ? "운영진이 주소·전화를 확인했어요" : ""]]
+    .filter(function (r) { return r[1]; }).map(function (r) { return '<div><b>' + r[0] + '</b><span>' + esc(r[1]) + '</span></div>'; }).join("") +
+    (links.length ? '<div style="flex-wrap:wrap;gap:6px">' + links.join("") + '</div>' : '') + '</div>';
+}
 /* 동호회 가입 / 공구 참여 영역 */
 function joinBlock(p){
   if (p.board === "동호회" && window.JIDB && JIDB.enabled) {
@@ -185,7 +196,7 @@ if (!post) {
       (post.addr ? '<span>근무지 <b>' + esc(post.addr) + '</b></span>' : '') +
       (post.board === "구인구직" && post.head !== "구직" ? '<span>마감 <b>' + (post.deadline ? esc(post.deadline.slice(5).replace("-", ".")) + ' (' + esc(jobDeadlineText(post)) + ')' : "채용 시 마감") + '</b></span>' : '') +
       '</div>';
-  } else if (post.board !== "제주상점" && (post.price || post.loc || post.period)) {
+  } else if (post.board !== "제주상점" && post.board !== "이웃 홍보판" && (post.price || post.loc || post.period)) {
     extra = '<div class="pv-extra">' +
       (post.period ? '<span>기간 <b>' + esc(post.period) + '</b></span>' : '') +
       (post.price ? '<span>가격 <b>' + esc(/^\d+$/.test(String(post.price)) ? (+post.price).toLocaleString() : post.price) + (/원$/.test(post.price) ? '' : '원') + '</b></span>' : '') +
@@ -217,6 +228,7 @@ if (!post) {
         '<button type="button" class="btn ' + (post.head === "채용완료" ? "ghost" : "primary") + '" onclick="closeJob()">' + (post.head === "채용완료" ? "다시 모집하기" : "✅ 채용완료로 바꾸기") + '</button></div>'
       : '') +
     (post.board === "제주상점" ? '<div class="pv-shop">' + [["🏷️ 업종", post.head], ["📍 주소", post.addr], ["🕘 영업 시간", post.hours], ["📞 전화", post.tel], ["🍽️ 대표 메뉴", post.menu], ["🎁 이웃 혜택", post.perk]].filter(function (r) { return r[1]; }).map(function (r) { return '<div><b>' + r[0] + '</b><span>' + esc(r[1]) + '</span></div>'; }).join("") + '</div>' + (post.addr ? '<div class="pv-map"><h3>가게 위치</h3><div id="pv-map"></div></div>' : '') : '') +
+    (post.board === "이웃 홍보판" ? promoBox(post) : '') +
     (post.board === "부동산" || (post.board === "구인구직" && post.addr) ? '<div class="pv-map"><h3>' + (post.board === "구인구직" ? "근무지 위치" : "매물 위치") + '</h3><div id="pv-map"></div></div>' : '') +
     joinBlock(post) +
     '<div class="pv-actions"><a class="btn ghost" href="' + backHref + '" onclick="return goBackList(this)">‹ ' + esc(backName) + ' 목록</a>' +
@@ -658,7 +670,7 @@ function closeJob(){
   if (p && typeof p.then === "function") p.then(function(){ location.reload(); }, function(e){ alert("바꾸지 못했어요: " + (e.message || e)); });
   else if (p) location.reload();
 }
-function editPost(){ location.href = "write.html?edit=" + post.id; }
+function editPost(){ location.href = post.board === "이웃 홍보판" ? "promo.html?edit=" + post.id : "write.html?edit=" + post.id; }
 function removePost(){
   if (!confirm("이 글을 삭제할까요?\n삭제하면 되돌릴 수 없습니다.")) return;
   if (post.db) {

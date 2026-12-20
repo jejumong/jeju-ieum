@@ -99,7 +99,7 @@ function send_msg($from, $fromNick, $to, $body, $kind = 'dm', $ref = '') {
     '제주이음 · ' . $fromNick . '님의 쪽지', mb_substr($body, 0, 80), false);   // 쪽지는 쪽지함 숫자로만 — 알림함에는 안 남기고 휴대폰 푸시만
   return $id;
 }
-$BOARDS = ['동호회', '구인구직', '중고사고팔기', '부동산', '제주상점', '특가공구', '축제정보', '자유게시판', '질문하기', '최신뉴스', '생활정보', '취미·여행', '교육', '건강웰빙', '제주북쪽', '제주동쪽', '제주서쪽', '제주남쪽', '제주살이 기록'];
+$BOARDS = ['동호회', '구인구직', '중고사고팔기', '부동산', '제주상점', '특가공구', '축제정보', '자유게시판', '질문하기', '최신뉴스', '생활정보', '취미·여행', '교육', '건강웰빙', '제주북쪽', '제주동쪽', '제주서쪽', '제주남쪽', '제주살이 기록', '이웃 홍보판'];
 
 if ($a !== 'hit' && $a !== 'hit_dur') { try { if (one("SELECT id FROM ji_scheduled WHERE status = 'wait' AND at <= NOW() LIMIT 1")) publish_due(); } catch (Throwable $e) {} }
 
@@ -392,6 +392,11 @@ case 'post_create': {
     $last = one("SELECT created_at FROM ji_posts WHERE author = ? AND board = '제주상점' AND created_at > (NOW() - INTERVAL 24 HOUR) ORDER BY created_at DESC LIMIT 1", [$u['id']]);
     if ($last) fail('제주상점 글은 24시간에 한 번만 올릴 수 있어요. ' . date('n월 j일 H:i', strtotime($last['created_at']) + 86400) . ' 이후에 다시 올려 주세요.', 429);
   }
+  if ($b === '이웃 홍보판' && !is_mod($u)) {   // 이웃 홍보판: 한 사람이 3곳까지, 확인 표시·끌어올린 시각은 운영진·서버만
+    $n = one("SELECT COUNT(*) n FROM ji_posts WHERE author = ? AND board = '이웃 홍보판'", [$u['id']])['n'];
+    if ($n >= 3) fail('이웃 홍보판에는 한 사람이 3곳까지 올릴 수 있어요. 지난 글을 고쳐서 써 주세요.');
+    if (is_array($R['extra'] ?? null)) unset($R['extra']['ok'], $R['extra']['bumped_at']);
+  }
   $recent = one("SELECT COUNT(*) n FROM ji_posts WHERE author = ? AND created_at > (NOW() - INTERVAL 1 MINUTE)", [$u['id']])['n'];
   if ($recent >= 3 && !is_mod($u)) fail('글을 너무 빨리 올리고 있어요. 잠시 후 다시 해 주세요.', 429);
   $id = uuid(); $t = now();
@@ -408,7 +413,7 @@ case 'post_create': {
     foreach (YUHAK_BASES as $i => $base) if (mb_strpos($txt, $base) !== false)
       push_tag('yuhak_' . $i, '제주이음 · ' . $base . '초 주변 새 매물', mb_substr($title, 0, 60), 'view.html?id=' . $id);
   }
-  $isTrade = in_array($b, ['구인구직', '중고사고팔기', '부동산', '제주상점', '특가공구'], true);
+  $isTrade = in_array($b, ['구인구직', '중고사고팔기', '부동산', '제주상점', '특가공구', '이웃 홍보판'], true);
   alert_admins($isTrade ? 'trade' : 'post', ($isTrade ? '🏷️ ' : '📝 ') . $b . ' 새 글', $u['nick'] . '님: ' . mb_substr($title, 0, 60), 'view.html?id=' . $id, $u['id']);
   out(post_out(one("SELECT p.*, u.role author_role, u.seller_until author_until FROM ji_posts p LEFT JOIN ji_users u ON u.id = p.author WHERE p.id = ?", [$id])));
 }
@@ -421,6 +426,10 @@ case 'post_update': {
     $x = is_array($R['extra']) ? $R['extra'] : [];
     $x['photos'] = attach_photos($id, $r['author'], $x['photos'] ?? [], is_mod($u));
     if (!$x['photos']) unset($x['photos']);
+    if ($r['board'] === '이웃 홍보판' && !is_mod($u)) {   // 확인 표시·끌어올린 시각은 글쓴이가 바꿀 수 없음
+      $old = json_decode($r['extra'] ?: '{}', true) ?: []; unset($x['ok'], $x['bumped_at']);
+      foreach (['ok', 'bumped_at'] as $k) if (isset($old[$k])) $x[$k] = $old[$k];
+    }
     $extra = json_encode($x ?: new stdClass(), JSON_UNESCAPED_UNICODE);
   } else $extra = $r['extra'];
   $board = $r['board'];   // 게시판 이동은 운영진만
@@ -433,6 +442,26 @@ case 'post_update': {
   q("UPDATE ji_posts SET board = ?, head = ?, title = ?, content = ?, loc = ?, meta = ?, price = ?, extra = ?, updated_at = ? WHERE id = ?",
     [$board, str($R['head'] ?? $r['head'], 30), $title, str($R['content'] ?? $r['content'], 20000), str($R['loc'] ?? $r['loc'], 100),
      str($R['meta'] ?? $r['meta'], 255), str($R['price'] ?? $r['price'], 60), $extra, now(), $id]);
+  out(post_out(one("SELECT p.*, u.role author_role, u.seller_until author_until FROM ji_posts p LEFT JOIN ji_users u ON u.id = p.author WHERE p.id = ?", [$id])));
+}
+case 'promo_bump': {   // 이웃 홍보판 끌어올리기: 2주에 한 번 (운영진은 언제나)
+  $u = active($R); $id = $R['id'] ?? ''; $r = is_uuid($id) ? one("SELECT * FROM ji_posts WHERE id = ? AND board = '이웃 홍보판'", [$id]) : null;
+  if (!$r) fail('글을 찾을 수 없어요', 404);
+  if (!can_manage($u, $r['author'])) fail('내가 올린 글만 끌어올릴 수 있어요', 403);
+  $x = json_decode($r['extra'] ?: '{}', true) ?: [];
+  $last = strtotime($x['bumped_at'] ?? $r['created_at']);
+  if (!is_mod($u) && $last > time() - 14 * 86400) fail(date('n월 j일', $last + 14 * 86400) . '부터 다시 끌어올릴 수 있어요.', 429);
+  $x['bumped_at'] = now();
+  q("UPDATE ji_posts SET extra = ? WHERE id = ?", [json_encode($x, JSON_UNESCAPED_UNICODE), $id]);
+  out(post_out(one("SELECT p.*, u.role author_role, u.seller_until author_until FROM ji_posts p LEFT JOIN ji_users u ON u.id = p.author WHERE p.id = ?", [$id])));
+}
+case 'promo_ok': {   // 운영진: 주소·전화 확인 표시 켜고 끄기
+  $u = active($R); if (!is_mod($u)) fail('운영진만 할 수 있어요', 403);
+  $id = $R['id'] ?? ''; $r = is_uuid($id) ? one("SELECT * FROM ji_posts WHERE id = ? AND board = '이웃 홍보판'", [$id]) : null;
+  if (!$r) fail('글을 찾을 수 없어요', 404);
+  $x = json_decode($r['extra'] ?: '{}', true) ?: [];
+  if (!empty($R['on'])) $x['ok'] = 1; else unset($x['ok']);
+  q("UPDATE ji_posts SET extra = ? WHERE id = ?", [json_encode($x ?: new stdClass(), JSON_UNESCAPED_UNICODE), $id]);
   out(post_out(one("SELECT p.*, u.role author_role, u.seller_until author_until FROM ji_posts p LEFT JOIN ji_users u ON u.id = p.author WHERE p.id = ?", [$id])));
 }
 case 'post_delete': {

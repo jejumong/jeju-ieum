@@ -437,6 +437,48 @@ const JANG = jctx.window.JANG_MARKETS || [], jangState = jctx.window.jangState;
   console.log(`축제 이벤트 정보 ${evs.length}개`);
 }
 
+/* ───────── 이웃 홍보판: 가게·서비스마다 검색용 페이지 biz/<글 id 앞 8자리>.html ───────── */
+let BIZ = [];
+try {
+  BIZ = ((await apiCall("post_list", { board: "이웃 홍보판" })) || []).filter((q) => !q.hidden && q.title);
+  const bdir = path.join(ROOT, "biz"); if (!fs.existsSync(bdir)) fs.mkdirSync(bdir);
+  const keep = new Set();
+  const KN = { home: "홈페이지", insta: "인스타그램", app: "앱 받기", book: "예약", store: "스토어" };
+  const okUrl = (u) => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || ""));
+  for (const q of BIZ) {
+    const x = q.extra || {}, slug = String(q.id).slice(0, 8), file = `biz/${slug}.html`; keep.add(slug + ".html");
+    const where = [x.area === "온라인" ? "" : "제주", q.loc || x.area || ""].filter(Boolean).join(" ");
+    const desc = cut(`${q.title}${where ? " (" + where + ")" : ""} — ${q.meta || q.content}${x.benefit ? " · 제주이음 회원 혜택: " + x.benefit : ""}`, 150);
+    const links = (Array.isArray(x.plinks) ? x.plinks : []).filter((l) => okUrl(l.u));
+    const photos = (Array.isArray(x.photos) ? x.photos : []).filter(okUrl);
+    const ld = x.area === "온라인"
+      ? { "@context": "https://schema.org", "@type": q.head === "앱·홈페이지" ? "SoftwareApplication" : "Organization", name: q.title, description: q.meta || "", url: links[0] ? links[0].u : SITE + file, ...(q.head === "앱·홈페이지" ? { applicationCategory: "LifestyleApplication", operatingSystem: "Android, iOS, Web" } : {}) }
+      : { "@context": "https://schema.org", "@type": q.head === "숙소·펜션" ? "LodgingBusiness" : q.head === "가게·카페" ? "LocalBusiness" : "LocalBusiness", name: q.title, description: q.meta || "",
+          address: { "@type": "PostalAddress", streetAddress: q.loc || "", addressRegion: "제주특별자치도", addressCountry: "KR" }, ...(x.tel ? { telephone: x.tel } : {}), ...(photos[0] ? { image: photos[0] } : {}), url: SITE + file,
+          ...(links.length ? { sameAs: links.map((l) => l.u) } : {}) };
+    const rows = [["분류", q.head], ["지역", [x.area, q.loc].filter(Boolean).join(" · ")], ["운영 시간", x.hours], ["전화", x.tel], ["제주이음 회원 혜택", x.benefit]].filter((r) => r[1]);
+    wr(file, page({
+      file, title: `${q.title} — ${where ? where + " " : ""}${q.head || ""} | 이웃 홍보판 — 제주이음`, desc, active: "promo", jsonld: ld, ogType: "website",
+      body: `<main class="wrap" style="padding-top:28px;max-width:860px">
+  <div class="crumb"><a href="index.html">홈</a> › <a href="promo.html">이웃 홍보판</a> › ${esc(q.title)}</div>
+  <article class="art">
+    <header class="art-head"><div class="chips"><span class="chip region">${esc(x.area || "제주")}</span><span class="chip stage">${esc(q.head || "")}</span>${x.ok ? '<span class="chip" style="background:#e3f6ee;color:#17a06a">✔ 운영진 확인</span>' : ""}</div>
+      <h1>${esc(q.title)}</h1>
+      ${q.meta ? `<p class="lead">${esc(q.meta)}</p>` : ""}</header>
+    ${photos.length ? `<div class="biz-ph" style="display:flex;gap:8px;overflow-x:auto;margin:6px 0 16px">${photos.slice(0, 5).map((u) => `<img src="${esc(u)}" alt="${esc(q.title)}" loading="lazy" style="height:180px;border-radius:12px;object-fit:cover">`).join("")}</div>` : ""}
+    <div class="tbl-scroll"><table class="cmp two"><tbody>${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[0] === "전화" ? `<a href="tel:${esc(String(r[1]).replace(/[^0-9+]/g, ""))}">${esc(r[1])}</a>` : esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+    ${links.length || (q.loc && x.area !== "온라인") ? `<div class="jg-acts">${links.map((l) => `<a class="btn soft" href="${esc(l.u)}" target="_blank" rel="noopener nofollow ugc">${esc(KN[l.k] || "링크")} ↗</a>`).join("")}${q.loc && x.area !== "온라인" ? `<a class="btn soft" href="https://map.naver.com/p/search/${encodeURIComponent(q.title + " " + q.loc)}" target="_blank" rel="noopener">네이버지도에서 보기</a>` : ""}</div>` : ""}
+    <div class="art-body"><h2>소개</h2>${opBody(q.content || q.meta || "")}
+      <p style="margin-top:22px"><a class="btn primary" href="view.html?id=${encodeURIComponent(q.id)}">👍 이웃 추천·댓글 보러 가기</a> <a class="btn ghost" href="promo.html">이웃 홍보판 전체 보기</a></p>
+      <p style="font-size:13px;color:var(--ink-4)">이 소개는 운영하는 회원이 직접 올린 내용이에요. 방문 전 운영 시간과 혜택을 한 번 더 확인해 주세요.</p></div>
+  </article>
+</main>`
+    }));
+  }
+  for (const f of fs.readdirSync(bdir)) if (f.endsWith(".html") && !keep.has(f)) fs.unlinkSync(path.join(bdir, f));
+  console.log("이웃 홍보판", BIZ.length, "곳");
+} catch (e) { BIZ = []; console.log("이웃 홍보판 확인 실패 — biz 페이지는 지금 있는 것만 유지:", e.message); }
+
 /* ───────── sitemap.xml · robots.txt ───────── */
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
@@ -451,6 +493,7 @@ const urls = [
   ["calendar/", today, "0.7"], ["tide/", today, "0.7"], ["near/", today, "0.6"],
   ...JANG.map((m) => [`jang/${m.k}.html`, today, "0.8"]),
   ...OPS.filter((o) => !OP_CANON[o.k]).map((o) => [`info/${o.k}.html`, opDate(o) || today, "0.8"]),
+  ["promo.html", today, "0.7"], ...BIZ.map((q) => [`biz/${String(q.id).slice(0, 8)}.html`, String(q.updated_at || q.created_at || "").slice(0, 10) || today, "0.7"]),
   ...NOTES.map((q) => [`note/${q.id}.html`, String(q.updated_at || q.created_at || "").slice(0, 10) || today, "0.8"])
 ];
 wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

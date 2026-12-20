@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이웃 홍보판 — 제주 이웃이 운영하는 가게·숙소·체험·앱 — 제주이음</title>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="제주이음"><meta property="og:title" content="이웃 홍보판 — 제주 이웃이 운영하는 가게·숙소·체험·앱 — 제주이음"><meta property="og:description" content="제주에 사는 이웃이 직접 운영하는 가게·카페, 펜션·민박, 체험 공방, 농수산 직판, 생활 서비스, 앱·홈페이지를 한곳에 모았어요. 회원이면 누구나 무료로 올릴 수 있습니다."><meta property="og:url" content="https://jejuieum.com/promo.html"><meta property="og:image" content="https://jejuieum.com/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://jejuieum.com/promo.html"><!--/og-->
+<meta name="description" content="제주에 사는 이웃이 직접 운영하는 가게·카페, 펜션·민박, 체험 공방, 농수산 직판, 생활 서비스, 앱·홈페이지를 한곳에 모았어요. 회원이면 누구나 무료로 올릴 수 있습니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f74d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="제주이음">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
+<style>
+.pr-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 10px}
+.pr-tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
+.pr-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pr-sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:var(--ink-3)}
+.pr-sub .r{border:0;border-radius:8px;padding:5px 10px;background:var(--field);font-weight:700;color:var(--ink-3);cursor:pointer;font-family:inherit;font-size:13px}
+.pr-sub .r.on{background:var(--sea-50);color:var(--sea-600)}
+.pr-sub .sp{flex:1}
+.pr-sub label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.pr-sub select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:13px;background:#fff}
+.pr-new{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:16px;border:1px solid var(--line)}
+.pr-new b{font-size:14.5px}
+.pr-new .lst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.pr-mini{display:flex;gap:9px;align-items:center;background:var(--bg-2);border-radius:12px;padding:8px;color:inherit;text-decoration:none;min-width:0}
+.pr-mini .th{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:21px;flex:none;overflow:hidden}
+.pr-mini .th img{width:100%;height:100%;object-fit:cover}
+.pr-mini span{font-size:13px;font-weight:700;line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr-mini em{display:block;font-style:normal;font-weight:500;color:var(--ink-4);font-size:11.5px}
+.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pr-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pr-pic{height:150px;display:grid;place-items:center;font-size:48px;position:relative;text-decoration:none;overflow:hidden}
+.pr-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pr-pic .k{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.93);border-radius:999px;font-size:11.5px;font-weight:800;padding:3px 9px;color:var(--ink-2);z-index:1}
+.pr-pic .b{position:absolute;right:10px;top:10px;background:var(--moss);color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:3px 8px;z-index:1}
+.pr-bd{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.pr-bd h3{margin:0 0 3px;font-size:16px;letter-spacing:-.02em}
+.pr-bd h3 a{color:inherit;text-decoration:none}
+.pr-bd h3 .ok{font-size:11px;font-weight:800;color:var(--moss);background:#e3f6ee;border-radius:6px;padding:2px 6px;margin-left:5px;vertical-align:2px}
+.pr-loc{font-size:12.5px;color:var(--ink-4)}
+.pr-bd p{font-size:13.5px;color:var(--ink-2);margin:7px 0 9px;line-height:1.5}
+.pr-perk{font-size:12.5px;background:var(--citrus-50);color:var(--citrus-700);border-radius:8px;padding:6px 9px;font-weight:700;margin-bottom:9px}
+.pr-acts{display:flex;gap:6px;margin-top:auto}
+.pr-acts a{flex:1;text-align:center;font-size:12.5px;font-weight:700;border-radius:9px;padding:8px 0;background:var(--field);color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.pr-acts a.m{background:var(--sea-50);color:var(--sea-600)}
+.pr-ft{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-4);margin-top:9px;gap:6px}
+.pr-like{border:0;background:none;font-family:inherit;font-size:12px;color:var(--ink-3);cursor:pointer;padding:3px 6px;border-radius:7px}
+.pr-like b{color:var(--coral)}
+.pr-like.on{background:var(--coral-50)}
+.pr-own{display:flex;gap:6px;margin-top:8px}
+.pr-own button{flex:1;border:1px dashed var(--line);background:#fff;border-radius:8px;padding:6px 0;font-size:12px;font-weight:700;color:var(--ink-3);cursor:pointer;font-family:inherit}
+.pr-rules{margin-top:18px;background:#fff;border-radius:14px;border:1px dashed var(--ink-5);padding:12px 16px;font-size:13px;color:var(--ink-3);line-height:1.75}
+.pr-empty{background:#fff;border:1px solid var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--ink-3);font-size:14.5px;line-height:1.7}
+/* 올리기 */
+.pr-form{background:#fff;border-radius:18px;padding:22px 24px;border:1px solid var(--line);margin-bottom:22px}
+.pr-form h2{margin:0 0 4px;font-size:20px}
+.pr-form .lead{margin:0 0 16px;color:var(--ink-3);font-size:13.5px}
+.pr-fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.pr-f label.t{display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+.pr-f label.t small{font-weight:500;color:var(--ink-4)}
+.pr-f input,.pr-f textarea,.pr-f select{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--bg-2);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14.5px;color:var(--ink)}
+.pr-f textarea{min-height:120px;resize:vertical;line-height:1.6}
+.pr-f.w{grid-column:1/-1}
+.pr-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pr-chips button{border:0;border-radius:999px;padding:8px 12px;background:var(--field);font-weight:700;color:var(--ink-3);font-size:13px;cursor:pointer;font-family:inherit}
+.pr-chips button.on{background:var(--ink);color:#fff}
+.pr-link{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px;margin-bottom:6px}
+.pr-photos{display:flex;gap:8px;flex-wrap:wrap}
+.pr-photos .ph{width:84px;height:84px;border-radius:10px;overflow:hidden;position:relative;background:var(--field)}
+.pr-photos .ph img{width:100%;height:100%;object-fit:cover}
+.pr-photos .ph button{position:absolute;right:3px;top:3px;border:0;border-radius:50%;width:22px;height:22px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:22px;padding:0}
+.pr-photos .add{width:84px;height:84px;border:2px dashed var(--sea-100);border-radius:10px;display:grid;place-items:center;color:var(--sea-600);font-size:13px;font-weight:700;background:#f5f9fe;cursor:pointer}
+.pr-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-2);margin-top:14px;line-height:1.55}
+.pr-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+@media (max-width:900px){.pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-new .lst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){
+  .pr-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pr-card{flex-direction:row}
+  .pr-pic{width:96px;height:auto;min-height:110px;flex:none;font-size:34px}
+  .pr-pic .k,.pr-pic .b{display:none}
+  .pr-bd{padding:10px 12px}
+  .pr-bd h3{font-size:15px}
+  .pr-bd p{font-size:12.5px;margin:4px 0 7px}
+  .pr-perk{font-size:11.5px;padding:4px 7px;margin-bottom:7px}
+  .pr-acts a{font-size:11.5px;padding:6px 0}
+  .pr-fg{grid-template-columns:minmax(0,1fr)}
+  .pr-form{padding:18px 16px}
+  .pr-tabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 4px}
+  .pr-tab{white-space:nowrap;font-size:13px;padding:7px 12px}
+  .pr-link{grid-template-columns:92px minmax(0,1fr)}
+}
+</style>
+</head>
+<body data-active="promo">
+
+<div class="page-head"><div class="inner">
+  <div>
+    <div class="crumb"><a href="index.html">홈</a> › 이웃 홍보판</div>
+    <h1>이웃 홍보판</h1>
+    <p>제주 이웃이 직접 운영하는 가게·숙소·체험·앱을 소개해요. 회원이면 누구나 무료로 올릴 수 있어요.</p>
+  </div>
+  <a class="btn accent" href="promo.html?write=1" id="pr-write-btn" onclick="return openWrite()">📣 내 가게·서비스 알리기</a>
+</div></div>
+
+<main class="wrap">
+  <section class="pr-form" id="pr-form" hidden>
+    <h2 id="pf-h">📣 내 가게·서비스 알리기</h2>
+    <p class="lead">직접 운영하는 곳만 올려 주세요. 한 사람이 3곳까지 올릴 수 있고, 2주마다 한 번 목록 위로 끌어올릴 수 있어요.</p>
+    <div class="pr-fg">
+      <div class="pr-f"><label class="t" for="pf-name">이름</label><input id="pf-name" maxlength="40" placeholder="가게·숙소·앱 이름"></div>
+      <div class="pr-f"><label class="t">분류</label><div class="pr-chips" id="pf-cat"></div></div>
+      <div class="pr-f"><label class="t">지역</label><div class="pr-chips" id="pf-area"></div></div>
+      <div class="pr-f"><label class="t" for="pf-place">동네·주소 <small>(지도 버튼에 쓰여요)</small></label><input id="pf-place" maxlength="80" placeholder="예: 구좌읍 한동리 / 온라인"></div>
+      <div class="pr-f w"><label class="t" for="pf-one">한 줄 소개 <small>(60자)</small></label><input id="pf-one" maxlength="60" placeholder="이웃에게 한 문장으로 소개해 주세요"></div>
+      <div class="pr-f"><label class="t" for="pf-hours">쉬는 날·운영 시간 <small>(선택)</small></label><input id="pf-hours" maxlength="60" placeholder="예: 수·목 휴무, 8시~17시"></div>
+      <div class="pr-f"><label class="t" for="pf-tel">전화 <small>(선택)</small></label><input id="pf-tel" maxlength="20" inputmode="tel" placeholder="064-000-0000"></div>
+      <div class="pr-f w"><label class="t">링크 <small>(최대 3개 · 홈페이지·인스타·앱·예약·스토어)</small></label><div id="pf-links"></div></div>
+      <div class="pr-f w"><label class="t" for="pf-perk">🎁 제주이음 회원 혜택 <small>(선택 — 적으면 '도민 혜택' 배지가 붙어요)</small></label><input id="pf-perk" maxlength="60" placeholder="예: 제주이음 보고 왔다고 하면 음료 500원 할인"></div>
+      <div class="pr-f w"><label class="t">사진 <small>(최대 5장, 첫 사진이 대표)</small></label><div class="pr-photos" id="pf-photos"></div><input type="file" id="pf-file" accept="image/*" multiple hidden></div>
+      <div class="pr-f w"><label class="t" for="pf-body">자세한 소개</label><textarea id="pf-body" maxlength="5000" placeholder="메뉴·가격·위치·운영하게 된 이야기 등을 자유롭게 적어 주세요"></textarea></div>
+    </div>
+    <label class="pr-check"><input type="checkbox" id="pf-own"> 제가 직접 운영하는 곳이에요. (대행·홍보업체 글, 사실과 다른 내용은 운영진이 숨길 수 있어요)</label>
+    <div class="pr-btns"><button type="button" class="btn ghost" onclick="closeWrite()">취소</button><button type="button" class="btn accent" id="pf-save" onclick="savePromo()">올리기</button></div>
+  </section>
+
+  <div class="pr-tabs" id="pr-tabs"></div>
+  <div class="pr-sub" id="pr-sub"></div>
+  <div id="pr-new"></div>
+  <div id="pr-list"></div>
+  <div class="pr-rules">📌 <b>이용 규칙</b> — ① 회원 본인이 운영하는 곳만 (대행·홍보업체 글 금지) ② 한 사람이 3곳까지, 2주마다 '끌어올리기' 1번 ③ 주소·전화는 운영진이 확인하면 <b style="color:var(--moss)">✔ 확인</b> 표시가 붙어요 ④ 사실과 다른 내용이나 가짜 추천은 숨겨요</div>
+</main>
+
+<script src="assets/common.js?v=20261220a"></script>
+<script src="assets/db.js?v=20261220a"></script>
+<script src="assets/notify.js?v=20261215b"></script>
+<script src="assets/seed-trade.js?v=20261215b"></script>
+<script src="assets/seed-extra.js?v=20261215b"></script>
+<script src="assets/seed-new.js?v=20261215b"></script>
+<script src="assets/admin-data.js?v=20261215b"></script>
+<script>
+var BOARD = "이웃 홍보판";
+var CATS = [["가게·카페", "☕", "#ffe2c2"], ["숙소·펜션", "🏡", "#d3e7fa"], ["체험·클래스", "🎨", "#ebe3fb"], ["농수산 직판", "🍊", "#dbf1e5"], ["생활 서비스", "🛠", "#eceef1"], ["앱·홈페이지", "📱", "#e3e5fb"]];
+var AREAS = ["제주시", "동쪽", "서쪽", "서귀포", "온라인"];
+var LINK_KINDS = [["home", "홈페이지"], ["insta", "인스타"], ["app", "앱 받기"], ["book", "예약"], ["store", "스토어"]];
+var F = { cat: "all", area: "all", perk: false, sort: "new" };
+var SERVER = null;   // 이 게시판 전체 (서버에서 받아 옴)
+
+function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+function safeUrl(u) { u = String(u || "").trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ""; }
+function catOf(h) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === h) return CATS[i]; return ["기타", "📣", "#eef2f6"]; }
+function bumpTs(p) { var b = p.extra && p.extra.bumped_at ? new Date(String(p.extra.bumped_at).replace(" ", "T")).getTime() : 0; return Math.max(p.ts || 0, b || 0); }
+function photosOf(p) { return p.extra && Array.isArray(p.extra.photos) ? p.extra.photos : []; }
+function listAll() {
+  var m = {};
+  (SERVER || []).concat(typeof userPostsOf === "function" ? userPostsOf(BOARD) : []).forEach(function (p) { if (p && p.id && !m[p.id]) m[p.id] = p; });
+  return Object.keys(m).map(function (k) { return m[k]; }).filter(function (p) { return !p.hidden || isMyPost(p) || isMod(); });
+}
+function ago(ts) {
+  var d = Math.floor((Date.now() - ts) / 86400000);
+  return d <= 0 ? "오늘" : d < 7 ? d + "일 전" : d < 35 ? Math.floor(d / 7) + "주 전" : Math.floor(d / 30) + "달 전";
+}
+function thumb(p, cls) {
+  var c = catOf(p.head), ph = photosOf(p);
+  return ph.length ? '<img src="' + esc(ph[0]) + '" alt="" loading="lazy" onerror="this.remove()">' : c[1];
+}
+function linkBtns(p) {
+  var x = p.extra || {}, out = [], ls = Array.isArray(x.plinks) ? x.plinks : [];
+  ls.forEach(function (l) { var u = safeUrl(l.u); if (!u) return; var k = LINK_KINDS.filter(function (z) { return z[0] === l.k; })[0]; out.push('<a class="' + (out.length ? "" : "m") + '" href="' + esc(u) + '" target="_blank" rel="noopener nofollow ugc">' + esc(k ? k[1] : "링크") + '</a>'); });
+  if (x.tel) out.push('<a href="tel:' + esc(String(x.tel).replace(/[^0-9+]/g, "")) + '">전화</a>');
+  if (p.loc && x.area !== "온라인") out.push('<a href="https://map.naver.com/p/search/' + encodeURIComponent(p.title + " " + p.loc) + '" target="_blank" rel="noopener">지도</a>');
+  return out.slice(0, 3).join("");
+}
+function card(p) {
+  var c = catOf(p.head), x = p.extra || {}, likes = realLikes(p.id), mine = isMyPost(p), liked = likedByMe(p.id);
+  return '<article class="pr-card">' +
+    '<a class="pr-pic" href="view.html?id=' + encodeURIComponent(p.id) + '" style="background:linear-gradient(135deg,' + c[2] + ',#fff)"><span class="k">' + c[1] + ' ' + esc(c[0]) + '</span>' + (p.perk ? '<span class="b">도민 혜택</span>' : '') + thumb(p) + '</a>' +
+    '<div class="pr-bd"><h3><a href="view.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.title) + '</a>' + (x.ok ? '<span class="ok" title="운영진이 주소·전화를 확인했어요">✔ 확인</span>' : '') + '</h3>' +
+    '<div class="pr-loc">' + (x.area === "온라인" ? "🌐 " : "📍 ") + esc([p.loc || x.area || "", x.hours || ""].filter(Boolean).join(" · ")) + '</div>' +
+    (p.meta ? '<p>' + esc(p.meta) + '</p>' : '<p></p>') +
+    (p.perk ? '<div class="pr-perk">🎁 ' + esc(p.perk) + '</div>' : '') +
+    '<div class="pr-acts">' + linkBtns(p) + '</div>' +
+    '<div class="pr-ft"><span>' + (p.authorRole === "admin" || p.authorRole === "staff" ? "운영진이 올림" : "직접 올림") + ' · ' + ago(bumpTs(p)) + (x.bumped_at ? ' ⬆' : '') + '</span>' +
+    '<button type="button" class="pr-like' + (liked ? " on" : "") + '" onclick="likeIt(\'' + p.id + '\')" title="이 곳을 이웃에게 추천해요">👍 이웃 추천 <b>' + likes + '</b></button></div>' +
+    (mine || isMod() ? '<div class="pr-own">' + (mine || isMod() ? '<button type="button" onclick="bump(\'' + p.id + '\')">⬆ 끌어올리기</button><button type="button" onclick="openWrite(\'' + p.id + '\')">✏️ 고치기</button>' : '') +
+      (isMod() ? '<button type="button" onclick="okIt(\'' + p.id + '\',' + (x.ok ? 0 : 1) + ')">' + (x.ok ? "확인 풀기" : "✔ 확인 표시") + '</button>' : '') + '</div>' : '') +
+    '</div></article>';
+}
+function drawFilters(all) {
+  var cnt = {}; all.forEach(function (p) { cnt[p.head] = (cnt[p.head] || 0) + 1; });
+  document.getElementById("pr-tabs").innerHTML = '<button class="pr-tab' + (F.cat === "all" ? " on" : "") + '" onclick="setF(\'cat\',\'all\')">전체 ' + all.length + '</button>' +
+    CATS.map(function (c) { return '<button class="pr-tab' + (F.cat === c[0] ? " on" : "") + '" onclick="setF(\'cat\',\'' + c[0] + '\')">' + c[1] + ' ' + c[0] + (cnt[c[0]] ? ' <small>' + cnt[c[0]] + '</small>' : '') + '</button>'; }).join("");
+  document.getElementById("pr-sub").innerHTML = ['all'].concat(AREAS).map(function (a) { return '<button class="r' + (F.area === a ? " on" : "") + '" onclick="setF(\'area\',\'' + a + '\')">' + (a === "all" ? "전체 지역" : a) + '</button>'; }).join("") +
+    '<span class="sp"></span><label><input type="checkbox"' + (F.perk ? " checked" : "") + ' onchange="setF(\'perk\',this.checked)"> 도민 혜택 있는 곳만</label>' +
+    '<select onchange="setF(\'sort\',this.value)" aria-label="정렬"><option value="new"' + (F.sort === "new" ? " selected" : "") + '>최근 올린 순</option><option value="like"' + (F.sort === "like" ? " selected" : "") + '>이웃 추천 순</option></select>';
+}
+function setF(k, v) { F[k] = v; render(); }
+function render() {
+  var all = listAll();
+  drawFilters(all);
+  var week = all.filter(function (p) { return Date.now() - (p.ts || 0) < 7 * 86400000; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 4);
+  document.getElementById("pr-new").innerHTML = week.length ? '<div class="pr-new"><b>🆕 이번 주 새로 온 이웃</b><div class="lst">' + week.map(function (p) {
+    var c = catOf(p.head);
+    return '<a class="pr-mini" href="view.html?id=' + encodeURIComponent(p.id) + '"><span class="th" style="background:' + c[2] + '">' + thumb(p) + '</span><span>' + esc(p.title) + '<em>' + esc((p.loc || (p.extra || {}).area || "") + " · " + c[0]) + '</em></span></a>';
+  }).join("") + '</div></div>' : '';
+  var list = all.filter(function (p) {
+    var x = p.extra || {};
+    return (F.cat === "all" || p.head === F.cat) && (F.area === "all" || x.area === F.area) && (!F.perk || p.perk);
+  }).sort(function (a, b) { return F.sort === "like" ? (realLikes(b.id) - realLikes(a.id)) || (bumpTs(b) - bumpTs(a)) : bumpTs(b) - bumpTs(a); });
+  document.getElementById("pr-list").innerHTML = list.length ? '<div class="pr-grid">' + list.map(card).join("") + '</div>'
+    : '<div class="pr-empty">' + (all.length ? "조건에 맞는 곳이 아직 없어요." : "아직 올라온 곳이 없어요.<br>직접 운영하는 가게·숙소·체험·앱이 있다면 첫 번째 이웃이 되어 주세요!") +
+      '<br><br><a class="btn accent" href="promo.html?write=1" onclick="return openWrite()">📣 내 가게·서비스 알리기</a></div>';
+}
+function load() {
+  if (!(window.JIDB && JIDB.enabled)) { render(); return; }
+  JIDB.listPosts(BOARD).then(function (l) { SERVER = l; render(); openFromUrl(); }, function () { render(); openFromUrl(); });
+}
+function likeIt(id) {
+  if (!requireLogin("이웃 추천은 로그인한 회원만 누를 수 있어요.")) return;
+  JIDB.toggleLike(id).then(render, function (e) { alert(e.message || e); });
+}
+function replacePost(q) { if (!SERVER) SERVER = []; SERVER = SERVER.filter(function (p) { return p.id !== q.id; }); SERVER.unshift(q); render(); }
+function bump(id) {
+  jiCall("promo_bump", { id: id }).then(function (r) { replacePost(JIDB.toPost(r)); alert("목록 맨 위로 올렸어요. 2주 뒤에 다시 끌어올릴 수 있어요."); }, function (e) { alert(e.message || e); });
+}
+function okIt(id, on) { jiCall("promo_ok", { id: id, on: on }).then(function (r) { replacePost(JIDB.toPost(r)); }, function (e) { alert(e.message || e); }); }
+function jiCall(a, body) { return JIDB.call(a, body); }
+
+/* ── 올리기·고치기 ── */
+var EDIT = null, FORM = { cat: "", area: "", photos: [] }, BUSY = 0;
+function openWrite(id) {
+  if (!requireLogin("가게·서비스를 올리려면 로그인이 필요해요.")) return false;
+  EDIT = id ? listAll().filter(function (p) { return p.id === id; })[0] || null : null;
+  var p = EDIT, x = (p && p.extra) || {};
+  FORM = { cat: p ? p.head : "", area: x.area || "", photos: photosOf(p || {}).map(function (u) { return { url: u, preview: u }; }) };
+  document.getElementById("pf-h").textContent = p ? "✏️ " + p.title + " 고치기" : "📣 내 가게·서비스 알리기";
+  document.getElementById("pf-save").textContent = p ? "고친 내용 저장" : "올리기";
+  document.getElementById("pf-name").value = p ? p.title : "";
+  document.getElementById("pf-place").value = p ? p.loc : "";
+  document.getElementById("pf-one").value = p ? p.meta : "";
+  document.getElementById("pf-hours").value = x.hours || "";
+  document.getElementById("pf-tel").value = x.tel || "";
+  document.getElementById("pf-perk").value = x.benefit || "";
+  document.getElementById("pf-body").value = p ? p.content : "";
+  document.getElementById("pf-own").checked = !!p;
+  var ls = Array.isArray(x.plinks) ? x.plinks : [];
+  document.getElementById("pf-links").innerHTML = [0, 1, 2].map(function (i) {
+    var l = ls[i] || { k: ["home", "insta", "app"][i], u: "" };
+    return '<div class="pr-link"><select class="pl-k">' + LINK_KINDS.map(function (k) { return '<option value="' + k[0] + '"' + (l.k === k[0] ? " selected" : "") + '>' + k[1] + '</option>'; }).join("") + '</select><input class="pl-u" maxlength="300" inputmode="url" placeholder="https://" value="' + esc(l.u || "") + '"></div>';
+  }).join("");
+  drawChips(); drawPhotos();
+  var f = document.getElementById("pr-form"); f.hidden = false; f.scrollIntoView({ behavior: "smooth", block: "start" });
+  return false;
+}
+function closeWrite() { document.getElementById("pr-form").hidden = true; EDIT = null; try { history.replaceState(null, "", "promo.html"); } catch (e) {} }
+function drawChips() {
+  document.getElementById("pf-cat").innerHTML = CATS.map(function (c) { return '<button type="button" class="' + (FORM.cat === c[0] ? "on" : "") + '" onclick="FORM.cat=\'' + c[0] + '\';drawChips()">' + c[1] + ' ' + c[0] + '</button>'; }).join("");
+  document.getElementById("pf-area").innerHTML = AREAS.map(function (a) { return '<button type="button" class="' + (FORM.area === a ? "on" : "") + '" onclick="FORM.area=\'' + a + '\';drawChips()">' + a + '</button>'; }).join("");
+}
+function drawPhotos() {
+  document.getElementById("pf-photos").innerHTML = FORM.photos.map(function (ph, i) {
+    return '<div class="ph"><img src="' + esc(ph.preview) + '" alt="">' + (ph.url ? '' : '<span style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.6);font-size:12px">올리는 중</span>') + '<button type="button" onclick="FORM.photos.splice(' + i + ',1);drawPhotos()" aria-label="사진 빼기">×</button></div>';
+  }).join("") + (FORM.photos.length < 5 ? '<label class="add" for="pf-file">＋ 사진</label>' : '');
+}
+document.getElementById("pf-file").addEventListener("change", function () {
+  Array.prototype.slice.call(this.files || []).slice(0, 5 - FORM.photos.length).forEach(function (f) {
+    var item = { preview: URL.createObjectURL(f), url: "" }; FORM.photos.push(item); BUSY++; drawPhotos();
+    JIDB.shrinkImage(f, 1600, 0.82).then(function (b) { return JIDB.uploadPhoto(b, "photo.jpg"); }).then(function (r) { item.url = r.url; BUSY--; drawPhotos(); },
+      function (e) { BUSY--; FORM.photos.splice(FORM.photos.indexOf(item), 1); drawPhotos(); alert("사진을 올리지 못했어요: " + (e.message || e)); });
+  });
+  this.value = "";
+});
+function savePromo() {
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var name = v("pf-name"), one = v("pf-one"), body = v("pf-body");
+  if (!name) return alert("이름을 적어 주세요.");
+  if (!FORM.cat) return alert("분류를 골라 주세요.");
+  if (!FORM.area) return alert("지역을 골라 주세요.");
+  if (!one) return alert("한 줄 소개를 적어 주세요.");
+  if (!document.getElementById("pf-own").checked) return alert("직접 운영하는 곳인지 확인란에 표시해 주세요.");
+  if (BUSY) return alert("사진을 올리는 중이에요. 잠시만 기다려 주세요.");
+  var links = [], bad = "";
+  document.querySelectorAll("#pf-links .pr-link").forEach(function (row) {
+    var u = row.querySelector(".pl-u").value.trim(); if (!u) return;
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+    if (!safeUrl(u)) { bad = u; return; }
+    links.push({ k: row.querySelector(".pl-k").value, u: u });
+  });
+  if (bad) return alert("링크 주소를 다시 확인해 주세요: " + bad);
+  var old = (EDIT && EDIT.extra) || {};
+  var extra = { area: FORM.area, hours: v("pf-hours"), tel: v("pf-tel"), benefit: v("pf-perk"), plinks: links,
+    photos: FORM.photos.filter(function (p) { return p.url; }).map(function (p) { return p.url; }) };
+  Object.keys(extra).forEach(function (k) { if (extra[k] === "" || (Array.isArray(extra[k]) && !extra[k].length)) delete extra[k]; });
+  var data = { board: BOARD, head: FORM.cat, title: name, loc: v("pf-place"), meta: one, content: body || one, extra: extra };
+  var btn = document.getElementById("pf-save"); btn.disabled = true;
+  (EDIT ? JIDB.updatePost(EDIT.id, data) : JIDB.createPost(data)).then(function (q) {
+    btn.disabled = false; closeWrite(); replacePost(q);
+    alert(EDIT ? "고친 내용을 저장했어요." : "올렸어요! 이웃들에게 바로 보여요.");
+  }, function (e) { btn.disabled = false; alert(e.message || e); });
+}
+function openFromUrl() {
+  var q = new URLSearchParams(location.search);
+  if (q.get("edit")) openWrite(q.get("edit")); else if (q.get("write")) openWrite();
+}
+render();
+load();
+window.onJIData = render;
+</script>
+</body>
+</html>

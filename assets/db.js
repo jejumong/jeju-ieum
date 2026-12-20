@@ -249,7 +249,7 @@ var JIDB = (function () {
   }
 
   return {
-    enabled: enabled, ready: ready, isUuid: isUuid, me: me, call: call,
+    enabled: enabled, ready: ready, isUuid: isUuid, me: me, call: call, toPost: toPost,
     signUp: signUp, signIn: signIn, signOut: signOut, updateProfile: updateProfile,
     createPost: createPost, updatePost: updatePost, deletePost: deletePost, getPost: getPost, listPosts: listPosts,
     myJoin: myJoin, requestJoin: requestJoin, cancelJoin: cancelJoin, receivedJoins: receivedJoins, sentJoins: sentJoins,
