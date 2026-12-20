@@ -69,7 +69,10 @@
 .hc2 .ft>*{flex:1;text-align:center;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;border:0;text-decoration:none;font-family:inherit;cursor:pointer;white-space:nowrap}
 .hc2 .f1{background:var(--sea-50);color:#1559b8}.hc2 .f2{background:#f2f5f8;color:var(--ink-2)}
 .hc2 .f3{background:#fff;border:1px solid #ffe2c2!important;color:#b35604}.hc2 .f3.on{background:#fff4e8}
-.sc-more{display:block;margin:14px auto 0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 26px;font-weight:800;color:var(--ink-2);cursor:pointer;font-family:inherit;font-size:14px}
+.sc-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:18px auto 0;background:var(--sea,#1f74d0);border:0;border-radius:16px;padding:16px 24px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;font-size:16px;box-shadow:0 8px 20px rgba(31,116,208,.28);transition:transform .15s,box-shadow .15s}
+.sc-more:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,116,208,.34)}
+.sc-more .ar{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);font-size:13px}
+.sc-fade{position:relative}.sc-fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(244,246,249,0),var(--bg,#f4f6f9));pointer-events:none;border-radius:0 0 18px 18px}
 .sc2 .sh-note{margin-top:14px}
 .sc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sc-tz{border:0;text-align:left;border-radius:20px;padding:20px 22px;color:#fff;cursor:pointer;font-family:inherit}
@@ -295,9 +298,7 @@
   // 필터
   function drawFilter(){
     document.getElementById("sh-filter").innerHTML =
-      '<span class="shf2-n" id="sh-count"></span>' + (fArea ? '<button type="button" class="tg2 on" data-area-x="1">📍 ' + fArea + ' ✕</button>' : '') + '<span class="sp"></span>' +
-      '<button type="button" class="tg2' + (fYuhak ? " on" : "") + '" data-yuhak="1" aria-pressed="' + fYuhak + '">🎓 농어촌유학 학교만</button>' +
-      '<button type="button" class="tg2' + (fWatch ? " on" : "") + '" data-watch="1" aria-pressed="' + fWatch + '">🔔 알림 켠 곳만</button>';
+      '<span class="shf2-n" id="sh-count"></span>' + (fArea ? '<button type="button" class="tg2 on" data-area-x="1">📍 ' + fArea + ' ✕</button>' : '');
   }
   document.getElementById("sh-filter").addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
@@ -332,7 +333,8 @@
         '<button type="button" class="f3' + (on ? " on" : "") + '" data-bell="' + h.id + '">' + (on ? "🔔 알림 켜짐" : "🔔 빈자리 알림") + '</button></div></article>';
     }).join("") || '<div class="card" style="text-align:center;color:var(--ink-3);padding:30px;grid-column:1/-1">조건에 맞는 주택이 없어요.</div>';
     var rest = list.length - shown.length;
-    document.getElementById("sh-pager").innerHTML = rest > 0 ? '<button type="button" class="sc-more" data-more="1">나머지 ' + rest + '곳 더 보기 ▾</button>' : '';
+    document.getElementById("sh-list").classList.toggle("sc-fade", rest > 0);
+    document.getElementById("sh-pager").innerHTML = rest > 0 ? '<button type="button" class="sc-more" data-more="1">🏫 나머지 ' + rest + '곳 더 보기 <span class="ar">▼</span></button>' : '';
   }
   document.getElementById("sh-pager").addEventListener("click", function(e){
     if (e.target.closest("[data-more]")) { shAll = true; drawList(); }
