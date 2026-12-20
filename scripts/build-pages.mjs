@@ -468,7 +468,7 @@ try {
     ${photos.length ? `<div class="biz-ph" style="display:flex;gap:8px;overflow-x:auto;margin:6px 0 16px">${photos.slice(0, 5).map((u) => `<img src="${esc(u)}" alt="${esc(q.title)}" loading="lazy" style="height:180px;border-radius:12px;object-fit:cover">`).join("")}</div>` : ""}
     <div class="tbl-scroll"><table class="cmp two"><tbody>${rows.map((r) => `<tr><th>${r[0]}</th><td>${r[0] === "전화" ? `<a href="tel:${esc(String(r[1]).replace(/[^0-9+]/g, ""))}">${esc(r[1])}</a>` : esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
     ${links.length || (q.loc && x.area !== "온라인") ? `<div class="jg-acts">${links.map((l) => `<a class="btn soft" href="${esc(l.u)}" target="_blank" rel="noopener nofollow ugc">${esc(KN[l.k] || "링크")} ↗</a>`).join("")}${q.loc && x.area !== "온라인" ? `<a class="btn soft" href="https://map.naver.com/p/search/${encodeURIComponent(q.title + " " + q.loc)}" target="_blank" rel="noopener">네이버지도에서 보기</a>` : ""}</div>` : ""}
-    <div class="art-body"><h2>소개</h2>${opBody(q.content || q.meta || "")}
+    <div class="art-body"><h2>소개</h2>${opBody(String(q.content || q.meta || "").replace(/^※\s*/gm, ""))}
       <p style="margin-top:22px"><a class="btn primary" href="view.html?id=${encodeURIComponent(q.id)}">👍 이웃 추천·댓글 보러 가기</a> <a class="btn ghost" href="promo.html">이웃 홍보판 전체 보기</a></p>
       <p style="font-size:13px;color:var(--ink-4)">이 소개는 운영하는 회원이 직접 올린 내용이에요. 방문 전 운영 시간과 혜택을 한 번 더 확인해 주세요.</p></div>
   </article>

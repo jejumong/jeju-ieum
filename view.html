@@ -232,7 +232,7 @@ if (!post) {
     extra +
     reInfoHtml(post) +
     galleryHtml(post) +
-    '<div class="pv-content">' + (post.content ? contentHtml(post.content, promoLinks(post)) : "(내용 없음)") + '</div>' +
+    '<div class="pv-content">' + (post.content ? contentHtml(post.board === "이웃 홍보판" ? String(post.content).replace(/^※\s*/gm, "") : post.content, promoLinks(post)) : "(내용 없음)") + '</div>' +
     (post.db ? likeBtnHtml(post, true) : '') +
     (post.board === "구인구직" && isMyPost(post)
       ? '<div class="job-status' + (post.head === "채용완료" ? " done" : "") + '"><div><b>' + (post.head === "채용완료" ? "✅ 채용이 끝난 공고예요" : "📢 지금 모집 중인 공고예요") + '</b>' +

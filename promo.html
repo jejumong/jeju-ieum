@@ -294,6 +294,7 @@ function savePromo() {
   var extra = { area: FORM.area, hours: v("pf-hours"), tel: v("pf-tel"), benefit: v("pf-perk"), plinks: links,
     photos: FORM.photos.filter(function (p) { return p.url; }).map(function (p) { return p.url; }) };
   Object.keys(extra).forEach(function (k) { if (extra[k] === "" || (Array.isArray(extra[k]) && !extra[k].length)) delete extra[k]; });
+  Object.keys(old).forEach(function (k) { if (["op", "op_edit", "links", "ok", "bumped_at"].indexOf(k) > -1) extra[k] = old[k]; });   // 운영자 글 표시·링크 정보는 그대로
   var data = { board: BOARD, head: FORM.cat, title: name, loc: v("pf-place"), meta: one, content: body || one, extra: extra };
   var btn = document.getElementById("pf-save"); btn.disabled = true;
   (EDIT ? JIDB.updatePost(EDIT.id, data) : JIDB.createPost(data)).then(function (q) {

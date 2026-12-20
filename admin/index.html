@@ -618,7 +618,7 @@ document.addEventListener("touchmove", function(e){ if (e.touches && e.touches.l
 <script src="../assets/photos.js?v=20261214c"></script>
 <script src="../assets/admin-data.js?v=20261214c"></script>
 <script src="../assets/kmap.js?v=20261214c"></script>
-<script src="../assets/op-posts.js?v=20261220a"></script>
+<script src="../assets/op-posts.js?v=20261220b"></script>
 <script>
 /* ─────────────────────────────────────────────
    제주이음 관리자 콘솔
@@ -1606,6 +1606,9 @@ if (SRV) {
       var doneEd = {};
       rs.forEach(function(arr){ (arr || []).forEach(function(p){ if (p.extra && p.extra.op) { done[p.extra.op] = p.id; doneAt[p.extra.op] = p.created_at || ""; if (p.extra.op_edit) doneEd[p.extra.op] = 1; } }); });
       schRows.forEach(function(x){ if (x.op_k && x.status === "done" && x.post_id && !done[x.op_k]) done[x.op_k] = x.post_id; });
+      /* 표시(extra.op)가 빠진 채 올라간 글도 같은 게시판·같은 제목이면 '올림'으로 (이웃 홍보판에서 고치기로 저장한 글 등) */
+      var byTitle = {}; rs.forEach(function(arr){ (arr || []).forEach(function(p){ if (p && p.board && p.title) byTitle[p.board + "|" + p.title] = p; }); });
+      (window.OP_POSTS || []).forEach(function(o){ var hit = !done[o.k] && byTitle[o.board + "|" + o.title]; if (hit) { done[o.k] = hit.id; doneAt[o.k] = hit.created_at || ""; } });
       var IDX = { todo: [], sched: [], done: [] };
       var seoM = function(k){ var x = SEO[k]; return x && x.m ? x.m : (done[k] ? "both" : ""); };   // 예전에 올린 글은 둘 다
       var soOnly = function(k){ return !done[k] && seoM(k) === "search"; };   // 검색용 페이지만 등록한 글
