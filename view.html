@@ -119,6 +119,18 @@ var TRADE_PAGE = {
   "제주상점":"shops.html", "동호회":"clubs.html", "특가공구":"deals.html", "축제정보":"festivals.html", "이웃 홍보판":"promo.html"
 };
 
+/* 이웃 홍보판: 본문 속 링크 상자에 그림이 없으면 그 글의 대표 사진·이름·한 줄 소개로 채움 */
+function promoLinks(p){
+  if (p.board !== "이웃 홍보판") return p.links;
+  var out = {}, src = p.links || {}, ph = (p.extra && Array.isArray(p.extra.photos)) ? p.extra.photos : [];
+  Object.keys(src).forEach(function (u) { out[u] = src[u]; });
+  String(p.content || "").split("\n").forEach(function (l) {
+    var u = l.trim(); if (!/^https?:\/\/\S+$/i.test(u) || /jejuieum\.com/i.test(u)) return;
+    var i = out[u] || {};
+    out[u] = { url: u, title: i.title && !/^(www\.)?youtube\.com$/i.test(i.title) ? i.title : p.title, desc: i.desc || p.meta || "", img: i.img || ph[0] || "", site: i.site || "" };
+  });
+  return out;
+}
 /* 이웃 홍보판: 분류·지역·시간·전화·혜택·링크 */
 function promoBox(p){
   var x = p.extra || {}, KN = { home: "홈페이지", insta: "인스타", youtube: "유튜브", app: "앱 받기", book: "예약", store: "스토어" };
@@ -126,7 +138,7 @@ function promoBox(p){
     .map(function (l) { return '<a class="btn ghost" href="' + esc(l.u) + '" target="_blank" rel="noopener nofollow ugc">' + esc(KN[l.k] || "링크") + ' ↗</a>'; });
   if (x.tel) links.push('<a class="btn ghost" href="tel:' + esc(String(x.tel).replace(/[^0-9+]/g, "")) + '">📞 전화</a>');
   if (p.loc && x.area !== "온라인") links.push('<a class="btn ghost" href="https://map.naver.com/p/search/' + encodeURIComponent(p.title + " " + p.loc) + '" target="_blank" rel="noopener">🗺️ 지도</a>');
-  return '<div class="pv-shop">' + [["🏷️ 분류", p.head], ["📍 지역", [x.area, p.loc].filter(Boolean).join(" · ")], ["🕘 운영 시간", x.hours], ["📞 전화", x.tel], ["🎁 회원 혜택", x.benefit], ["✔ 확인", x.ok ? "운영진이 주소·전화를 확인했어요" : ""]]
+  return '<div class="pv-shop">' + [["🏷️ 분류", p.head], ["📍 지역", (p.loc && p.loc.indexOf(x.area || "-") === 0) ? p.loc : [x.area, p.loc].filter(Boolean).join(" · ")], ["🕘 운영 시간", x.hours], ["📞 전화", x.tel], ["🎁 회원 혜택", x.benefit], ["✔ 확인", x.ok ? "운영진이 주소·전화를 확인했어요" : ""]]
     .filter(function (r) { return r[1]; }).map(function (r) { return '<div><b>' + r[0] + '</b><span>' + esc(r[1]) + '</span></div>'; }).join("") +
     (links.length ? '<div style="flex-wrap:wrap;gap:6px">' + links.join("") + '</div>' : '') + '</div>';
 }
@@ -220,7 +232,7 @@ if (!post) {
     extra +
     reInfoHtml(post) +
     galleryHtml(post) +
-    '<div class="pv-content">' + (post.content ? contentHtml(post.content, post.links) : "(내용 없음)") + '</div>' +
+    '<div class="pv-content">' + (post.content ? contentHtml(post.content, promoLinks(post)) : "(내용 없음)") + '</div>' +
     (post.db ? likeBtnHtml(post, true) : '') +
     (post.board === "구인구직" && isMyPost(post)
       ? '<div class="job-status' + (post.head === "채용완료" ? " done" : "") + '"><div><b>' + (post.head === "채용완료" ? "✅ 채용이 끝난 공고예요" : "📢 지금 모집 중인 공고예요") + '</b>' +

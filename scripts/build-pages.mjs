@@ -456,7 +456,7 @@ try {
       : { "@context": "https://schema.org", "@type": q.head === "숙소·펜션" ? "LodgingBusiness" : q.head === "가게·카페" ? "LocalBusiness" : "LocalBusiness", name: q.title, description: q.meta || "",
           address: { "@type": "PostalAddress", streetAddress: q.loc || "", addressRegion: "제주특별자치도", addressCountry: "KR" }, ...(x.tel ? { telephone: x.tel } : {}), ...(photos[0] ? { image: photos[0] } : {}), url: SITE + file,
           ...(links.length ? { sameAs: links.map((l) => l.u) } : {}) };
-    const rows = [["분류", q.head], ["지역", [x.area, q.loc].filter(Boolean).join(" · ")], ["운영 시간", x.hours], ["전화", x.tel], ["제주이음 회원 혜택", x.benefit]].filter((r) => r[1]);
+    const rows = [["분류", q.head], ["지역", q.loc && q.loc.indexOf(x.area || "-") === 0 ? q.loc : [x.area, q.loc].filter(Boolean).join(" · ")], ["운영 시간", x.hours], ["전화", x.tel], ["제주이음 회원 혜택", x.benefit]].filter((r) => r[1]);
     wr(file, page({
       file, title: `${q.title} — ${where ? where + " " : ""}${q.head || ""} | 이웃 홍보판 — 제주이음`, desc, active: "promo", jsonld: ld, ogType: "website",
       body: `<main class="wrap" style="padding-top:28px;max-width:860px">
