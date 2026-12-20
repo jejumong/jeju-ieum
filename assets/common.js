@@ -538,6 +538,7 @@ var HEAD_CLS = { "c-green": ["정보","일·돈","인사","공고"],
 function headCls(h) { for (var k in HEAD_CLS) if (HEAD_CLS[k].indexOf(h) > -1) return k; return "region"; }
 /* 글쓰기 주소 — 승인제 게시판(제주상점·특가공구)은 승인 전이면 '상점 등록·공구 신청' 양식으로 바로 (상단 버튼과 같게) */
 function writeHref(board) {
+  if (board === "이웃 홍보판") return "promo.html?write=1";
   if (board && typeof isRestrictedBoard === "function" && isRestrictedBoard(board) && !isApprovedSeller(board)) return "seller-request.html?board=" + encodeURIComponent(board);
   return "write.html" + (board ? "?board=" + encodeURIComponent(board) : "");
 }
@@ -612,8 +613,8 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
       dd: ddGroup("부동산", [["매물 보기", "realestate.html"], ["매물 등록", "write.html?board=부동산"]], "auto") },
     { id: "trade", label: "일자리·장터", href: "trade.html", match: ["jobs", "market", "shops", "promo", "clubs", "deals", "festivals", "contests"],
       dd: ddGroup("일자리", [["구인구직", "jobs.html"], ["전체 한눈에", "trade.html"]]) +
-          ddGroup("사고팔기", [["중고사고팔기", "market.html"], ["제주상점", "shops.html"], ["특가공구", "deals.html"], ["📣 이웃 홍보판", "promo.html"]]) +
-          ddGroup("함께하기", [["동호회", "clubs.html"], ["축제정보", "festivals.html"], ["공모전", "contests.html"]]) },
+          ddGroup("사고팔기", [["중고사고팔기", "market.html"], ["제주상점", "shops.html"], ["특가공구", "deals.html"]]) +
+          ddGroup("함께하기", [["동호회", "clubs.html"], ["축제정보", "festivals.html"], ["공모전", "contests.html"], ["이웃 홍보판", "promo.html"]]) },
     { id: "community", label: "동네 커뮤니티", href: "community.html",
       dd: ddGroup("안내", [["공지사항", "community.html?board=공지"]].concat(boardLinks(["제주살이 기록"]))) +
           ddGroup("주제 게시판", boardLinks(["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙"])) +
@@ -736,8 +737,8 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
 
   /* 일자리·장터 묶음 페이지: 헤더 아래 탭으로 서로 이동 */
   var TRADE_TABS = [["trade", "전체", "trade.html", "🧺"], ["jobs", "구인구직", "jobs.html", "💼"],
-    ["market", "중고사고팔기", "market.html", "📦"], ["shops", "제주상점", "shops.html", "🏪"], ["deals", "특가공구", "deals.html", "🍊"], ["promo", "이웃 홍보판", "promo.html", "📣"],
-    ["clubs", "동호회", "clubs.html", "🏄"], ["festivals", "축제정보", "festivals.html", "🎉"], ["contests", "공모전", "contests.html", "🏆"]];
+    ["market", "중고사고팔기", "market.html", "📦"], ["shops", "제주상점", "shops.html", "🏪"], ["deals", "특가공구", "deals.html", "🍊"],
+    ["clubs", "동호회", "clubs.html", "🏄"], ["festivals", "축제정보", "festivals.html", "🎉"], ["contests", "공모전", "contests.html", "🏆"], ["promo", "이웃 홍보판", "promo.html", "📣"]];
   var isTrade = TRADE_TABS.some(function (t) { return t[0] === active; });
   if (isTrade) {
     var sub = '<nav class="subnav" aria-label="일자리·장터 게시판"><div class="subnav-inner"><span class="subnav-l">일자리·장터</span>' +
