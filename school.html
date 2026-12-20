@@ -13,52 +13,152 @@
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
 <link rel="stylesheet" href="assets/style.css?v=20261220b">
 <meta name="description" content="제주 학교살리기 주택 20곳(마을 공동주택·빈집 정비·건립 예정)의 주소·입주 조건·비용·문의처를 정리했어요. 더럭초·한동초·신산초 등 학교별로 보고, 빈자리 무료 알림도 받을 수 있습니다.">
+<style>
+/* 학교 연계 집 (2026-12 개편) */
+.sc2{padding-top:22px}
+.sc-hero{background:linear-gradient(135deg,#0b2034 0%,#1b4268 100%);color:#fff;border-radius:26px;padding:30px 34px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:26px;align-items:center;position:relative;overflow:hidden}
+.sc-hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,31,.25),transparent 70%);pointer-events:none}
+.sc-hero .crumb{background:none;padding:0;margin:0;color:#a6cef4;font-size:13px}.sc-hero .crumb a{color:#a6cef4}
+.sc-hero h1{font-size:34px;letter-spacing:-.05em;margin:8px 0 10px;line-height:1.2;color:#fff}
+.sc-hero p{color:#d3e7fa;font-size:15.5px;line-height:1.65;margin:0 0 18px}
+.sc-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sc-b{border-radius:999px;padding:12px 18px;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.sc-b.o{background:#ff8a1f;color:#fff}.sc-b.w{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.jmap{position:relative;z-index:1;scroll-margin-top:90px}
+.jmap svg{width:100%;height:auto;display:block;overflow:visible}
+.jmap .cap{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#a6cef4;margin:0 4px 4px}
+.jmap .cap b{color:#fff}.jmap .cap a{color:#ffb15c;font-weight:700}
+.jmap .pin{cursor:pointer;outline:none}.jmap .pin rect{fill:#fff;transition:fill .15s}.jmap .pin .t{font-size:13px;font-weight:800;fill:#0e1621}
+.jmap .pin .bc{fill:#ff8a1f}.jmap .pin .bn{font-size:12px;font-weight:900;fill:#fff;text-anchor:middle}
+.jmap .pin:hover rect,.jmap .pin:focus rect{fill:#fff4e8}
+.jmap .pin.on rect{fill:#ff8a1f}.jmap .pin.on .t{fill:#fff}.jmap .pin.on .bc{fill:#fff}.jmap .pin.on .bn{fill:#e2700a}
+.sc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.sc-stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+.sc-stats b{display:block;font-size:22px;letter-spacing:-.04em;color:var(--ink)}.sc-stats span{font-size:12.5px;color:var(--ink-4)}
+.sc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sc-step{background:#fff;border-radius:18px;padding:16px 18px;border:1px solid var(--line);display:flex;gap:12px;transition:box-shadow .3s,border-color .3s}
+.sc-step.hi{border-color:#ff8a1f;box-shadow:0 0 0 4px #fff4e8}
+.sc-step i{flex:none;width:36px;height:36px;border-radius:12px;background:var(--sea-50);color:var(--sea-600);display:grid;place-items:center;font-style:normal;font-weight:900}
+.sc-step h3{margin:0 0 3px;font-size:15px}.sc-step p{margin:0;font-size:13.5px;color:var(--ink-3);line-height:1.55}
+.sc-nav{position:sticky;top:var(--hdr-h,64px);z-index:20;background:rgba(244,246,249,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:18px -4px 0;padding:10px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.sc-nav::-webkit-scrollbar{display:none}
+.sc-nav a{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none}
+.sc-nav a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sc-nav small{opacity:.7;font-weight:800}
+.sc-sec{margin-top:24px;scroll-margin-top:130px}
+.sc-sec>h2{font-size:22px;letter-spacing:-.04em;margin:0 0 4px}.sc-sd{color:var(--ink-3);font-size:14px;margin:0 0 14px}
+.shf2{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.shf2-n{font-size:14px;color:var(--ink-2)}.shf2-n b{font-size:17px}.shf2 .sp{flex:1}
+.tg2{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink-3);cursor:pointer;font-family:inherit}
+.tg2.on{background:#fff4e8;border-color:#ffe2c2;color:#b35604}
+.sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hc2{background:#fff;border-radius:18px;border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.hc2:hover,.hc2:focus{border-color:#a6cef4;box-shadow:0 6px 18px rgba(16,40,70,.08);outline:none}
+.hc2-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hc2 .pl{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
+.p-check{background:#eef2f6;color:#5b6774}.p-wait{background:#fff4e8;color:#b35604}.p-open{background:#e3f6ee;color:#17a06a}.p-plan{background:#ebe3fb;color:#6142b3}
+.hc2 .pl.yu{background:var(--sea-50);color:var(--sea-600)}
+.hc2 .ar{margin-left:auto;font-size:12px;color:var(--ink-4)}
+.hc2 h3{margin:0;font-size:19px;letter-spacing:-.04em}.hc2 h3 small{font-size:13px;color:var(--ink-3);font-weight:600;margin-left:6px;letter-spacing:-.02em}
+.hc2 .facts{display:flex;gap:6px;flex-wrap:wrap}
+.hc2 .facts span{font-size:12.5px;background:#f2f5f8;border-radius:8px;padding:5px 9px;color:var(--ink-2)}
+.hc2 .facts em{font-style:normal;color:var(--ink-4);margin-right:4px}
+.hc2 .rule{font-size:12.5px;background:var(--sea-50);color:#1559b8;border-radius:10px;padding:7px 10px;line-height:1.5}
+.hc2 .cost{font-size:13px;background:#fff4e8;color:#8a4a06;border-radius:10px;padding:8px 10px;line-height:1.5}
+.hc2 .ft{display:flex;gap:6px;margin-top:auto}
+.hc2 .ft>*{flex:1;text-align:center;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;border:0;text-decoration:none;font-family:inherit;cursor:pointer;white-space:nowrap}
+.hc2 .f1{background:var(--sea-50);color:#1559b8}.hc2 .f2{background:#f2f5f8;color:var(--ink-2)}
+.hc2 .f3{background:#fff;border:1px solid #ffe2c2!important;color:#b35604}.hc2 .f3.on{background:#fff4e8}
+.sc-more{display:block;margin:14px auto 0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 26px;font-weight:800;color:var(--ink-2);cursor:pointer;font-family:inherit;font-size:14px}
+.sc2 .sh-note{margin-top:14px}
+.sc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc-tz{border:0;text-align:left;border-radius:20px;padding:20px 22px;color:#fff;cursor:pointer;font-family:inherit}
+.sc-tz h3{margin:0 0 6px;font-size:18px}.sc-tz p{margin:0 0 12px;font-size:14px;opacity:.92;line-height:1.55}.sc-tz b{font-size:13.5px}
+.sc-tz.a{background:linear-gradient(135deg,#1a6fcb,#2b8ce6)}.sc-tz.b{background:linear-gradient(135deg,#e2700a,#ff8a1f)}
+.sc-tz.on{box-shadow:0 0 0 4px rgba(26,111,203,.18)}
+.sc-panel{display:none;margin-top:14px;scroll-margin-top:130px}.sc-panel.on{display:block}
+.sc-faq{background:#fff;border-radius:18px;border:1px solid var(--line)}
+.sc-faq details{border-bottom:1px solid #eef2f6;padding:15px 20px}.sc-faq details:last-child{border:0}
+.sc-faq summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.sc-faq summary::-webkit-details-marker{display:none}
+.sc-faq summary:after{content:"＋";color:var(--ink-4)}.sc-faq details[open] summary:after{content:"－"}
+.sc-faq p{margin:8px 0 0;font-size:14px;color:var(--ink-3);line-height:1.65}
+.sc-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sc-rel a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.45}
+.sc-rel a small{display:block;color:var(--ink-4);font-weight:600;font-size:12px;margin-bottom:3px}
+@media (max-width:760px){
+  .sc2{padding-top:14px}
+  .sc-hero{grid-template-columns:minmax(0,1fr);padding:22px 20px;border-radius:20px;gap:14px}
+  .sc-hero h1{font-size:26px}.sc-hero p{font-size:14.5px;margin-bottom:14px}
+  .sc-b{flex:1;text-align:center;padding:11px 8px;font-size:13.5px}
+  .jmap{margin:0 -4px}.jmap svg{width:116%;margin:0 -8%}.jmap .cap{font-size:11.5px}
+  .sc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-stats b{font-size:18px}
+  .sc-steps{display:flex;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 2px;scrollbar-width:none}
+  .sc-step{min-width:250px}
+  .sc-nav{position:static;margin:14px -16px 0;padding:9px 16px}.sc-nav a{font-size:13px;padding:8px 13px}
+  .sc-grid,.sc-two,.sc-rel{grid-template-columns:minmax(0,1fr)}
+  .hc2 h3{font-size:17px}.hc2 h3 small{display:block;margin:3px 0 0}
+  .sc-sec>h2{font-size:19px}
+}
+</style>
 </head>
 <body data-active="school">
 
-<div class="page-head sch-head"><div class="inner">
-  <div>
-    <div class="crumb"><a href="index.html">홈</a> › 학교 연계 집</div>
-    <h1>학교살리기 주택 · 학교 연계 집</h1>
-    <p>일반 부동산엔 잘 안 나오는 집 — 작은학교를 살리려고 마을이 지은 '학교살리기 주택', 농어촌유학 학교 주변 집, 체류형 지원을 모았어요.</p>
+<main class="wrap sc2">
+  <section class="sc-hero">
+    <div class="sc-hl">
+      <div class="crumb"><a href="index.html">홈</a> › 학교 연계 집</div>
+      <h1>제주 학교살리기 주택<br>한눈에 보기</h1>
+      <p>작은학교를 지키려고 마을이 직접 지은 집이에요. 일반 부동산엔 거의 나오지 않아서, 주소·입주 조건·리사무소 연락처를 한곳에 모았어요.</p>
+      <div class="sc-btns"><a class="sc-b o" href="#school-stay">🏫 주택 <span class="sc-nb"></span>곳 보기</a><a class="sc-b w" href="#sc-bell" id="sc-bell-go">🔔 빈자리 알림 받기</a></div>
+    </div>
+    <div class="jmap"><div class="cap"><span>🗺️ 동네를 누르면 그 동네 주택만 보여요</span><span id="sc-cur">전체 <b><span class="sc-nb"></span>곳</b></span></div><div id="sc-map"></div></div>
+  </section>
+  <div class="sc-stats" id="sc-stats"></div>
+  <div class="sc-steps">
+    <div class="sc-step"><i>1</i><div><h3>어떤 집인가요?</h3><p>학생이 줄어든 마을이 아이 있는 가족을 부르려고 지은 공동주택·빈집 정비 주택이에요.</p></div></div>
+    <div class="sc-step"><i>2</i><div><h3>누가 살 수 있나요?</h3><p>대부분 그 학교로 전학하는 가족이 대상이에요. 다자녀 우선 등 조건은 마을마다 달라요.</p></div></div>
+    <div class="sc-step" id="sc-bell"><i>3</i><div><h3>어떻게 들어가나요?</h3><p>빈자리는 리사무소가 알려 줘요. 주택마다 🔔 알림을 켜 두면 소식이 확인될 때 바로 알려 드려요.</p></div></div>
   </div>
-  <div class="sch-head-btns" style="display:flex;gap:8px;flex-wrap:wrap">
-    <a class="btn ghost" href="house/index.html">전체 목록 한눈에</a>
-    <a class="btn accent" href="contact.html?type=%ED%95%99%EA%B5%90%20%EC%97%B0%EA%B3%84%20%EC%A3%BC%ED%83%9D%20%EC%A0%9C%EB%B3%B4">우리 학교 주택 제보</a>
-  </div>
-</div></div>
+  <nav class="sc-nav" aria-label="이 페이지 바로가기"><a href="#school-stay">🏫 주택 <small id="sh-n1"></small></a><a href="#sc-map-top" id="sc-nav-map">🗺️ 지역별</a><a href="#sh-yuhak" data-open="yuhak">🎓 농어촌유학 학교 <small id="sh-n2"></small></a><a href="#sh-support" data-open="support">🧳 체류형 지원</a><a href="#sc-faq">❓ 자주 묻는 질문</a></nav>
 
-<main class="wrap">
   <!-- 학교 연계·체류형 집 (데이터: assets/school-housing-data.js, programs-data.js) -->
-  <section class="sh" id="school-stay">
-    <div class="sh-tabs" role="tablist" id="sh-tabs">
-      <button type="button" class="on" data-t="houses"><span class="st-i">🏫</span><span class="st-t"><b><span class="st-l">학교 연계 주택</span><span class="st-s">연계 주택</span> <small id="sh-n1"></small></b></span></button>
-      <button type="button" data-t="yuhak"><span class="st-i">🔎</span><span class="st-t"><b><span class="st-l">농어촌유학 학교 주변 찾기</span><span class="st-s">유학 학교 찾기</span> <small id="sh-n2"></small></b></span></button>
-      <button type="button" data-t="support"><span class="st-i">🧳</span><span class="st-t"><b><span class="st-l">체류형 지원</span><span class="st-s">체류 지원</span></b></span></button>
-    </div>
+  <section class="sc-sec" id="school-stay">
+    <div id="watch-note"></div>
+    <div class="shf2" id="sh-filter"></div>
+    <div class="sc-grid" id="sh-list"></div>
+    <div id="sh-pager"></div>
+    <p class="sh-note">공식 목록·보도 기준 <b id="sh-total"></b>. 출처: <a id="src-jj" target="_blank" rel="noopener"></a> · <a id="src-sg" target="_blank" rel="noopener"></a>. 입주 조건·임대료는 마을마다 다르고 바뀔 수 있어요 · 마지막 정리 <b id="sh-checked"></b> · <a href="house/index.html">전체 목록 한눈에</a> · <a href="contact.html?type=%ED%95%99%EA%B5%90%20%EC%97%B0%EA%B3%84%20%EC%A3%BC%ED%83%9D%20%EC%A0%9C%EB%B3%B4">우리 학교 주택 제보</a></p>
+  </section>
 
-    <div class="sh-panel on" id="sh-houses">
-      <div id="watch-note"></div>
-      <div class="shf" id="sh-filter"></div>
-      <details class="sh-about"><summary>학교 연계 주택은 어떻게 운영되나요?</summary><ol>
-        <li><b>마을이 지은 저렴한 집</b><span>학교 살리기로 지은 공동주택·빈집 정비 주택</span></li>
-        <li><b>그 학교 전입 가구 대상</b><span>다자녀 우선 등 조건은 마을마다 달라요</span></li>
-        <li><b>졸업하면 비워 줘요</b><span>자녀가 학교를 마치면 다음 가족에게 (마을별 상이)</span></li>
-        <li><b>🔔 빈자리 알림</b><span>무료 알림을 켜 두면 소식이 확인될 때 자동으로 알려 드려요</span></li>
-      </ol></details>
-      <div class="hr-list" id="sh-list"></div>
-      <div class="pg-pager" id="sh-pager"></div>
-      <p class="sh-note">공식 목록·보도 기준 <b id="sh-total"></b>. 출처: <a id="src-jj" target="_blank" rel="noopener"></a> · <a id="src-sg" target="_blank" rel="noopener"></a>. 입주 조건·임대료는 마을마다 다르고 바뀔 수 있어요 · 마지막 정리 <b id="sh-checked"></b></p>
+  <section class="sc-sec">
+    <h2>다른 방법도 있어요</h2><p class="sc-sd">학교 주택에 빈자리가 없을 때</p>
+    <div class="sc-two">
+      <button type="button" class="sc-tz a" data-open="yuhak"><h3>🎓 농어촌유학 학교 주변 집 찾기</h3><p>월 60만~120만 원을 지원받는 함께온제주 농어촌유학. 집은 직접 구해야 해서, 학교 <span id="sc-yu-n"></span>곳 주변 집을 바로 찾아 드려요.</p><b>학교별로 찾기 ▾</b></button>
+      <button type="button" class="sc-tz b" data-open="support"><h3>🧳 체류형 지원 프로그램</h3><p>한달살기·귀농인의 집·살아 보기처럼 먼저 살아 보고 정할 수 있는 지원을 모았어요.</p><b>지원 프로그램 보기 ▾</b></button>
     </div>
-
-    <div class="sh-panel" id="sh-yuhak">
+    <div class="sh-panel sc-panel" id="sh-yuhak">
       <p class="sh-lead">함께온제주 농어촌유학(가구당 월 60만~120만 원 지원)은 <b>집을 가정이 직접 구해야</b> 해요. 학교별로 주변 집을 바로 찾아보세요. 개별 매물은 각 사이트에서 확인합니다.</p>
       <div class="yu-grid" id="yu-grid"></div>
     </div>
-
-    <div class="sh-panel" id="sh-support">
+    <div class="sh-panel sc-panel" id="sh-support">
       <div class="sup-grid" id="sup-grid"></div>
       <a class="sh-more" href="stay.html#programs-top">장기체류·정착 지원 프로그램 전체 보기 →</a>
+    </div>
+  </section>
+
+  <section class="sc-sec" id="sc-faq">
+    <h2>자주 묻는 질문</h2><p class="sc-sd">처음 보는 분들이 가장 많이 묻는 것</p>
+    <div class="sc-faq">
+      <details open><summary>비용은 얼마나 하나요?</summary><p>마을마다 달라요. 보도·후기로 확인된 곳은 일반 연세보다 낮은 편이지만, 오래된 기사가 많아 지금 금액은 리사무소에 꼭 확인해야 해요. 확인된 곳만 모은 글: <a href="info/edu-school-house-cost.html">입주 조건·비용 정리</a></p></details>
+      <details><summary>아무나 들어갈 수 있나요?</summary><p>대부분 그 학교로 아이를 전학시키는 가족이 대상이에요. 다자녀 우선, 가족 전체 전입, 마을 면접 같은 조건이 붙기도 해요.</p></details>
+      <details><summary>언제까지 살 수 있나요?</summary><p>보통 자녀가 그 학교를 졸업할 때까지예요. 졸업하면 다음 가족에게 집을 넘겨요. 마을마다 다르니 입주 전에 꼭 확인하세요.</p></details>
+      <details><summary>빈자리는 어떻게 알 수 있나요?</summary><p>리사무소에 직접 묻는 게 가장 빨라요. 주택마다 🔔 빈자리 알림을 켜 두면 모집 소식이 확인될 때 알려 드려요.</p></details>
+    </div>
+    <div class="sc-rel">
+      <a href="info/edu-school-saving-house.html"><small>📚 함께 보면 좋은 글</small>제주 학교살리기 주택이란 — 어디에 있고 어떻게 생겼나</a>
+      <a href="info/edu-school-house-cost.html"><small>📚 함께 보면 좋은 글</small>입주 조건·비용 — 보도와 후기로 확인된 곳</a>
+      <a href="info/edu-yuhak-vs-house.html"><small>📚 함께 보면 좋은 글</small>농어촌유학 vs 학교 연계 집 비교</a>
     </div>
   </section>
 </main>
@@ -77,7 +177,7 @@
   function esc(t){ var d=document.createElement("div"); d.textContent=t==null?"":String(t); return d.innerHTML; }
   function q(t){ return encodeURIComponent(t); }
   var TOT = schoolHouseTotals();
-  document.getElementById("sh-n1").textContent = SCHOOL_HOUSES.length;
+  document.getElementById("sh-n1").textContent = SCHOOL_HOUSES.filter(function(h){ return h.status !== "plan"; }).length;
   document.getElementById("sh-n2").textContent = YUHAK_SCHOOLS.length;
   document.getElementById("sh-checked").textContent = SCHOOL_HOUSES_CHECKED.replace(/-/g, ".");
   document.getElementById("sh-total").textContent = TOT.villages + "개 마을 약 " + TOT.units + "세대";
@@ -85,14 +185,20 @@
   sj.textContent = SCHOOL_HOUSE_SOURCES.jejusi.label; sj.href = SCHOOL_HOUSE_SOURCES.jejusi.url;
   ss.textContent = SCHOOL_HOUSE_SOURCES.seogwipo.label; ss.href = SCHOOL_HOUSE_SOURCES.seogwipo.url;
 
-  // 탭
+  // 농어촌유학·체류형 지원 펼치기 (예전 탭)
   function showTab(t){
-    document.querySelectorAll("#sh-tabs button").forEach(function(x){ x.classList.toggle("on", x.dataset.t === t); });
-    document.querySelectorAll(".sh-panel").forEach(function(p){ p.classList.toggle("on", p.id === "sh-" + t); });
+    if (t === "houses") return;
+    var p = document.getElementById("sh-" + t); if (!p) return;
+    document.querySelectorAll(".sc-panel").forEach(function(x){ if (x !== p) x.classList.remove("on"); });
+    p.classList.add("on");
+    document.querySelectorAll(".sc-tz").forEach(function(b){ b.classList.toggle("on", b.dataset.open === t); });
+    setTimeout(function(){ p.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
   }
-  document.getElementById("sh-tabs").addEventListener("click", function(e){
-    var b = e.target.closest("button[data-t]"); if (b) showTab(b.dataset.t);
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-open]"); if (!b) return;
+    e.preventDefault(); showTab(b.dataset.open);
   });
+  if (/^#sh-(yuhak|support)$/.test(location.hash)) showTab(location.hash.slice(4));
 
   // 도우미
   function isYuhak(h){ return YUHAK_SCHOOLS.some(function(s){ return h.school.indexOf(s) > -1; }); }
@@ -122,69 +228,118 @@
     document.getElementById("watch-ok").onclick = function(){ JINotify.acknowledge(cur); document.getElementById("watch-note").innerHTML = ""; };
   }
 
+  // 지역(읍·면)
+  function area(h){ return String(h.village).split(" ")[0]; }
+  var BUILT = SCHOOL_HOUSES.filter(function(h){ return h.status !== "plan"; });
+  function cnt(a){ return BUILT.filter(function(h){ return area(h) === a; }).length; }
+  var EAST = ["구좌읍", "성산읍", "표선면", "조천읍", "남원읍"], WEST = ["애월읍", "한림읍", "한경면", "대정읍", "안덕면"];
+  function sum(L){ return L.reduce(function(s, a){ return s + cnt(a); }, 0); }
+  document.querySelectorAll(".sc-nb").forEach(function(x){ x.textContent = BUILT.length; });
+  document.getElementById("sc-yu-n").textContent = YUHAK_SCHOOLS.length;
+  var plan = SCHOOL_HOUSES.filter(function(h){ return h.status === "plan"; })[0];
+  var planN = plan ? (String(plan.units).match(/(\d+)\s*세대/) || [])[1] : "";
+  document.getElementById("sc-stats").innerHTML =
+    '<div><b>' + BUILT.length + '곳</b><span>지금 있는 학교 연계 주택</span></div>' +
+    '<div><b>약 ' + TOT.units + '세대</b><span>공식 목록·보도 기준</span></div>' +
+    '<div><b>동쪽 ' + sum(EAST) + ' · 서쪽 ' + sum(WEST) + '</b><span>구좌·성산·표선 / 애월·한림·한경·대정·안덕</span></div>' +
+    (plan ? '<div><b>+' + (planN || "") + '세대</b><span>' + esc(((plan.note || "").match(/(20\d\d년)[^.,]*완공/) || ["", ""])[1] + " ") + '폐교 활용 공공임대 예정</span></div>' : '');
+
+  // 디자인 지도 (위치는 대략)
+  var fArea = "", fYuhak = false, fWatch = false, shAll = false, SH_FIRST = 6;
+  function jejuMap(){
+    var C = [[126.163,33.305],[126.18,33.36],[126.215,33.398],[126.26,33.428],[126.31,33.462],[126.38,33.488],[126.45,33.51],[126.52,33.522],[126.6,33.53],[126.67,33.545],[126.75,33.56],[126.83,33.545],[126.9,33.515],[126.94,33.47],[126.935,33.44],[126.87,33.405],[126.84,33.33],[126.77,33.3],[126.68,33.27],[126.6,33.245],[126.52,33.235],[126.44,33.24],[126.37,33.235],[126.32,33.215],[126.27,33.198],[126.24,33.215],[126.2,33.25]];
+    var X = function(l){ return (l - 126.1) * 640 + 10; }, Y = function(a){ return (33.6 - a) * 760; };
+    var P = C.map(function(c){ return [X(c[0]), Y(c[1])]; }), n = P.length, d = "M" + P[0].join(",");
+    for (var i = 0; i < n; i++) { var p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + "," + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + "," + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1); }
+    d += "Z";
+    var hx = X(126.533), hy = Y(33.362);
+    var OR = [[126.62,33.43],[126.7,33.45],[126.76,33.43],[126.72,33.39],[126.64,33.4],[126.42,33.4],[126.35,33.36],[126.3,33.33],[126.4,33.31],[126.8,33.47],[126.58,33.46],[126.46,33.44],[126.67,33.34]];
+    var Z = [["애월",126.37,33.455,"애월읍"],["한림",126.265,33.405,"한림읍"],["한경",126.205,33.325,"한경면"],["대정",126.27,33.245,"대정읍"],["안덕",126.375,33.27,"안덕면"],["구좌",126.8,33.512,"구좌읍"],["성산",126.885,33.43,"성산읍"],["표선",126.79,33.33,"표선면"],["조천",126.66,33.51,"조천읍"],["남원",126.68,33.29,"남원읍"]];
+    var pins = Z.filter(function(z){ return cnt(z[3]); }).map(function(z){ var x = X(z[1]), y = Y(z[2]), w = z[0].length * 14 + 40;
+      return '<g class="pin' + (fArea === z[3] ? " on" : "") + '" data-area="' + z[3] + '" transform="translate(' + (x - w / 2) + ',' + (y - 14) + ')" tabindex="0" role="button" aria-label="' + z[3] + ' 주택 ' + cnt(z[3]) + '곳 보기"><rect width="' + w + '" height="28" rx="14" filter="url(#jm-sh)"/><text class="t" x="12" y="19">' + z[0] + '</text><circle class="bc" cx="' + (w - 15) + '" cy="14" r="10"/><text class="bn" x="' + (w - 15) + '" y="18">' + cnt(z[3]) + '</text></g>'; }).join("");
+    var sc = function(k){ return 'transform="translate(290,155) scale(' + k + ') translate(-290,-155)"'; };
+    return '<svg viewBox="0 0 580 310" role="img" aria-label="제주 동네별 학교 연계 주택 수"><defs>' +
+      '<linearGradient id="jm-ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe0bf"/><stop offset=".55" stop-color="#3fbf97"/><stop offset="1" stop-color="#22977a"/></linearGradient>' +
+      '<filter id="jm-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#04111f" flood-opacity=".35"/></filter>' +
+      '<filter id="jm-gl"><feGaussianBlur stdDeviation="14"/></filter></defs>' +
+      '<path d="' + d + '" fill="#3fbf97" opacity=".35" filter="url(#jm-gl)"/>' +
+      [1.1, 1.06, 1.03].map(function(k, i){ return '<path d="' + d + '" fill="none" stroke="#a6cef4" stroke-opacity="' + (.12 + i * .08) + '" stroke-width="1.2" stroke-dasharray="' + (i === 2 ? "0" : "3 5") + '" ' + sc(k) + '/>'; }).join("") +
+      '<path d="' + d + '" fill="#f3e3bf" ' + sc(1.012) + '/><path d="' + d + '" fill="url(#jm-ig)"/>' +
+      OR.map(function(o){ return '<circle cx="' + X(o[0]) + '" cy="' + Y(o[1]) + '" r="4" fill="#fff" fill-opacity=".22"/>'; }).join("") +
+      [62, 46, 31, 17].map(function(r, i){ return '<ellipse cx="' + hx + '" cy="' + hy + '" rx="' + r * 1.5 + '" ry="' + r + '" fill="' + (i === 3 ? "#fff" : "none") + '" fill-opacity=".35" stroke="#fff" stroke-opacity="' + (.18 + i * .1) + '" stroke-width="1.3"/>'; }).join("") +
+      '<text x="' + hx + '" y="' + (hy + 4) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0b4f3d">한라산</text>' +
+      '<ellipse cx="' + X(126.955) + '" cy="' + Y(33.505) + '" rx="9" ry="6" fill="url(#jm-ig)" stroke="#f3e3bf" stroke-width="1.5"/>' +
+      '<text x="' + (X(126.955) + 12) + '" y="' + (Y(33.505) - 8) + '" font-size="10" fill="#a6cef4">우도</text>' +
+      '<text x="' + X(126.52) + '" y="' + (Y(33.522) - 12) + '" text-anchor="middle" font-size="10.5" fill="#a6cef4">제주시</text>' +
+      '<text x="' + X(126.56) + '" y="' + (Y(33.235) + 22) + '" text-anchor="middle" font-size="10.5" fill="#a6cef4">서귀포시</text>' + pins + '</svg>';
+  }
+  function drawMap(){
+    document.getElementById("sc-map").innerHTML = jejuMap();
+    document.getElementById("sc-cur").innerHTML = fArea ? '지금: <b>' + fArea + ' ' + cnt(fArea) + '곳</b> · <a href="#" data-clear="1">전체 보기</a>' : '전체 <b>' + BUILT.length + '곳</b>';
+  }
+  function pickArea(a){
+    fArea = fArea === a ? "" : a; shAll = !!fArea;
+    drawMap(); drawFilter(); drawList();
+    document.getElementById("school-stay").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  var mapBox = document.querySelector(".jmap");
+  mapBox.addEventListener("click", function(e){
+    var g = e.target.closest(".pin"); if (g) return pickArea(g.getAttribute("data-area"));
+    if (e.target.closest("[data-clear]")) { e.preventDefault(); pickArea(fArea); }
+  });
+  mapBox.addEventListener("keydown", function(e){ var g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickArea(g.getAttribute("data-area")); } });
+  document.getElementById("sc-nav-map").addEventListener("click", function(e){ e.preventDefault(); mapBox.scrollIntoView({ behavior: "smooth", block: "center" }); });
+  document.getElementById("sc-bell-go").addEventListener("click", function(e){ e.preventDefault(); fWatch = false; drawFilter(); drawList(); document.getElementById("sc-bell").classList.add("hi"); document.getElementById("sc-bell").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function(){ document.getElementById("sc-bell").classList.remove("hi"); }, 2400); });
+
   // 필터
-  var fCity = "", fYuhak = false, fWatch = false, shPage = 1, SH_PER = 10, fOpen = false;
   function drawFilter(){
-    var n = function(fn){ return SCHOOL_HOUSES.filter(fn).length; };
     document.getElementById("sh-filter").innerHTML =
-      '<div class="shf-top"><span class="shf-n" id="sh-count"></span>' +
-      (function(){ var k = (fCity ? 1 : 0) + (fYuhak ? 1 : 0) + (fWatch ? 1 : 0);
-        return '<button type="button" class="shf-tog' + (k ? " has" : "") + '" data-tog="1" aria-expanded="' + fOpen + '">⚙️ 조건' + (k ? " " + k : "") + ' <span>' + (fOpen ? "▴" : "▾") + '</span></button>'; })() + '</div>' +
-      '<div class="shf-r' + (fOpen ? " open" : "") + '"><div class="seg" role="group" aria-label="지역">' +
-      [["", "전체", n(function(){return true;})], ["제주시", "제주시", n(function(h){return h.city==="제주시";})], ["서귀포시", "서귀포시", n(function(h){return h.city==="서귀포시";})]]
-        .map(function(c){ return '<button type="button" class="' + (fCity === c[0] ? "on" : "") + '" data-city="' + c[0] + '">' + c[1] + ' <small>' + c[2] + '</small></button>'; }).join("") + '</div>' +
-      '<button type="button" class="tg' + (fYuhak ? " on" : "") + '" data-yuhak="1" aria-pressed="' + fYuhak + '"><i></i>농어촌유학 학교만</button>' +
-      '<button type="button" class="tg' + (fWatch ? " on" : "") + '" data-watch="1" aria-pressed="' + fWatch + '"><i></i>알림 켠 곳만</button></div>';
+      '<span class="shf2-n" id="sh-count"></span>' + (fArea ? '<button type="button" class="tg2 on" data-area-x="1">📍 ' + fArea + ' ✕</button>' : '') + '<span class="sp"></span>' +
+      '<button type="button" class="tg2' + (fYuhak ? " on" : "") + '" data-yuhak="1" aria-pressed="' + fYuhak + '">🎓 농어촌유학 학교만</button>' +
+      '<button type="button" class="tg2' + (fWatch ? " on" : "") + '" data-watch="1" aria-pressed="' + fWatch + '">🔔 알림 켠 곳만</button>';
   }
   document.getElementById("sh-filter").addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.tog) { fOpen = !fOpen; drawFilter(); drawList(); return; }
-    if (b.dataset.city !== undefined) fCity = b.dataset.city;
+    if (b.dataset.areaX) { fArea = ""; drawMap(); }
     if (b.dataset.yuhak) fYuhak = !fYuhak;
     if (b.dataset.watch) fWatch = !fWatch;
-    shPage = 1; drawFilter(); drawList();
+    drawFilter(); drawList();
   });
 
   // 카드
   var ORDER = { open: 0, wait: 1, check: 2, plan: 3 };
+  var PILL = { open: "p-open", wait: "p-wait", check: "p-check", plan: "p-plan" };
+  function known(v){ return v && !/문의|확인 필요|공개된 .*없/.test(v); }
   function drawList(){
     var list = SCHOOL_HOUSES.filter(function(h){
-      return (!fCity || h.city === fCity) && (!fYuhak || isYuhak(h)) && (!fWatch || JINotify.isOn(topic(h)));
-    }).sort(function(a,b){ return ORDER[a.status] - ORDER[b.status] || (a.city < b.city ? -1 : a.city > b.city ? 1 : 0); });
-    var cEl = document.getElementById("sh-count"); if (cEl) cEl.innerHTML = "<b>" + list.length + "곳</b>" + (fCity || fYuhak || fWatch ? " 찾았어요" : "의 학교 연계 주택");
-    var pages = Math.max(1, Math.ceil(list.length / SH_PER)); if (shPage > pages) shPage = pages;
-    var shown = list.slice((shPage - 1) * SH_PER, shPage * SH_PER);
-    function row(k, v, x){ return v ? '<div' + (x ? ' class="hr-x"' : '') + '><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
+      return (!fArea || area(h) === fArea) && (!fYuhak || isYuhak(h)) && (!fWatch || JINotify.isOn(topic(h)));
+    }).sort(function(a,b){ return ORDER[a.status] - ORDER[b.status] || (area(a) < area(b) ? -1 : area(a) > area(b) ? 1 : 0); });
+    var cEl = document.getElementById("sh-count"); if (cEl) var pn = list.filter(function(h){ return h.status === "plan"; }).length; cEl.innerHTML = "<b>" + list.length + "곳</b>" + (fArea || fYuhak || fWatch ? " 찾았어요" : "의 학교 연계 주택") + (pn ? " <small style=\"color:var(--ink-4)\">(건립 예정 " + pn + "곳 포함)</small>" : "");
+    var shown = shAll ? list : list.slice(0, SH_FIRST);
     document.getElementById("sh-list").innerHTML = shown.map(function(h){
-      var st = SCHOOL_HOUSE_STATUS[h.status], on = JINotify.isOn(topic(h));
-      var size = [h.units, areaText(h), h.built ? h.built + "년 준공" : ""].filter(Boolean).join(" · ");
-      return '<article class="hr s-' + h.status + '" data-id="' + h.id + '" tabindex="0" role="button" aria-label="' + esc(h.name) + ' 자세히 보기">' +
-        '<div class="hr-top"><span class="hst ' + st[1] + '">' + st[0] + '</span>' +
-          '<span class="hr-sc">🏫 ' + esc(h.school) + '</span>' + (isYuhak(h) ? '<span class="chip stage">농어촌유학</span>' : '') +
-          '<span class="hr-city">' + esc(h.city) + '</span></div>' +
-        '<h3>' + esc(h.name) + '</h3>' +
-        '<dl class="hr-dl">' +
-          row("주소", h.address || (h.city + " " + h.village)) +
-          row("규모", size, 1) +
-          row("입주 조건", h.rule, 1) +
-          row("거주 기간", h.stay, 1) +
-          row("비용", h.cost) +
-          row("문의", h.tel ? h.tel + (h.telLabel ? " (" + h.telLabel + ")" : "") : "", 1) +
-        '</dl>' +
-        '<div class="hr-f"><span class="hc-more"><span class="st-l">지도·출처 </span>자세히 보기 →</span><button type="button" class="bell' + (on ? " on" : "") + '" data-bell="' + h.id + '" aria-label="빈자리 알림">' + (on ? "🔔 알림 켜짐" : "🔕 빈자리 알림") + '</button></div></article>';
-    }).join("") || '<div class="card" style="text-align:center;color:var(--ink-3);padding:30px">조건에 맞는 주택이 없어요.</div>';
-    var pg = document.getElementById("sh-pager");
-    if (pages < 2) { pg.innerHTML = ""; return; }
-    var b = '<button type="button" data-pg="' + (shPage - 1) + '"' + (shPage === 1 ? " disabled" : "") + '>‹</button>';
-    for (var k = 1; k <= pages; k++) b += '<button type="button" data-pg="' + k + '"' + (k === shPage ? ' class="on"' : "") + '>' + k + '</button>';
-    b += '<button type="button" data-pg="' + (shPage + 1) + '"' + (shPage === pages ? " disabled" : "") + '>›</button>';
-    pg.innerHTML = b;
+      var st = SCHOOL_HOUSE_STATUS[h.status], on = JINotify.isOn(topic(h)), f = [], m = String(h.units).match(/(\d+)\s*세대/);
+      if (m) f.push('<span><em>규모</em>' + (/약/.test(h.units) ? "약 " : "") + m[1] + '세대</span>');
+      if (h.built) f.push('<span><em>준공</em>' + h.built + '년</span>');
+      if (known(h.stay)) f.push('<span><em>기간</em>' + esc(h.stay.split("(")[0].trim()) + '</span>');
+      return '<article class="hc2" data-id="' + h.id + '" tabindex="0" role="button" aria-label="' + esc(h.name) + ' 자세히 보기">' +
+        '<div class="hc2-top"><span class="pl ' + PILL[h.status] + '">' + st[0] + '</span>' + (isYuhak(h) ? '<span class="pl yu">농어촌유학</span>' : '') + '<span class="ar">📍 ' + esc(h.village) + '</span></div>' +
+        '<h3>🏫 ' + esc(h.school) + '<small>' + esc(h.name) + '</small></h3>' +
+        (f.length ? '<div class="facts">' + f.join("") + '</div>' : '') +
+        (known(h.rule) ? '<div class="rule">📋 ' + esc(h.rule.split("—")[0].trim()) + '</div>' : '') +
+        (known(h.cost) ? '<div class="cost">💰 ' + esc(h.cost) + '</div>' : '') +
+        '<div class="ft"><span class="f1">자세히 · 지도</span>' + (h.tel ? '<a class="f2" href="tel:' + h.tel.replace(/[^0-9]/g, "") + '">📞 ' + esc(h.telLabel || "문의") + '</a>' : '') +
+        '<button type="button" class="f3' + (on ? " on" : "") + '" data-bell="' + h.id + '">' + (on ? "🔔 알림 켜짐" : "🔔 빈자리 알림") + '</button></div></article>';
+    }).join("") || '<div class="card" style="text-align:center;color:var(--ink-3);padding:30px;grid-column:1/-1">조건에 맞는 주택이 없어요.</div>';
+    var rest = list.length - shown.length;
+    document.getElementById("sh-pager").innerHTML = rest > 0 ? '<button type="button" class="sc-more" data-more="1">나머지 ' + rest + '곳 더 보기 ▾</button>' : '';
   }
   document.getElementById("sh-pager").addEventListener("click", function(e){
-    var b = e.target.closest("button[data-pg]"); if (!b || b.disabled) return;
-    shPage = +b.dataset.pg; drawList();
-    document.getElementById("sh-filter").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (e.target.closest("[data-more]")) { shAll = true; drawList(); }
   });
+  drawMap();
+  function hdrH(){ var h = document.querySelector("header"); if (h) document.documentElement.style.setProperty("--hdr-h", h.offsetHeight + "px"); }
+  hdrH(); window.addEventListener("resize", hdrH);
 
   function bell(h){
     JINotify.openSheet({ topic: topic(h), label: h.name, status: h.status,
@@ -232,15 +387,16 @@
   document.getElementById("sh-list").addEventListener("click", function(e){
     var b = e.target.closest("[data-bell]");
     if (b) { e.stopPropagation(); bell(SCHOOL_HOUSES.filter(function(x){ return x.id === b.dataset.bell; })[0]); return; }
-    var c = e.target.closest(".hr"); if (c) openDetail(c.dataset.id);
+    if (e.target.closest("a[href^='tel:']")) return;
+    var c = e.target.closest(".hc2"); if (c) openDetail(c.dataset.id);
   });
   document.getElementById("sh-list").addEventListener("keydown", function(e){
-    if (e.key === "Enter" && e.target.classList.contains("hr")) openDetail(e.target.dataset.id);
+    if (e.key === "Enter" && e.target.classList.contains("hc2")) openDetail(e.target.dataset.id);
   });
 
   drawFilter(); drawList();
   var deep = new URLSearchParams(location.search).get("house");
-  if (deep) { showTab("houses"); setTimeout(function(){ document.getElementById("school-stay").scrollIntoView(); openDetail(deep); }, 60); }
+  if (deep) { setTimeout(function(){ document.getElementById("school-stay").scrollIntoView(); openDetail(deep); }, 60); }
 
   // 2) 농어촌유학 학교 주변 찾기
   document.getElementById("yu-grid").innerHTML = YUHAK_SCHOOLS.map(function(s){
