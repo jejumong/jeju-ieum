@@ -36,6 +36,7 @@
 .qz-past a{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line-2);font-size:14.5px;color:var(--ink);text-decoration:none;cursor:pointer}
 .qz-past a small{color:var(--ink-4);white-space:nowrap}
 .qz-past .det{display:none;padding:2px 0 12px}.qz-past .det.on{display:block}
+.qz-more{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;padding:13px;background:var(--sea-50);color:var(--sea-600);font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body data-active="contact">
@@ -57,7 +58,7 @@
 
 <script src="assets/common.js?v=20261220c"></script>
 <script src="assets/db.js?v=20261220a"></script>
-<script src="assets/quiz-data.js?v=20261215b"></script>
+<script src="assets/quiz-data.js?v=20261221a"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -101,11 +102,14 @@
     box.innerHTML = '<div class="sub">어제 문제 · 정답 공개</div><h3>Q. ' + esc(q.q) + '</h3>' +
       (rate != null ? '<div class="qz-bar"><i style="width:' + rate + '%"></i></div><div class="sub">맞힌 사람 ' + rate + '% · ' + tot + '명 참여</div>' : '') + result(Y, q);
   }
+  var PAST_N = 5, pastAll = false;
   function drawPast(){
     var ks = days.filter(function(k){ return k < Y; }), box = $("past"); if (!ks.length) { box.hidden = true; return; }
     box.hidden = false;
-    box.innerHTML = '<h3 style="margin:0 0 6px;font-size:16px">지난 문제</h3>' + ks.map(function(k){ var q = quizFor(k), st = stats.days[k] || {}, by = st.by, tot = by ? by.reduce(function(a, b){ return a + b; }, 0) : 0;
-      return '<a data-k="' + k + '">' + md(k) + ' · ' + esc(q.q) + ' <small>' + (tot ? "정답률 " + Math.round(by[q.a] / tot * 100) + "%" : "") + ' ›</small></a><div class="det" id="d' + k + '"></div>'; }).join("");
+    var all = ks.length, more = all - PAST_N; if (!pastAll) ks = ks.slice(0, PAST_N);
+    box.innerHTML = '<h3 style="margin:0 0 6px;font-size:16px">지난 문제 <small style="color:var(--ink-4);font-weight:600">' + all + '개</small></h3>' + ks.map(function(k){ var q = quizFor(k), st = stats.days[k] || {}, by = st.by, tot = by ? by.reduce(function(a, b){ return a + b; }, 0) : 0;
+      return '<a data-k="' + k + '">' + md(k) + ' · ' + esc(q.q) + ' <small>' + (tot ? "정답률 " + Math.round(by[q.a] / tot * 100) + "%" : "") + ' ›</small></a><div class="det" id="d' + k + '"></div>'; }).join("") + (!pastAll && more > 0 ? '<button type="button" class="qz-more" id="qz-more">지난 문제 ' + more + '개 더 보기 ▾</button>' : '');
+    var mb = $("qz-more"); if (mb) mb.onclick = function(){ pastAll = true; drawPast(); };
     box.querySelectorAll("a[data-k]").forEach(function(a){ a.onclick = function(){ var d = $("d" + a.dataset.k); if (!d.innerHTML) d.innerHTML = result(a.dataset.k, quizFor(a.dataset.k)); d.classList.toggle("on"); }; });
   }
   function drawStat(){
