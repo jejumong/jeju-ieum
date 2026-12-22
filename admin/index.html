@@ -717,7 +717,7 @@ function boot(){
     '<div class="adm"><aside class="side">' +
       '<a class="brand" href="index.html#dash" onclick="return goHome()" title="대시보드로 (새로고침)">' + LOGOMARK + '<div>제주이음<small>ADMIN CONSOLE</small></div></a>' +
       '<nav>' + MENU.filter(menuOk).map(function(m){
-        return '<button data-v="' + m[0] + '" class="' + (view===m[0]?"on":"") + '" onclick="go(\'' + m[0] + '\')">' + m[1] +
+        return '<button data-v="' + m[0] + '" class="' + (view===m[0] || (m[0]==="alerts" && ["backup","account"].indexOf(view) > -1) ? "on" : "") + '" onclick="go(\'' + m[0] + '\')">' + m[1] +
           (m[0]==="sellers" && pending ? '<span class="cnt">' + pending + '</span>' : '') + (m[0]==="inquiries" && newIq() ? '<span class="cnt">' + newIq() + '</span>' : '') + (m[0]==="reports" && newRep() ? '<span class="cnt">' + newRep() + '</span>' : '') + (m[0]==="reacts" && newReact() ? '<span class="cnt">' + newReact() + '</span>' : '') + '</button>';
       }).join("") + '</nav>' +
       '<div class="foot"><a href="' + SITE + 'index.html" target="_blank">사이트 열기 ↗</a><button onclick="logoutAdmin()">로그아웃</button></div>' +
@@ -1487,7 +1487,7 @@ if (SRV) {
       JIDB.call("admin_set", { k: "today", v: { d: "", img: "", place: "", line: "" } }).then(function(){ toast("지웠어요"); drawToday(); }, function(er){ alert(er.message); }); };
   };
   /* 회원 관리 (서버 모드에서만) */
-  MENU.splice(MENU.length - 1, 1, ["today", "오늘의 제주"], ["opposts", "운영자 글"], ["members", "회원 관리"], ["alerts", "알림 설정"], ["backup", "백업"], ["account", "관리자 정보 수정"]);
+  MENU.splice(MENU.length - 1, 1, ["today", "오늘의 제주"], ["opposts", "운영자 글"], ["members", "회원 관리"], ["alerts", "설정"]);   // 설정 = 알림 · 백업 · 비밀번호
   MENU.splice(1, 0, ["traffic", "방문 통계"]);
   MENU.splice(MENU.findIndex(function(m){ return m[0] === "inquiries"; }) + 1, 0, ["reports", "신고"]);
   MENU.splice(MENU.findIndex(function(m){ return m[0] === "traffic"; }) + 1, 0, ["reacts", "내 글 반응"]);
@@ -2037,9 +2037,14 @@ if (SRV) {
     JIDB.call("admin_suspend_log").then(function(l){ var b = document.getElementById("sl-all"); if (b) b.innerHTML = suspLogHtml(l || [], true); });
   };
 
-  /* 알림 설정: 관리자·스텝이 각자 받을 알림 종류를 켜고 끔 */
+  /* 설정 화면 머리: 알림 · 백업 · 비밀번호 탭 (스텝은 알림만) */
+  function setHead(sub){
+    return '<h1>설정</h1>' + (isBoss() ? '<div class="op-tabs">' + [["alerts", "알림"], ["backup", "백업"], ["account", "비밀번호"]].map(function(t){
+      return '<button type="button" class="' + (view === t[0] ? "on" : "") + '"' + (view === t[0] ? ' aria-current="page"' : '') + ' onclick="go(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join("") + '</div>' : '') + '<p class="sub">' + sub + '</p>';
+  }
+  /* 설정 · 알림: 관리자·스텝이 각자 받을 알림 종류를 켜고 끔 */
   window.drawAlerts = function(){
-    M().innerHTML = '<h1>알림 설정</h1><p class="sub">내가 받을 관리자 알림을 고르세요. 켜 둔 알림은 사이트 알림함과 휴대폰 알림으로 와요. 설정은 관리자·스텝이 각자 따로 정해요.</p><div class="panel" id="al-box">불러오는 중…</div>' +
+    M().innerHTML = setHead("내가 받을 관리자 알림을 고르세요. 켜 둔 알림은 사이트 알림함과 휴대폰 알림으로 와요. 설정은 관리자·스텝이 각자 따로 정해요.") + '<div class="panel" id="al-box">불러오는 중…</div>' +
       '<div class="panel"><h2>알림 받는 기기</h2><div id="al-dev">확인하는 중…</div></div>';
     drawPushDev();
     JIDB.call("admin_alerts").then(function(r){
@@ -2642,7 +2647,7 @@ if (SRV) {
   /* 백업 내려받기 (관리자만): 회원·글·댓글·쪽지와 사진을 ZIP 하나로 PC에 저장 */
   window.drawBackup = function(){
     var mb = function(b){ return b >= 1048576 ? (b / 1048576).toFixed(1) + "MB" : Math.max(1, Math.round(b / 1024)) + "KB"; };
-    M().innerHTML = '<h1>백업</h1><p class="sub">제주이음 자료를 파일 하나로 PC에 저장해요. 한 달에 한 번 받아 두면 좋습니다.</p>' +
+    M().innerHTML = setHead("제주이음 자료를 파일 하나로 PC에 저장해요. 한 달에 한 번 받아 두면 좋습니다.") +
       '<div class="panel"><h2>백업 내려받기</h2><div id="bk-info" style="margin:0 0 14px;color:var(--ink-3);line-height:1.8">자료를 확인하는 중…</div>' +
         '<form id="bk-f" class="pw-f"><label>관리자 비밀번호 확인<input type="password" id="bk-pw" autocomplete="current-password" required></label>' +
         '<div class="pw-act" style="justify-content:flex-end;flex-direction:row-reverse;flex-wrap:wrap"><span class="pw-msg" id="bk-msg" role="status"></span><button class="btn primary" type="submit">백업 내려받기</button></div></form></div>' +
@@ -2679,9 +2684,9 @@ if (SRV) {
     };
   };
 
-  /* 관리자 정보 수정 (비밀번호) */
+  /* 설정 · 비밀번호 */
   window.drawAccount = function(){
-    M().innerHTML = '<h1>관리자 정보 수정</h1><p class="sub">관리자 계정 비밀번호를 바꿔요.</p>' +
+    M().innerHTML = setHead("관리자 계정 비밀번호를 바꿔요.") +
       '<div class="panel" id="pw-panel"><h2>관리자 비밀번호 바꾸기</h2>' +
         '<p style="margin:0 0 12px;color:var(--ink-3)">' + esc((JIDB.me() || {}).email || "") + ' 계정의 비밀번호를 바꿔요. 바꾸면 이 창을 뺀 다른 기기·브라우저(사이트 포함)는 로그아웃돼요.</p>' +
         '<form id="pw-f" class="pw-f" autocomplete="off">' +
