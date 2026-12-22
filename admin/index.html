@@ -705,7 +705,7 @@ function restorePost(p){
 function cmtCount(p){ return typeof commentCountOf === "function" ? commentCountOf(p.id) : 0; }
 
 /* ── 화면 틀 ── */
-var view = ["dash","traffic","reacts","reports","account","posts","notices","premium","inquiries","sellers","trash","members","alerts","opposts","today"].indexOf((location.hash || "").slice(1)) > -1 ? location.hash.slice(1) : "dash";
+var view = ["dash","traffic","reacts","reports","account","posts","notices","premium","inquiries","sellers","trash","members","alerts","opposts","today","backup"].indexOf((location.hash || "").slice(1)) > -1 ? location.hash.slice(1) : "dash";
 var MENU = [
   ["dash","대시보드"],["posts","게시글 관리"],["notices","공지 관리"],["premium","프리미엄 관리"],
   ["inquiries","문의·제보"],["sellers","판매자 승인"],["trash","삭제된 글"],["settings","설정"]
@@ -731,7 +731,7 @@ function boot(){
   draw();
 }
 /* 스텝(관리자가 아닌 운영진)에게 안 보이는 메뉴 */
-var STAFF_HIDE = ["premium", "sellers", "opposts", "account", "reacts", "today"];
+var STAFF_HIDE = ["premium", "sellers", "opposts", "account", "reacts", "today", "backup"];
 /* 스텝은 관리자 계정이 쓴 글(회원 글 중 역할이 admin)과 사이트 기본 글을 고치거나 지울 수 없음 */
 function staffLocked(p){ if (isBoss() || !p) return false; return p.db ? p.authorRole === "admin" : !(p.id && p.id.charAt(0) === "u"); }
 function isBoss(){ var u = window.JIDB && JIDB.me && JIDB.me(); return !!(u && u.role === "admin"); }
@@ -1487,12 +1487,12 @@ if (SRV) {
       JIDB.call("admin_set", { k: "today", v: { d: "", img: "", place: "", line: "" } }).then(function(){ toast("지웠어요"); drawToday(); }, function(er){ alert(er.message); }); };
   };
   /* 회원 관리 (서버 모드에서만) */
-  MENU.splice(MENU.length - 1, 1, ["today", "오늘의 제주"], ["opposts", "운영자 글"], ["members", "회원 관리"], ["alerts", "알림 설정"], ["account", "관리자 정보 수정"]);
+  MENU.splice(MENU.length - 1, 1, ["today", "오늘의 제주"], ["opposts", "운영자 글"], ["members", "회원 관리"], ["alerts", "알림 설정"], ["backup", "백업"], ["account", "관리자 정보 수정"]);
   MENU.splice(1, 0, ["traffic", "방문 통계"]);
   MENU.splice(MENU.findIndex(function(m){ return m[0] === "inquiries"; }) + 1, 0, ["reports", "신고"]);
   MENU.splice(MENU.findIndex(function(m){ return m[0] === "traffic"; }) + 1, 0, ["reacts", "내 글 반응"]);
   var _draw = draw;
-  draw = function(){ if (!isBoss() && STAFF_HIDE.indexOf(view) > -1) { view = "dash"; try { history.replaceState(null, "", "#dash"); } catch (e) {} boot(); return; } if (view === "account") return drawAccount(); if (view === "traffic") return drawTraffic(); if (view === "members") return drawMembers(); if (view === "alerts") return drawAlerts(); if (view === "opposts") return drawOpPosts(); if (view === "today") return drawToday(); if (view === "reports") return drawReports(); if (view === "reacts") return drawReacts(); if (view === "settings") view = "members"; return _draw(); };
+  draw = function(){ if (!isBoss() && STAFF_HIDE.indexOf(view) > -1) { view = "dash"; try { history.replaceState(null, "", "#dash"); } catch (e) {} boot(); return; } if (view === "account") return drawAccount(); if (view === "backup") return drawBackup(); if (view === "traffic") return drawTraffic(); if (view === "members") return drawMembers(); if (view === "alerts") return drawAlerts(); if (view === "opposts") return drawOpPosts(); if (view === "today") return drawToday(); if (view === "reports") return drawReports(); if (view === "reacts") return drawReacts(); if (view === "settings") view = "members"; return _draw(); };
 
   /* 내 글 반응 (관리자만): 관리자 계정 글에 달린 댓글·답글·좋아요를 한곳에서 보고, 바로 답글 달기
      · 확인 안 한 것 = 진하게(왼쪽 파란 줄·'새'), 확인한 것 = 연하게. 줄을 누르거나 '확인'·답글을 하면 확인한 것으로 */
@@ -2638,6 +2638,46 @@ if (SRV) {
         '<p class="sub" style="margin:10px 0 0">초록 = 정상, 빨강 = 정해진 시간보다 오래 기록이 없거나 실패. 5분마다 새로 읽어요.</p>';
     }, function(e){ list.innerHTML = '<div class="empty" style="padding:12px">상태를 불러오지 못했어요 (' + esc(e.message) + '). 잠시 뒤 다시 열어 주세요.</div>'; });
   }
+
+  /* 백업 내려받기 (관리자만): 회원·글·댓글·쪽지와 사진을 ZIP 하나로 PC에 저장 */
+  window.drawBackup = function(){
+    var mb = function(b){ return b >= 1048576 ? (b / 1048576).toFixed(1) + "MB" : Math.max(1, Math.round(b / 1024)) + "KB"; };
+    M().innerHTML = '<h1>백업</h1><p class="sub">제주이음 자료를 파일 하나로 PC에 저장해요. 한 달에 한 번 받아 두면 좋습니다.</p>' +
+      '<div class="panel"><h2>백업 내려받기</h2><div id="bk-info" style="margin:0 0 14px;color:var(--ink-3);line-height:1.8">자료를 확인하는 중…</div>' +
+        '<form id="bk-f" class="pw-f"><label>관리자 비밀번호 확인<input type="password" id="bk-pw" autocomplete="current-password" required></label>' +
+        '<div class="pw-act" style="justify-content:flex-end;flex-direction:row-reverse"><span class="pw-msg" id="bk-msg" role="status"></span><button class="btn primary" type="submit">백업 내려받기</button></div></form></div>' +
+      '<div class="panel"><h2>알아 두세요</h2><ul style="margin:0;padding-left:18px;line-height:1.9;color:var(--ink-2)">' +
+        '<li>파일에 <b>회원 이메일과 쪽지</b>가 들어 있어요. 다른 사람에게 보내거나 GitHub·공유 폴더에 올리지 마세요.</li>' +
+        '<li>같은 카페24 계정의 다른 자료(테라엔 등)는 들어 있지 않아요. 그 자료는 카페24 백업으로 받아 주세요.</li>' +
+        '<li>되살리는 방법은 파일 안의 <b>읽어보기.txt</b>에 적어 두었습니다.</li></ul></div>';
+    var box = document.getElementById("bk-info"), msg = document.getElementById("bk-msg"), f = document.getElementById("bk-f");
+    var info = function(){ JIDB.call("admin_backup_info").then(function(d){
+      var old = !d.last || (Date.now() - new Date(d.last.replace(" ", "T")).getTime()) > 31 * 86400000;
+      box.innerHTML = '마지막 백업: <b style="color:' + (old ? "#c2410c" : "#1a7f37") + '">' + (d.last ? esc(d.last) : "아직 없어요") + '</b><br>' +
+        '회원 <b>' + d.users + '</b>명 · 글 <b>' + d.posts + '</b>개 · 댓글 <b>' + d.comments + '</b>개 · 쪽지 <b>' + d.messages + '</b>개 · 사진 <b>' + d.photos + '</b>장 (' + mb(d.photo_bytes) + ')';
+    }, function(e){ box.textContent = e.message; }); };
+    info();
+    f.onsubmit = function(e){
+      e.preventDefault(); var pw = document.getElementById("bk-pw"), b = f.querySelector("button");
+      b.disabled = true; msg.className = "pw-msg"; msg.textContent = "서버에서 자료를 모으는 중…";
+      fetch(SITE_CFG.apiUrl.replace(/\/?$/, "/") + "?a=admin_backup", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ _t: JI.get("auth_admin", ""), pw: pw.value }) }).then(function(r){
+        if ((r.headers.get("Content-Type") || "").indexOf("zip") < 0) return r.json().then(function(j){ throw new Error(j.error || "백업을 만들지 못했어요"); }, function(){ throw new Error("백업을 만들지 못했어요 (" + r.status + ")"); });
+        var rd = r.body.getReader(), parts = [], n = 0, total = +r.headers.get("Content-Length") || 0;
+        return (function next(){ return rd.read().then(function(x){
+          if (x.done) return new Blob(parts, { type: "application/zip" });
+          parts.push(x.value); n += x.value.length; msg.textContent = "받는 중… " + mb(n) + (total ? " / " + mb(total) : ""); return next(); }); })();
+      }).then(function(bl){
+        /* 중간에 끊긴 파일을 저장하지 않게: ZIP 끝 표시가 있는지 확인 */
+        return bl.slice(-22).arrayBuffer().then(function(a){ var u = new Uint8Array(a);
+          if (u.length < 22 || u[0] !== 80 || u[1] !== 75 || u[2] !== 5 || u[3] !== 6) throw new Error("파일을 끝까지 받지 못했어요. 다시 눌러 주세요.");
+          var d = new Date(), p = function(x){ return ("0" + x).slice(-2); }, a2 = document.createElement("a"), url = URL.createObjectURL(bl);
+          a2.href = url; a2.download = "jejuieum-backup-" + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + ".zip"; document.body.appendChild(a2); a2.click(); a2.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+          pw.value = ""; msg.textContent = "받았어요 (" + mb(bl.size) + "). 다운로드 폴더를 확인해 주세요."; msg.classList.add("ok");
+          return JIDB.call("admin_backup_done").then(info); });
+      }).catch(function(er){ msg.textContent = er.message === "Failed to fetch" ? "연결이 끊겼어요. 다시 눌러 주세요." : er.message; msg.classList.add("bad"); }).then(function(){ b.disabled = false; });
+    };
+  };
 
   /* 관리자 정보 수정 (비밀번호) */
   window.drawAccount = function(){

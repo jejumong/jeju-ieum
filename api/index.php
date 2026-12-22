@@ -324,7 +324,7 @@ case 'mail_check': {
   $k = (string)($R['key'] ?? ''); $want = (string)($CFG['cron_key'] ?? '');
   if ($want === '' || !hash_equals($want, $k)) fail('권한이 없어요', 403);
   $to = !empty($CFG['mail_reply']) ? $CFG['mail_reply'] : 'jejumong2@naver.com';
-  $ok = send_mail($to, '[제주이음] 메일 발송 점검', "제주이음 서버의 자동 메일 점검입니다.\n\n이 메일이 왔다면 비밀번호 찾기 메일도 정상으로 나가고 있어요.\n매달 1번 자동으로 보내집니다.\n\n보낸 시각: " . date('Y-m-d H:i'));
+  $ok = send_mail($to, '[제주이음] 매달 점검 · 백업 받아 두세요', "제주이음 서버의 자동 메일 점검입니다.\n\n이 메일이 왔다면 비밀번호 찾기 메일도 정상으로 나가고 있어요.\n매달 1번 자동으로 보내집니다.\n\n■ 이번 달 백업도 받아 두세요\n아래 주소에서 [백업 내려받기]를 누르면 회원·글·댓글·쪽지와 사진이 PC에 저장돼요.\n" . rtrim($CFG['site_url'], '/') . "/admin/index.html#backup\n마지막 백업: " . (setting('backup_last', null) ?: '아직 없음') . "\n\n보낸 시각: " . date('Y-m-d H:i'));
   out(['sent' => (bool)$ok, 'via' => (!empty($CFG['smtp_user']) ? ($CFG['smtp_host'] ?? 'smtp') : 'mail()'), 'to' => $to]);
 }
 case 'my_comments': {
@@ -725,6 +725,18 @@ case 'admin_camps': {   // 유튜브 추적 링크 이름표 (관리자만): set
   out((array)setting('yt_camps', []));
 }
 case 'admin_reactions': { $me = admin($R, true); out(react_items($me)); }
+case 'admin_backup_info': { admin($R, true); require_once __DIR__ . '/backup.php'; out(backup_info()); }
+case 'admin_backup_done': {   // 브라우저가 파일을 끝까지 받은 뒤에만 '마지막 백업'으로 적음
+  admin($R, true); q("REPLACE INTO ji_settings (k, v, updated_at) VALUES ('backup_last', ?, ?)", [json_encode(date('Y-m-d H:i')), now()]); out(date('Y-m-d H:i'));
+}
+case 'admin_backup': {   // 백업 내려받기: 관리자만, 비밀번호를 한 번 더 확인
+  $me = admin($R, true);
+  if (one("SELECT COUNT(*) n FROM ji_login_fails WHERE ip = ? AND at > (NOW() - INTERVAL 10 MINUTE)", [ip()])['n'] >= 10) fail('비밀번호를 너무 많이 틀렸어요. 10분 뒤에 다시 해 주세요.', 429);
+  if (!password_verify(is_string($R['pw'] ?? null) ? $R['pw'] : '', one("SELECT pass FROM ji_users WHERE id = ?", [$me['id']])['pass'])) {
+    q("INSERT INTO ji_login_fails (ip, at) VALUES (?, ?)", [ip(), now()]); fail('비밀번호가 올바르지 않습니다.');
+  }
+  require_once __DIR__ . '/backup.php'; backup_download();
+}
 case 'admin_react_seen': {   // 확인 표시 (keys 배열) · undo 면 확인 취소
   $me = admin($R, true); $n = 0; $undo = !empty($R['undo']);
   foreach (array_slice((array)($R['keys'] ?? []), 0, 3000) as $k) { if (is_string($k) && $k !== '' && strlen($k) <= 100) {
