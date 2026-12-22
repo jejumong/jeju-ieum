@@ -118,6 +118,11 @@ case 'signup': {
   if (reserved_nick($nick)) fail('운영자용 이름이라 쓸 수 없어요. 다른 닉네임을 골라 주세요.');
   // 관리자 계정이 이미 있으면 ADMIN_EMAILS 의 다른 주소로 새로 가입해 관리자가 되는 것을 막음 (이메일 인증이 없어서)
   if (in_array($email, $CFG['admins'], true) && one("SELECT id FROM ji_users WHERE role = 'admin'")) fail('이 이메일로는 가입할 수 없어요.');
+  // 자동 가입(스팸) 막기: 같은 인터넷 주소에서 1시간에 10번까지 (주소는 알아볼 수 없게 바꿔서 하루만 보관)
+  $sk = 'su:' . substr(hash('sha256', 'ji' . ip()), 0, 32); $sl = array_values(array_filter((array)setting($sk, []), function ($t) { return time() - (int)$t < 3600; }));
+  if (count($sl) >= 10) fail('가입 시도가 너무 많아요. 1시간 뒤에 다시 해 주세요.', 429);
+  $sl[] = time(); q("REPLACE INTO ji_settings (k, v, updated_at) VALUES (?,?,?)", [$sk, json_encode($sl), now()]);
+  q("DELETE FROM ji_settings WHERE k LIKE 'su:%' AND updated_at < (NOW() - INTERVAL 1 DAY)");
   $role = in_array($email, $CFG['admins'], true) ? 'admin' : 'user';
   $id = uuid();
   $camp = substr(preg_replace('/[^a-z0-9_-]/', '', strtolower((string)($R['camp'] ?? ''))), 0, 60);   // 유튜브 추적 링크로 와서 가입했으면
@@ -139,6 +144,7 @@ case 'login': {
   $role = in_array($email, $CFG['admins'], true) ? 'admin' : $u['role'];
   q("UPDATE ji_users SET last_login = ?, role = ? WHERE id = ?", [now(), $role, $u['id']]);
   q("DELETE FROM ji_login_fails WHERE at < (NOW() - INTERVAL 1 DAY)");
+  q("DELETE FROM ji_sessions WHERE seen_at < (NOW() - INTERVAL 60 DAY)");   // 만료된 로그인 정리
   $u['role'] = $role;
   out(['token' => new_session($u['id']), 'user' => user_out($u)]);
 }
@@ -153,7 +159,12 @@ case 'profile_update': {
   if ($nick !== $u['nick'] && one("SELECT id FROM ji_users WHERE nick = ?", [$nick])) fail('이미 사용 중인 닉네임입니다.');
   if ($nick !== $u['nick'] && !is_mod($u) && reserved_nick($nick)) fail('운영자용 이름이라 쓸 수 없어요. 다른 닉네임을 골라 주세요.');
   q("UPDATE ji_users SET nick = ?, region = ? WHERE id = ?", [$nick, $region, $u['id']]);
-  if ($nick !== $u['nick']) q("UPDATE ji_posts SET author_nick = ? WHERE author = ?", [$nick, $u['id']]);
+  if ($nick !== $u['nick']) {   // 이미 쓴 글·댓글·쪽지에 보이는 이름도 함께 바꿈
+    q("UPDATE ji_posts SET author_nick = ? WHERE author = ?", [$nick, $u['id']]);
+    q("UPDATE ji_comments SET author_nick = ? WHERE author = ?", [$nick, $u['id']]);
+    q("UPDATE ji_messages SET sender_nick = ? WHERE sender = ?", [$nick, $u['id']]);
+    q("UPDATE ji_messages SET receiver_nick = ? WHERE receiver = ?", [$nick, $u['id']]);
+  }
   out(['nick' => $nick, 'region' => $region]);
 }
 
@@ -173,7 +184,7 @@ case 'account_delete': {
   q("DELETE FROM ji_club_joins WHERE applicant = ?", [$u['id']]);
   $joined = one("SELECT created_at FROM ji_users WHERE id = ?", [$u['id']])['created_at'] ?? null;
   q("DELETE FROM ji_users WHERE id = ?", [$u['id']]);
-  q("DELETE FROM ji_settings WHERE k = ?", ['al:' . $u['id']]); q("DELETE FROM ji_settings WHERE k = ?", ['pl:' . $u['id']]); q("DELETE FROM ji_quiz WHERE vid = ?", [$u['id']]);
+  forget_user($u['id']);
   log_leave($joined, false);
   q("DELETE FROM ji_suspend_log WHERE user_id = ?", [$u['id']]);   // 탈퇴하면 이름이 남는 기록은 지움
   q("UPDATE ji_reports SET reporter_nick = '(탈퇴한 회원)' WHERE reporter = ?", [$u['id']]);
@@ -255,8 +266,7 @@ case 'maint': {
       if ($k === '' || !in_array($b, $BOARDS, true)) continue;
       if (isset($done[$k])) { $skip++; continue; }
       $t = date('Y-m-d H:i:s', $base + $i);
-      if (isset($R['extra']['op']) && ($u['role'] ?? '') !== 'admin') unset($R['extra']['op']);   // 운영자 글 표시는 관리자만
-  q("INSERT INTO ji_posts (id, board, head, title, content, loc, meta, price, extra, author, author_nick, created_at, updated_at) VALUES (?,?,?,?,?,'','','',?,?,?,?,?)",
+      q("INSERT INTO ji_posts (id, board, head, title, content, loc, meta, price, extra, author, author_nick, created_at, updated_at) VALUES (?,?,?,?,?,'','','',?,?,?,?,?)",
         [uuid(), $b, str($p['head'] ?? '', 30), str($p['title'] ?? '', 120), str($p['content'] ?? '', 20000), json_encode(['op' => $k], JSON_UNESCAPED_UNICODE), $a['id'], $a['nick'], $t, $t]);
       $n++;
     }
@@ -397,6 +407,7 @@ case 'post_create': {
     if ($n >= 3) fail('이웃 홍보판에는 한 사람이 3곳까지 올릴 수 있어요. 지난 글을 고쳐서 써 주세요.');
     if (is_array($R['extra'] ?? null)) unset($R['extra']['ok'], $R['extra']['bumped_at']);
   }
+  if (is_array($R['extra'] ?? null) && ($u['role'] ?? '') !== 'admin') unset($R['extra']['op'], $R['extra']['op_edit']);   // 운영자 글 표시는 관리자만
   $recent = one("SELECT COUNT(*) n FROM ji_posts WHERE author = ? AND created_at > (NOW() - INTERVAL 1 MINUTE)", [$u['id']])['n'];
   if ($recent >= 3 && !is_mod($u)) fail('글을 너무 빨리 올리고 있어요. 잠시 후 다시 해 주세요.', 429);
   $id = uuid(); $t = now();
@@ -429,6 +440,10 @@ case 'post_update': {
     if ($r['board'] === '이웃 홍보판' && !is_mod($u)) {   // 확인 표시·끌어올린 시각은 글쓴이가 바꿀 수 없음
       $old = json_decode($r['extra'] ?: '{}', true) ?: []; unset($x['ok'], $x['bumped_at']);
       foreach (['ok', 'bumped_at'] as $k) if (isset($old[$k])) $x[$k] = $old[$k];
+    }
+    if (($u['role'] ?? '') !== 'admin') {   // 운영자 글 표시는 관리자만 붙이고 뗄 수 있음 (스텝이 고쳐도 원래 표시는 그대로)
+      $old = json_decode($r['extra'] ?: '{}', true) ?: [];
+      foreach (['op', 'op_edit'] as $k) { unset($x[$k]); if (isset($old[$k])) $x[$k] = $old[$k]; }
     }
     $extra = json_encode($x ?: new stdClass(), JSON_UNESCAPED_UNICODE);
   } else $extra = $r['extra'];
@@ -471,6 +486,7 @@ case 'post_delete': {
   q("DELETE FROM ji_posts WHERE id = ?", [$id]);
   q("DELETE FROM ji_club_joins WHERE club_id = ?", [$id]);
   q("DELETE FROM ji_club_notices WHERE club_id = ?", [$id]);
+  q("DELETE FROM ji_likes WHERE post_id IN (SELECT CONCAT('c:', id) FROM ji_comments WHERE post_id = ?)", [$id]);
   q("DELETE FROM ji_comments WHERE post_id = ?", [$id]);
   foreach (all("SELECT path FROM ji_uploads WHERE post_id = ?", [$id]) as $o) remove_upload($o['path']);
   q("DELETE FROM ji_likes WHERE post_id = ?", [$id]);
@@ -625,6 +641,7 @@ case 'seller_request': {
   $u = active($R); $b = $R['board'] ?? '';
   if (!in_array($b, ['제주상점', '특가공구'], true)) fail('게시판 이름이 올바르지 않아요');
   $rid = uuid(); $det = is_array($R['details'] ?? null) ? $R['details'] : [];
+  if (isset($det['_photos'])) $det['_photos'] = own_photos($det['_photos'], 6);
   q("INSERT INTO ji_seller_requests (id, board, applicant, applicant_nick, details, message, created_at) VALUES (?,?,?,?,?,?,?)",
     [$rid, $b, $u['id'], $u['nick'], json_encode($det ?: new stdClass(), JSON_UNESCAPED_UNICODE), str($R['message'] ?? '', 1000), now()]);
   if (!empty($det['_photos']) && is_array($det['_photos'])) {   // 신청 사진은 자동 정리되지 않게 이 신청에 묶어 둠
@@ -667,6 +684,7 @@ case 'inquiry_add': {
   $d = $R['data'] ?? null; if (!is_array($d)) fail('내용이 비어 있어요');
   $n = one("SELECT COUNT(*) n FROM ji_inquiries WHERE ip = ? AND created_at > (NOW() - INTERVAL 10 MINUTE)", [ip()])['n'];
   if ($n >= 5) fail('잠시 후 다시 보내 주세요.', 429);
+  if (isset($d['photos'])) $d['photos'] = own_photos($d['photos'], 10);   // 우리 서버에 올린 사진 주소만 받음
   $js = json_encode($d, JSON_UNESCAPED_UNICODE); if (strlen($js) > 8000) fail('내용이 너무 길어요');
   $who = me($R, false);
   $iqid = uuid();
@@ -1200,7 +1218,7 @@ case 'admin_user_delete': {   // 관리자만: 회원 탈퇴 처리 (관리자 �
     q("DELETE FROM ji_comments WHERE author = ?", [$id]);
   }
   q("DELETE FROM ji_sessions WHERE user_id = ?", [$id]); q("DELETE FROM ji_notifications WHERE user_id = ?", [$id]);
-  q("DELETE FROM ji_club_joins WHERE applicant = ?", [$id]); q("DELETE FROM ji_settings WHERE k = ?", ['al:' . $id]); q("DELETE FROM ji_settings WHERE k = ?", ['pl:' . $id]); q("DELETE FROM ji_quiz WHERE vid = ?", [$id]);
+  q("DELETE FROM ji_club_joins WHERE applicant = ?", [$id]); forget_user($id);
   $joined = one("SELECT created_at FROM ji_users WHERE id = ?", [$id])['created_at'] ?? null;
   q("DELETE FROM ji_users WHERE id = ?", [$id]);
   if ($joined) log_leave($joined, true);
@@ -1415,4 +1433,7 @@ default: fail('알 수 없는 요청이에요', 404);
   if ($e->getCode() == 23000) fail('이미 등록된 내용이에요');
   error_log('[jeju api] ' . $e->getMessage());
   fail('서버에서 문제가 생겼어요. 잠시 후 다시 해 주세요.', 500);
+} catch (Throwable $e) {   // 잘못된 모양의 요청 등: 빈 화면 대신 안내
+  error_log('[jeju api] ' . $e->getMessage());
+  fail('요청을 처리하지 못했어요. 잠시 후 다시 해 주세요.', 500);
 }

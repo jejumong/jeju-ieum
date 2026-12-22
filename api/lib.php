@@ -7,6 +7,7 @@
 if (!defined('JI_API')) { http_response_code(403); exit; }
 
 date_default_timezone_set('Asia/Seoul');
+ini_set('display_errors', '0');   // 서버 경고 문구가 응답에 섞이지 않게 (기록은 서버 로그에)
 $CFG = require __DIR__ . '/config.php';
 
 const JI_SCHEMA = 23;
@@ -334,7 +335,7 @@ function publish_due() {
   try {
     $rows = all("SELECT * FROM ji_scheduled WHERE status = 'wait' AND at <= NOW() ORDER BY at LIMIT 3");
     foreach ($rows as $r) {
-      q("UPDATE ji_scheduled SET status = 'busy' WHERE id = ? AND status = 'wait'", [$r['id']]);   // 동시에 두 번 올리지 않게
+      if (q("UPDATE ji_scheduled SET status = 'busy' WHERE id = ? AND status = 'wait'", [$r['id']])->rowCount() !== 1) continue;   // 동시에 온 다른 요청이 먼저 맡았으면 건너뜀 (두 번 올리지 않게)
       $u = one("SELECT id, nick FROM ji_users WHERE id = ?", [$r['by_id']]);
       if (!$u) { q("UPDATE ji_scheduled SET status = 'fail' WHERE id = ?", [$r['id']]); continue; }
       $id = uuid(); $t = now();
@@ -383,6 +384,18 @@ function remove_upload($path) {
   if (!preg_match('#^\d{6}/[0-9a-f-]{36}\.(jpg|png|webp)$#', $path)) return;
   @unlink(upload_dir() . '/' . $path);
   q("DELETE FROM ji_uploads WHERE path = ?", [$path]);
+}
+/* 문의·입점 신청에 붙은 사진: 우리 서버에 올린 사진 주소만 남김 */
+function own_photos($l, $max) {
+  $base = upload_base(); $o = [];
+  foreach (array_slice(is_array($l) ? $l : [], 0, $max) as $u)
+    if (is_string($u) && strpos($u, $base) === 0 && preg_match('#^\d{6}/[0-9a-f-]{36}\.(jpg|png|webp)$#', substr($u, strlen($base)))) $o[] = $u;
+  return $o;
+}
+/* 탈퇴: 그 회원 것으로 남아 있던 설정(운영 알림·이주 계획·푸시 기기 등)과 퀴즈 답을 지움 */
+function forget_user($id) {
+  foreach (['al:', 'pl:', 'ps:', 'lpr:'] as $p) q("DELETE FROM ji_settings WHERE k = ?", [$p . $id]);
+  q("DELETE FROM ji_quiz WHERE vid = ?", [$id]);
 }
 function user_out($u) { return ['id' => $u['id'], 'email' => $u['email'], 'nick' => $u['nick'], 'region' => $u['region'], 'role' => $u['role'] ?? 'user', 'seller_until' => $u['seller_until'] ?? null, 'suspended_until' => suspended($u) ? iso($u['suspended_until']) : null]; }
 /* 판매 게시판: 제주상점은 상점판매자, 특가공구는 공구판매자 — 입점 기간(seller_until)이 지났으면 '쉬는 중' */
