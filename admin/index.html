@@ -530,18 +530,17 @@ button.op-main:hover b{color:#1e6fd9;text-decoration:underline}
 .pw-f label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--ink-2)}
 .pw-f label small{font-weight:500;color:var(--ink-4)}
 .pw-f input{border:1px solid #dfe4ea;border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px}
-.set-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}
-.set-tabs button{display:flex;align-items:center;gap:12px;min-width:0;padding:15px 18px;border:2px solid #dbe3ec;border-radius:14px;background:#fff;font:inherit;text-align:left;color:var(--ink-2);cursor:pointer}
+.set-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.set-tabs button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1.5px solid #c9d6e4;border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer}
 .set-tabs button:hover{border-color:#8fbdea}.set-tabs button:focus-visible{outline:3px solid rgba(43,140,230,.35);outline-offset:2px}
-.set-tabs i{font-style:normal;font-size:22px;line-height:1}.set-tabs b{display:block;font-size:16.5px;font-weight:800}.set-tabs small{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-3)}
-.set-tabs button.on{background:#1c6fc9;border-color:#1c6fc9;color:#fff}.set-tabs button.on small{color:#dcebfb}
+.set-tabs i{font-style:normal;font-size:15px;line-height:1}.set-tabs button.on{background:#1c6fc9;border-color:#1c6fc9;color:#fff}
 .al-fold>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer}.al-fold>summary::-webkit-details-marker{display:none}
 .al-fold>summary>div{flex:1;min-width:0}.al-fold>summary h2{margin:0 0 8px}.al-fold>summary:focus-visible{outline:3px solid rgba(43,140,230,.35);outline-offset:6px;border-radius:8px}
 .al-chips{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--ink-3)}.al-chips span{padding:4px 11px;border-radius:999px;background:#eaf3fd;color:#1a5fae;font-weight:700}
 .al-tg{flex:none;padding:9px 15px;border:1px solid #c9d6e4;border-radius:999px;font-size:13.5px;font-weight:700;color:#1a5fae;background:#fff}.al-tg:after{content:"바꾸기 ▾"}.al-fold[open] .al-tg:after{content:"접기 ▴"}
 .al-fold[open]>summary{padding-bottom:14px;border-bottom:1px solid #eef1f5;margin-bottom:4px}
 @media (min-width:1000px){.al-fold .al-list{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.al-fold .al-row:nth-child(2){border-top:0}}
-@media (max-width:760px){.set-tabs{gap:7px}.set-tabs button{flex-direction:column;gap:5px;padding:12px 6px;text-align:center}.set-tabs b{font-size:15px}.set-tabs small{display:none}.al-fold>summary{align-items:flex-start}}
+@media (max-width:760px){.set-tabs{gap:6px}.set-tabs button{padding:8px 12px}.al-fold>summary{align-items:flex-start}}
 .pw-act{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .pw-msg{font-size:13px;font-weight:600}
 .pw-msg.ok{color:#16a34a}.pw-msg.bad{color:#dc2626}
@@ -2051,8 +2050,8 @@ if (SRV) {
 
   /* 설정 화면 머리: 알림 · 백업 · 비밀번호 탭 (스텝은 알림만) */
   function setHead(sub){
-    return '<h1>설정</h1>' + (isBoss() ? '<div class="set-tabs">' + [["alerts", "알림", "🔔", "받을 알림·기기"], ["backup", "백업", "💾", "자료를 PC에 저장"], ["account", "비밀번호", "🔒", "관리자 비밀번호 바꾸기"]].map(function(t){
-      return '<button type="button" class="' + (view === t[0] ? "on" : "") + '"' + (view === t[0] ? ' aria-current="page"' : '') + ' onclick="go(\'' + t[0] + '\')"><i aria-hidden="true">' + t[2] + '</i><span><b>' + t[1] + '</b><small>' + t[3] + '</small></span></button>'; }).join("") + '</div>' : '') + '<p class="sub">' + sub + '</p>';
+    return '<h1>설정</h1>' + (isBoss() ? '<div class="set-tabs">' + [["alerts", "알림", "🔔"], ["backup", "백업", "💾"], ["account", "비밀번호", "🔒"]].map(function(t){
+      return '<button type="button" class="' + (view === t[0] ? "on" : "") + '"' + (view === t[0] ? ' aria-current="page"' : '') + ' onclick="go(\'' + t[0] + '\')"><i aria-hidden="true">' + t[2] + '</i>' + t[1] + '</button>'; }).join("") + '</div>' : '') + '<p class="sub">' + sub + '</p>';
   }
   /* 설정 · 알림: 관리자·스텝이 각자 받을 알림 종류를 켜고 끔 */
   window.drawAlerts = function(){
