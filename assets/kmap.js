@@ -39,7 +39,7 @@ var JIMap = (function () {
     });
   }
 
-  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML.replace(/"/g, "&quot;"); }
   function links(query, pos) {
     var q = encodeURIComponent(query);
     var big = pos ? "https://map.kakao.com/link/map/" + encodeURIComponent(query) + "," + pos.lat + "," + pos.lng : "https://map.kakao.com/?q=" + q;

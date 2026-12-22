@@ -238,7 +238,7 @@ let POSTED = null, SEO = null;   // 서버에 못 닿으면 null
 try {
   const m = new Map();
   for (const b of [...new Set(OP_ALL.map((o) => o.board))]) {
-    for (const q of (await apiCall("post_list", { board: b })) || []) { const k = q.extra && q.extra.op; if (k && !q.hidden && !m.has(k)) m.set(k, q); }
+    for (const q of (await apiCall("post_list", { board: b })) || []) { const k = q.extra && q.extra.op; if (k && q.author_role === "admin" && !q.hidden && !m.has(k)) m.set(k, q); }   // 운영자 표시는 관리자 글만 믿음
   }
   SEO = (await apiCall("op_seo")) || {}; POSTED = m;
 } catch (e) { POSTED = null; console.log("운영자 글 등록 상태 확인 실패 — info 페이지는 지금 있는 것만 유지:", e.message); }
@@ -246,7 +246,7 @@ const infoDir = path.join(ROOT, "info"); if (!fs.existsSync(infoDir)) fs.mkdirSy
 const existing = new Set(fs.readdirSync(infoDir).filter((x) => x.endsWith(".html")).map((x) => x.slice(0, -5)));
 const OPS = [];
 // 같은 주제의 가이드가 있는 운영자 글 — 검색 대표 주소를 가이드로 모음 (페이지는 그대로 두고 사이트맵·RSS에서만 뺌)
-const OP_CANON = { waste: "guide/waste.html" };
+const OP_CANON = { waste: "guide/waste.html", cost: "guide/living-cost.html" };
 // 검색용 페이지에서만 쓰는 제목 (커뮤니티 글 제목은 그대로) — 사람들이 실제로 검색하는 말에 맞춤
 const OP_SEO_TITLE = {
   "hobby-indoor": "제주 비 오는 날 가볼만한곳 — 어른도 좋은 실내 장소",
@@ -530,7 +530,7 @@ Sitemap: ${SITE}sitemap.xml
 /* ───────── 최상위 페이지 링크 미리보기(카카오톡·문자) 태그 ───────── */
 {
   const DEF = "제주에 살고 있거나 살아보려는 사람들을 위한 생활 정보와 동네 커뮤니티. 가이드·한달살기·학교 연계 집·부동산·오일장 달력.";
-  const NOINDEX = ["404.html", "write.html", "login.html", "signup.html", "forgot.html", "reset.html", "messages.html", "activity.html", "profile.html", "mypage.html"];
+  const NOINDEX = ["404.html", "write.html", "login.html", "signup.html", "forgot.html", "reset.html", "messages.html", "activity.html", "profile.html", "mypage.html", "article.html", "tool.html", "seller-request.html"];   // 뒤 3개는 가이드 틀·도구 틀·신청서라 검색 결과에 나올 필요가 없음
   for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith(".html"))) {
     let h = fs.readFileSync(path.join(ROOT, f), "utf8");
     const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1]; if (!t) continue;

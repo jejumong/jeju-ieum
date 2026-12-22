@@ -3,7 +3,7 @@
 function escHtml(s) {
   var d = document.createElement("div");
   d.textContent = s || "";
-  return d.innerHTML;
+  return d.innerHTML.replace(/"/g, "&quot;");
 }
 
 /* 프리미엄(상위 8개) + 일반 목록을 두 섹션으로 나눠 그립니다.

@@ -48,7 +48,7 @@ var JIShare = (function () {
   function info() {
     return { title: "제주이음", text: "제주에 사는 우리를 잇는 생활 정보", url: "https://jejuieum.com/", image: "https://jejuieum.com/assets/og-image.png" };
   }
-  function e(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function e(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML.replace(/"/g, "&quot;"); }
   function close() { var w = document.getElementById("ji-share"); if (w) { w.classList.remove("on"); setTimeout(function () { w.remove(); }, 200); } document.removeEventListener("keydown", esc); }
   function esc(ev) { if (ev.key === "Escape") close(); }
   function toast(t) { var s = document.querySelector("#ji-share .js-msg"); if (s) { s.textContent = t; s.hidden = false; } }
@@ -269,7 +269,7 @@ function lineIco(k, size) {
 /* 링크 미리보기 상자 (글쓰기·글 보기 같이 씀) */
 var LINK_SVG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
 function linkCardInner(url, info, loading) {
-  var e = function (t) { var d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; };
+  var e = function (t) { var d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML.replace(/"/g, "&quot;"); };
   var host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (x) {}
   info = info || {};
   var img = info.img ? '<span class="lk-img"><img src="' + e(info.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'none\');this.parentNode.innerHTML=LINK_SVG"></span>'

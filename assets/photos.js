@@ -103,7 +103,7 @@ function cardImage(p) {
 /* o = { pm, badge:{text,cls}, info:"html", extra:"html", mine:"내가 올린 글", title } */
 function photoCard(p, o) {
   o = o || {};
-  var e = function (s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
+  var e = function (s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML.replace(/"/g, "&quot;"); };
   var au = p.author || "익명";
   var col = AVA_COLORS[_hash(au) % AVA_COLORS.length];
   var views = typeof viewsOf === "function" ? viewsOf(p) : (p.views || 0);

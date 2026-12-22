@@ -834,7 +834,7 @@ table.cmp.two{min-width:0}table.cmp.two tbody th{white-space:normal;min-width:2.
 .host .h-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .host .h-ph .h-tag{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);color:var(--ink);font-size:13px;font-weight:800;padding:7px 13px;border-radius:var(--r-pill)}
 .host .h-body{padding:34px 36px}
-.host .h-body h2{font-size:26px;font-weight:800;letter-spacing:-0.05em;color:var(--ink);line-height:1.3}
+.host .h-body h1,.host .h-body h2{font-size:26px;font-weight:800;letter-spacing:-0.05em;color:var(--ink);line-height:1.3}
 .host .h-body p{font-size:15px;color:var(--ink-3);line-height:1.8;margin-top:12px}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .person{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:16px}

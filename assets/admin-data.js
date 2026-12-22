@@ -154,7 +154,7 @@ function premiumFirst(list) {
 /* ── 거래 게시판 상단 공지 띠 ── */
 var PAGE_BOARD = { jobs: "구인구직", realestate: "부동산", market: "중고사고팔기", shops: "제주상점",
   clubs: "동호회", deals: "특가공구", festivals: "축제정보" };
-function _escA(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+function _escA(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML.replace(/"/g, "&quot;"); }
 function noticeStripHtml(n) {
   return '<div class="notice-strip"><span class="badge">공지</span>' +
     '<a href="view.html?id=' + encodeURIComponent(n.id) + '">' + _escA(n.title) + '</a>' +

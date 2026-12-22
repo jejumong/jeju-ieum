@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261221a">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
 </head>
 <body data-active="deals">
 
@@ -37,17 +37,17 @@
   <div class="grid-cards" id="deal-grid"></div>
 </main>
 
-<script src="assets/common.js?v=20261220c"></script>
-<script src="assets/db.js?v=20261220a"></script>
-<script src="assets/notify.js?v=20261215b"></script>
-<script src="assets/seed-trade.js?v=20261215b"></script>
-<script src="assets/seed-extra.js?v=20261215b"></script>
-<script src="assets/festivals-data.js?v=20261215b"></script>
-<script src="assets/seed-new.js?v=20261215b"></script>
-<script src="assets/seed-comments.js?v=20261215b"></script>
-<script src="assets/photos.js?v=20261220a"></script>
-<script src="assets/cards.js?v=20261215b"></script>
-<script src="assets/admin-data.js?v=20261215b"></script>
+<script src="assets/common.js?v=20261222b"></script>
+<script src="assets/db.js?v=20261222b"></script>
+<script src="assets/notify.js?v=20261222b"></script>
+<script src="assets/seed-trade.js?v=20261222b"></script>
+<script src="assets/seed-extra.js?v=20261222b"></script>
+<script src="assets/festivals-data.js?v=20261222b"></script>
+<script src="assets/seed-new.js?v=20261222b"></script>
+<script src="assets/seed-comments.js?v=20261222b"></script>
+<script src="assets/photos.js?v=20261222b"></script>
+<script src="assets/cards.js?v=20261222b"></script>
+<script src="assets/admin-data.js?v=20261222b"></script>
 <script>
 var META = {
   "td1":{e:"🍊",warm:1,unit:"명"}, "td2":{e:"🥩",warm:1,unit:"명"}, "td3":{e:"🪟",unit:"명"},
@@ -64,7 +64,7 @@ function applyChip(el){
 function priceLine(p){
   if (!p.price) return "시세 대비 -5%";
   var n = parseInt(String(p.price).replace(/[^0-9]/g,""), 10);
-  var txt = isNaN(n) ? p.price : n.toLocaleString() + "원";
+  var txt = isNaN(n) ? escHtml(p.price) : n.toLocaleString() + "원";
   if (p.was) txt += ' <span style="font-size:12.5px;color:var(--muted);font-weight:500;text-decoration:line-through">' +
     parseInt(String(p.was).replace(/[^0-9]/g,""),10).toLocaleString() + '원</span>';
   return txt;

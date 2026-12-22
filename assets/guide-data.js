@@ -475,7 +475,7 @@ function guideText(g) {
   return t.join(" ").replace(/<[^>]+>/g, "");
 }
 function guideCardHtml(g, feature) {
-  var e = function (s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; };
+  var e = function (s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML.replace(/"/g, "&quot;"); };
   return '<a class="g-card' + (feature ? " feature" : "") + '" href="guide/' + g.id + '.html">' +
     '<div class="g-top"><span class="g-ico">' + g.ico + '</span><span class="chip region">' + e(g.cat) + '</span>' +
     (g.stage || []).slice(0, 2).map(function (s) { return '<span class="chip stage">' + e(stageLabel(s)) + '</span>'; }).join("") + '</div>' +

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261221a">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
 </head>
 <body data-active="trade">
 
@@ -34,19 +34,19 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261220c"></script>
-<script src="assets/db.js?v=20261220a"></script>
-<script src="assets/contest-data.js?v=20261221a"></script>
-<script src="assets/notify.js?v=20261215b"></script>
-<script src="assets/seed-trade.js?v=20261215b"></script>
-<script src="assets/seed-extra.js?v=20261215b"></script>
-<script src="assets/festivals-data.js?v=20261215b"></script>
-<script src="assets/seed-new.js?v=20261215b"></script>
-<script src="assets/seed-comments.js?v=20261215b"></script>
-<script src="assets/admin-data.js?v=20261215b"></script>
+<script src="assets/common.js?v=20261222b"></script>
+<script src="assets/db.js?v=20261222b"></script>
+<script src="assets/contest-data.js?v=20261222b"></script>
+<script src="assets/notify.js?v=20261222b"></script>
+<script src="assets/seed-trade.js?v=20261222b"></script>
+<script src="assets/seed-extra.js?v=20261222b"></script>
+<script src="assets/festivals-data.js?v=20261222b"></script>
+<script src="assets/seed-new.js?v=20261222b"></script>
+<script src="assets/seed-comments.js?v=20261222b"></script>
+<script src="assets/admin-data.js?v=20261222b"></script>
 <script>
 (function(){
-  function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML; }
+  function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML.replace(/"/g, "&quot;"); }
   /* 목적별 세 묶음: 일자리 / 사고팔기 / 함께하기 */
   var BOARDS = [
     ["구인구직", "jobs.html", "💼", "구인·알바·단기·재택, 일을 찾는 이웃의 구직 글까지", "job"],

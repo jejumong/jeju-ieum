@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261221a">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
 </head>
 <body data-active="contact">
 
@@ -44,7 +44,7 @@
     </div>
     <div class="ask-form" id="ask-box">
       <form id="ask-form">
-        <div class="field"><label>어떤 내용인가요? <span class="req">*</span></label><select id="f-type" required></select></div>
+        <div class="field"><label>어떤 내용인가요? <span class="req">*</span></label><select id="f-type" aria-label="문의 종류" required></select></div>
         <div class="field-row">
           <div class="field"><label>이름(닉네임) <span class="req">*</span></label><input id="f-name" required maxlength="30"></div>
           <div class="field"><label>연락처 (선택)</label><input id="f-contact" maxlength="60" placeholder="답변이 필요하면 이메일·전화"></div>
@@ -57,12 +57,12 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261220c"></script>
-<script src="assets/db.js?v=20261220a"></script>
-<script src="assets/notify.js?v=20261215b"></script>
-<script src="assets/services-data.js?v=20261215b"></script>
+<script src="assets/common.js?v=20261222b"></script>
+<script src="assets/db.js?v=20261222b"></script>
+<script src="assets/notify.js?v=20261222b"></script>
+<script src="assets/services-data.js?v=20261222b"></script>
 <script>
-function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML; }
+function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML.replace(/"/g, "&quot;"); }
 /* 입점·제휴 문의는 '상점 등록(승인 요청)' 양식으로 받음 — 관리자 콘솔 '판매자 승인'으로 들어가고, 승인하면 상점판매자가 됨 */
 var SHOP_KIND = "입점·제휴 문의", SHOP_FORM = "seller-request.html?board=" + encodeURIComponent("제주상점");
 if (new URLSearchParams(location.search).get("type") === SHOP_KIND) location.replace(SHOP_FORM);

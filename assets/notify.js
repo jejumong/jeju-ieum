@@ -14,7 +14,7 @@ var JINotify = (function () {
   var cfg = (typeof SITE_CFG !== "undefined") ? SITE_CFG : {};
   var pushReady = null;
 
-  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML.replace(/"/g, "&quot;"); }
   function getWatch() { return JI.get("watch", {}); }
   function setWatch(w) { JI.set("watch", w); }
 

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261221a">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
 <meta name="robots" content="noindex">
 <!-- 보관 중: 서비스 판매 보류(2026-11). 메뉴에서 빠져 있고, 다시 쓸 때 common.js 메뉴에 연결하세요. -->
 </head>
@@ -53,13 +53,13 @@
     </div>
     <div class="ask-form" id="ask-box">
       <form id="ask-form">
-        <div class="field"><label>무엇을 도와드릴까요? <span class="req">*</span></label><select id="f-type" required></select></div>
+        <div class="field"><label>무엇을 도와드릴까요? <span class="req">*</span></label><select id="f-type" aria-label="문의 종류" required></select></div>
         <div class="field-row">
           <div class="field"><label>이름(닉네임) <span class="req">*</span></label><input id="f-name" required maxlength="30"></div>
           <div class="field"><label>연락처 (이메일 또는 전화) <span class="req">*</span></label><input id="f-contact" required maxlength="60"></div>
         </div>
         <div class="field-row">
-          <div class="field"><label>지금 상황</label><select id="f-stage"><option value="">선택 안 함</option><option>이주 고민 중</option><option>한달살기 준비</option><option>이주 1년 이내</option><option>제주 도민</option><option>제주 사업자</option></select></div>
+          <div class="field"><label>지금 상황</label><select id="f-stage" aria-label="지금 상황"><option value="">선택 안 함</option><option>이주 고민 중</option><option>한달살기 준비</option><option>이주 1년 이내</option><option>제주 도민</option><option>제주 사업자</option></select></div>
           <div class="field"><label>희망 시기</label><input id="f-when" placeholder="예: 내년 봄, 12월 중" maxlength="40"></div>
         </div>
         <div class="field"><label>내용 <span class="req">*</span></label><textarea id="f-msg" required maxlength="2000" placeholder="가족 구성, 관심 있는 동네, 궁금한 점 등을 자유롭게 적어 주세요."></textarea></div>
@@ -70,12 +70,12 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261220c"></script>
-<script src="assets/db.js?v=20261220a"></script>
-<script src="assets/notify.js?v=20261215b"></script>
-<script src="assets/services-data.js?v=20261215b"></script>
+<script src="assets/common.js?v=20261222b"></script>
+<script src="assets/db.js?v=20261222b"></script>
+<script src="assets/notify.js?v=20261222b"></script>
+<script src="assets/services-data.js?v=20261222b"></script>
 <script>
-function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML; }
+function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML.replace(/"/g, "&quot;"); }
 function askUrl(t){ return "services.html?type=" + encodeURIComponent(t) + "#ask"; }
 
 document.getElementById("svc-grid").innerHTML = SERVICES.map(function(s){
