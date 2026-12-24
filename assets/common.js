@@ -684,10 +684,11 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
     ["market", "중고사고팔기", "market.html", "📦"], ["shops", "제주상점", "shops.html", "🏪"], ["deals", "특가공구", "deals.html", "🍊"],
     ["clubs", "동호회", "clubs.html", "🏄"], ["festivals", "축제정보", "festivals.html", "🎉"], ["contests", "공모전", "contests.html", "🏆"], ["promo", "이웃 홍보판", "promo.html", "📣"]];
   var isTrade = TRADE_TABS.some(function (t) { return t[0] === active; });
-  if (isTrade) {
-    var club = active === "clubs" || active === "promo";   // 동호회·이웃 홍보판은 '모임·가게 홍보' 묶음
-    var sub = '<nav class="subnav' + (club ? " few" : "") + '" aria-label="' + (club ? "모임·가게 홍보" : "장터") + ' 게시판"><div class="subnav-inner">' +
-      (club ? [["together", "모임·가게 전체", "together.html", ""], TRADE_TABS[5], TRADE_TABS[8]] : TRADE_TABS).map(function (t) {
+  /* '이웃' 묶음: 커뮤니티·모임·가게 홍보·동호회·이웃 홍보판이 같은 탭을 함께 씀 (이웃을 눌러도 모임·가게 홍보로 바로 갈 수 있게) */
+  var club = ["together", "clubs", "promo"].indexOf(active) > -1 || /\/community(\.html)?$/.test(location.pathname);
+  if (isTrade || club) {
+    var sub = '<nav class="subnav' + (club ? " few" : "") + '" aria-label="' + (club ? "이웃" : "장터") + ' 게시판"><div class="subnav-inner">' +
+      (club ? [["community", "커뮤니티", "community.html", ""], ["together", "모임·가게 홍보", "together.html", ""], TRADE_TABS[5], TRADE_TABS[8]] : TRADE_TABS).map(function (t) {
         var cls = [t[0] === active ? "on" : "", t[4] || ""].join(" ").trim();
         return '<a href="' + t[2] + '"' + (cls ? ' class="' + cls + '"' : "") + (t[0] === active ? ' aria-current="page"' : "") + '><span class="sn-i">' + t[3] + "</span>" + t[1] + "</a>";
       }).join("") + "</div></nav>";
@@ -698,7 +699,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
       pn.scrollLeft = rel + on.offsetWidth > pn.clientWidth - 16 ? Math.max(0, rel - 40) : 0;
     }
     var cr = document.querySelector(".page-head .crumb");
-    if (cr && active !== "trade") cr.innerHTML = cr.innerHTML.replace('</a> ›', active === "clubs" || active === "promo" ? '</a> › <a href="together.html">모임·가게 홍보</a> ›' : '</a> › <a href="trade.html">장터</a> ›');
+    if (cr && active !== "trade" && active !== "community") cr.innerHTML = cr.innerHTML.replace('</a> ›', active === "clubs" || active === "promo" ? '</a> › <a href="together.html">모임·가게 홍보</a> ›' : '</a> › <a href="trade.html">장터</a> ›');
   }
 
   var gs = document.getElementById("gsearch");

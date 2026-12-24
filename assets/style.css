@@ -3016,7 +3016,7 @@ main.wrap>section>ul.dots a{padding:15px 0;font-size:17px}main.wrap>section>ul.d
 .pr-new,.pr-card,.pr-form,.pr-empty{border:0;border-radius:24px}
 .job-public{border-radius:18px}
 @media (max-width:680px){
-  nav.subnav.few .subnav-inner{grid-template-columns:repeat(3,minmax(0,1fr))}
+  nav.subnav.few .subnav-inner{grid-template-columns:repeat(4,auto)}
   .art-body p{font-size:17px}.art-body ul.dots li{font-size:16.5px}.art-body h2{font-size:22px}
   .n4 .me-link{margin-right:8px}
 }
