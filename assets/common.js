@@ -318,6 +318,9 @@ function contentHtml(text, links) {
       continue;
     }
     if (/^https?:\/\/[^\s]+$/i.test(t)) { out += linkCardHtml(t, links && links[t]); i++; continue; }
+    // ![설명](https://jejuieum.com/assets/op/그림) 한 줄은 본문 그림으로 (제주이음에 올려 둔 그림만)
+    var im = richImg(t);
+    if (im) { out += im; i++; if (i < lines.length && !lines[i].trim()) i++; continue; }
     // ■ 로 시작하는 줄은 소제목으로 (검색용 페이지와 같은 모양)
     if (/^■\s*\S/.test(t)) { out += '<span class="pv-h">' + inlineLinks(t.replace(/^■\s*/, "")) + '</span>'; i++; continue; }
     // ※ 로 시작하는 줄은 작은 글씨 출처·참고
@@ -325,6 +328,11 @@ function contentHtml(text, links) {
     out += inlineLinks(lines[i]) + (last ? "" : "\n"); i++;
   }
   return out;
+}
+function richImg(t) {
+  var m = String(t).match(/^!\[([^\]\n]{1,120})\]\(https:\/\/jejuieum\.com\/(assets\/op\/[a-z0-9-]+\.webp)\)$/); if (!m) return "";
+  var d = document.createElement("div"); d.textContent = m[1]; var c = d.innerHTML.replace(/"/g, "&quot;");
+  return '<span class="op-fig"><a href="/' + m[2] + '" target="_blank" rel="noopener"><img src="/' + m[2] + '" alt="' + c + '" loading="lazy"></a><span>' + c + '</span></span>';
 }
 /* 표·막대그래프 (커뮤니티 글과 검색용 페이지가 같은 규칙) */
 function richKind(t) { return /^\|.*\|$/.test(t) ? "tbl" : (/^▮\s*\S/.test(t) ? "bar" : ""); }

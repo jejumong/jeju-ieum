@@ -31,7 +31,7 @@ const { GUIDES, GUIDE_PATH, GUIDE_STAGES, PROGRAMS, PROGRAM_STATUS, PROGRAMS_CHE
         SCHOOL_HOUSES, SCHOOL_HOUSE_STATUS, SCHOOL_HOUSE_SOURCES, SCHOOL_HOUSES_CHECKED } = ctx;
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const strip = (s) => String(s || "").replace(/<[^>]+>/g, "").replace(/\[([^\]\n]{1,80})\]\((https?:\/\/[^\s)]+)\)/g, "$1");
+const strip = (s) => String(s || "").replace(/^!\[.*\]\(.*\)$/gm, "").replace(/<[^>]+>/g, "").replace(/\[([^\]\n]{1,80})\]\((https?:\/\/[^\s)]+)\)/g, "$1");
 const cut = (s, n) => { s = strip(s).replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const VER = (rd("index.html").match(/style\.css\?v=([\w]+)/) || [])[1] || "1";
 const stageLabel = (id) => (GUIDE_STAGES.find((s) => s.id === id) || {}).label || id;
@@ -268,7 +268,9 @@ const linkify = (t) => esc(t).replace(/\[([^\]\n]{1,80})\]\((https?:\/\/[^\s)<]+
 // ■ 로 시작하는 줄은 소제목(h2)으로 바꿈 — 검색엔진이 글 구조를 읽을 수 있게
 const opHeads = (c) => String(c || "").split("\n").filter((l) => /^■\s*/.test(l)).map((l) => l.replace(/^■\s*/, "").trim());
 // 표(| 줄)·막대그래프(▮ 줄)·작은 글씨(※ 줄) — 커뮤니티 글(common.js contentHtml)과 같은 규칙
-const richKind = (t) => (/^\|.*\|$/.test(t) ? "tbl" : /^▮\s*\S/.test(t) ? "bar" : /^※\s*\S/.test(t) ? "note" : "");
+const richKind = (t) => (/^\|.*\|$/.test(t) ? "tbl" : /^▮\s*\S/.test(t) ? "bar" : /^※\s*\S/.test(t) ? "note" : IMG_RE.test(t) ? "img" : "");
+const IMG_RE = /^!\[([^\]\n]{1,120})\]\(https:\/\/jejuieum\.com\/(assets\/op\/[a-z0-9-]+\.webp)\)$/;   // 본문 그림 (common.js richImg 와 같은 규칙)
+const richImg = (t) => { const m = t.match(IMG_RE); return `<figure class="op-fig"><a href="/${m[2]}" target="_blank" rel="noopener"><img src="/${m[2]}" alt="${esc(m[1])}" loading="lazy"></a><figcaption>${esc(m[1])}</figcaption></figure>`; };
 const richTable = (rows) => { const cells = rows.map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim())); const [head, ...body] = cells;
   return `<div class="tbl-scroll op-tbl"><table class="cmp${head.length <= 2 ? " two" : ""}"><thead><tr>${head.map((c) => `<th>${linkify(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => (j ? `<td${c.length <= 9 ? ' class="nw"' : ""}>${linkify(c)}</td>` : `<th>${linkify(c)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`; };
 const richBars = (rows) => { const it = rows.map((r) => { const a = r.replace(/^▮\s*/, "").split("|").map((c) => c.trim()); return { l: a[0], v: parseFloat(String(a[1] || "0").replace(/,/g, "")) || 0, s: a[2] || a[1] || "" }; });
@@ -279,7 +281,7 @@ const richText = (txt) => { const L = txt.split("\n"); let out = "", buf = [];
   for (let i = 0; i < L.length;) { const k = richKind(L[i].trim());
     if (!k) { buf.push(L[i]); i++; continue; }
     flush(); const blk = []; while (i < L.length && richKind(L[i].trim()) === k) blk.push(L[i++].trim());
-    out += k === "tbl" ? richTable(blk) : k === "bar" ? richBars(blk) : blk.map((t) => `<p class="op-note">${linkify(t)}</p>`).join(""); }
+    out += k === "tbl" ? richTable(blk) : k === "bar" ? richBars(blk) : k === "img" ? blk.map(richImg).join("") : blk.map((t) => `<p class="op-note">${linkify(t)}</p>`).join(""); }
   flush(); return out; };
 const opBody = (c) => { let n = 0; return String(c || "").split(/\n{2,}/).map((para) => {
   const m = para.match(/^■\s*([^\n]+)\n?([\s\S]*)$/);

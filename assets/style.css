@@ -3024,3 +3024,7 @@ main.wrap>section>ul.dots a{padding:15px 0;font-size:17px}main.wrap>section>ul.d
 body[data-active="community"] .filter-bar{background:var(--surface);border-radius:var(--r-lg);padding:7px;margin-bottom:22px}
 body[data-active="community"] .filter-bar .chip-btn{border:0;background:transparent;font-size:14px;font-weight:600;color:var(--ink-3);min-height:36px;padding:0 16px}
 body[data-active="community"] .filter-bar .chip-btn.on{background:var(--ink);color:#fff;font-weight:700}
+.op-fig{display:block;margin:6px 0 14px}
+.op-fig img{display:block;width:100%;height:auto;border-radius:24px}
+.op-fig>span,.op-fig figcaption{display:block;margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--ink-3);text-align:center}
+@media (max-width:680px){.op-fig img{border-radius:16px}}
