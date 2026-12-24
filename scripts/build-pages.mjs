@@ -283,6 +283,13 @@ const richText = (txt) => { const L = txt.split("\n"); let out = "", buf = [];
     flush(); const blk = []; while (i < L.length && richKind(L[i].trim()) === k) blk.push(L[i++].trim());
     out += k === "tbl" ? richTable(blk) : k === "bar" ? richBars(blk) : k === "img" ? blk.map(richImg).join("") : blk.map((t) => `<p class="op-note">${linkify(t)}</p>`).join(""); }
   flush(); return out; };
+/* 본문 끝 '함께 보면 좋은 글'은 떼어서 아래 '다른 글 둘러보기' 띠로 (common.js splitRelated 와 같은 규칙) */
+const splitRel = (c) => { c = String(c || ""); const m = c.match(/(?:^|\n)[ \t]*(?:■\s*)?함께 보면 좋은 글[ \t]*\n([\s\S]*)$/), no = { body: c, links: [] }; if (!m) return no;
+  const L = m[1].split("\n").map((x) => x.trim()).filter(Boolean), out = []; if (!L.length || L.length % 2) return no;
+  for (let i = 0; i < L.length; i += 2) { if (/^https?:/.test(L[i]) || !/^https:\/\/[^\s"'<>]+$/.test(L[i + 1])) return no; out.push([L[i].replace(/\s+—\s+/g, ", "), L[i + 1]]); }
+  return { body: c.slice(0, m.index).replace(/\s+$/, ""), links: out }; };
+const relBand = (board, links, posts) => { const seen = new Set(), cards = [...links.map(([t, u]) => ({ t, u: u.replace(/^https:\/\/jejuieum\.com\//, ""), b: "" })), ...posts].filter((x) => !seen.has(x.u) && seen.add(x.u)).slice(0, 6);
+  return cards.length ? `<section class="pv-rel"><div class="rh"><h2>다른 글 둘러보기</h2><a href="${boardHref(board)}">${esc(board)} 전체 보기 →</a></div><div class="rg">${cards.map((x) => `<a class="rc" href="${esc(x.u)}"${/^https:/.test(x.u) ? ' target="_blank" rel="noopener"' : ""}><small>${esc(x.b || (/^https:/.test(x.u) ? "외부 사이트" : "제주이음 안내"))}</small><strong>${esc(x.t)}</strong></a>`).join("")}</div></section>` : ""; };
 const opBody = (c) => { let n = 0; return String(c || "").split(/\n{2,}/).map((para) => {
   const m = para.match(/^■\s*([^\n]+)\n?([\s\S]*)$/);
   return m ? `<h2 id="sec${n++}">${esc(m[1].trim())}</h2>${richText(m[2])}` : richText(para);
@@ -294,7 +301,7 @@ for (const o0 of OPS) {
   const o = OP_SEO_TITLE[o0.k] ? { ...o0, title: OP_SEO_TITLE[o0.k] } : o0;
   const file = `info/${o.k}.html`;
   const desc = cut(o.content, 150);
-  const rel = OPS.filter((x) => x.k !== o.k && x.board === o.board).slice(0, 5);
+  const rel = OPS.filter((x) => x.k !== o.k && x.board === o.board).slice(0, 6), sr = splitRel(o.content);
   wr(file, page({
     file, title: `${o.title} — 제주이음`, desc, active: "community", canon: OP_CANON[o.k] || "",
     jsonld: { "@context": "https://schema.org", "@type": "Article", headline: o.title, description: desc, inLanguage: "ko", ...(opDate(o) ? { datePublished: opDate(o), dateModified: opDate(o) } : {}),
@@ -304,11 +311,11 @@ for (const o0 of OPS) {
   <article class="art">
     <header class="art-head"><div class="chips"><span class="chip region">${esc(o.board)}</span>${o.head ? `<span class="chip stage">${esc(o.head)}</span>` : ""}</div>
       <h1>${esc(o.title)}</h1><div class="art-meta"><span class="by">제주이음</span>${opDate(o) ? `<span>${opDate(o).replace(/-/g, ".")}</span>` : ""}</div></header>
-    ${opToc(o.content, `info/${o.k}.html`)}<div class="art-body">${opBody(o.content)}</div>
+    ${opToc(o.content, `info/${o.k}.html`)}<div class="art-body">${opBody(sr.body)}</div>
   </article>
   <div class="callout" style="margin:24px 0"><span class="ci">💬</span><div><b>이 이야기, 더 나눠요</b><p>궁금한 점이나 다른 경험은 <a href="${boardHref(o.board)}">${esc(o.board)} 게시판</a>에 남겨 주세요.</p></div></div>
-  ${rel.length ? `<section><h2 style="font-size:18px;margin:28px 0 10px">${esc(o.board)}의 다른 글</h2><ul class="dots">${rel.map((x) => `<li><a href="info/${x.k}.html">${esc(x.title)}</a></li>`).join("")}</ul></section>` : ""}
   <p style="margin:28px 0"><a class="btn ghost" href="${boardHref(o.board)}">← ${esc(o.board)} 게시판으로</a></p>
+  ${relBand(o.board, sr.links, rel.map((x) => ({ t: x.title, u: `info/${x.k}.html`, b: x.board })))}
 </main>`
   }));
 }
@@ -326,7 +333,7 @@ catch (e) { console.log("제주살이 기록 글 확인 실패 — note 페이�
     for (const f of had) if (!keep.has(f)) fs.unlinkSync(path.join(noteDir, f));
     for (const q of NOTES) {
       const file = `note/${q.id}.html`, d = String(q.created_at || "").slice(0, 10), up = String(q.updated_at || q.created_at || "").slice(0, 10);
-      const desc = cut(q.content, 150), rel = NOTES.filter((x) => x.id !== q.id).slice(0, 6);
+      const desc = cut(q.content, 150), rel = NOTES.filter((x) => x.id !== q.id).slice(0, 6), sr = splitRel(q.content);
       wr(file, page({
         file, title: `${q.title} — 제주이음`, desc, active: "community",
         jsonld: { "@context": "https://schema.org", "@type": "Article", headline: q.title, description: desc, inLanguage: "ko", ...(d ? { datePublished: d, dateModified: up || d } : {}),
@@ -336,11 +343,11 @@ catch (e) { console.log("제주살이 기록 글 확인 실패 — note 페이�
   <article class="art">
     <header class="art-head"><div class="chips"><span class="chip region">${esc(NOTE_BOARD)}</span>${q.head ? `<span class="chip stage">${esc(q.head)}</span>` : ""}</div>
       <h1>${esc(q.title)}</h1><div class="art-meta"><span class="by">제주이음</span>${d ? `<span>${d.replace(/-/g, ".")}</span>` : ""}</div></header>
-    ${opToc(q.content, file)}<div class="art-body">${opBody(q.content)}</div>
+    ${opToc(q.content, file)}<div class="art-body">${opBody(sr.body)}</div>
   </article>
   <div class="callout" style="margin:24px 0"><span class="ci">💬</span><div><b>이 이야기, 더 나눠요</b><p>궁금한 점이나 다른 경험은 <a href="view.html?id=${q.id}">이 글의 댓글</a>로 남겨 주세요.</p></div></div>
-  ${rel.length ? `<section><h2 style="font-size:18px;margin:28px 0 10px">${esc(NOTE_BOARD)}의 다른 글</h2><ul class="dots">${rel.map((x) => `<li><a href="note/${x.id}.html">${esc(x.title)}</a></li>`).join("")}</ul></section>` : ""}
   <p style="margin:28px 0"><a class="btn ghost" href="${boardHref(NOTE_BOARD)}">← ${esc(NOTE_BOARD)} 게시판으로</a></p>
+  ${relBand(NOTE_BOARD, sr.links, rel.map((x) => ({ t: x.title, u: `note/${x.id}.html`, b: NOTE_BOARD })))}
 </main>`
       }));
     }

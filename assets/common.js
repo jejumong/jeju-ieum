@@ -329,6 +329,14 @@ function contentHtml(text, links) {
   }
   return out;
 }
+/* 본문 끝의 '함께 보면 좋은 글' (제목 줄 + 주소 줄 묶음)을 본문에서 떼어 냄 → { body, links:[[제목, 주소]] }. 다른 문장이 섞여 있으면 그대로 둠 */
+function splitRelated(c) {
+  c = String(c || ""); var m = c.match(/(?:^|\n)[ \t]*(?:■\s*)?함께 보면 좋은 글[ \t]*\n([\s\S]*)$/); if (!m) return { body: c, links: [] };
+  var L = m[1].split("\n").map(function (x) { return x.trim(); }).filter(Boolean), out = [];
+  if (!L.length || L.length % 2) return { body: c, links: [] };
+  for (var i = 0; i < L.length; i += 2) { if (/^https?:/.test(L[i]) || !/^https:\/\/[^\s"'<>]+$/.test(L[i + 1])) return { body: c, links: [] }; out.push([L[i].replace(/\s+—\s+/g, ", "), L[i + 1]]); }
+  return { body: c.slice(0, m.index).replace(/\s+$/, ""), links: out };
+}
 function richImg(t) {
   var m = String(t).match(/^!\[([^\]\n]{1,120})\]\(https:\/\/jejuieum\.com\/(assets\/op\/[a-z0-9-]+\.webp)\)$/); if (!m) return "";
   var d = document.createElement("div"); d.textContent = m[1]; var c = d.innerHTML.replace(/"/g, "&quot;");

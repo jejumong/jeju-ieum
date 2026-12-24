@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261224v15">
+<link rel="stylesheet" href="assets/style.css?v=20261224v16">
 <style>
 .post-view{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 34px;max-width:860px;margin:0 auto;box-shadow:var(--sh-2)}
 .pv-board{font-size:12px;font-weight:800;color:var(--sea-600);margin-bottom:9px;letter-spacing:.04em}
@@ -95,16 +95,16 @@
   <section class="pv-rel" id="pv-rel" hidden></section>
 </main>
 
-<script src="assets/kmap.js?v=20261224v15"></script>
-<script src="assets/common.js?v=20261224v15"></script>
-<script src="assets/db.js?v=20261224v15"></script>
-<script src="assets/notify.js?v=20261224v15"></script>
-<script src="assets/seed-trade.js?v=20261224v15"></script>
-<script src="assets/seed-extra.js?v=20261224v15"></script>
-<script src="assets/festivals-data.js?v=20261224v15"></script>
-<script src="assets/seed-new.js?v=20261224v15"></script>
-<script src="assets/seed-comments.js?v=20261224v15"></script>
-<script src="assets/admin-data.js?v=20261224v15"></script>
+<script src="assets/kmap.js?v=20261224v16"></script>
+<script src="assets/common.js?v=20261224v16"></script>
+<script src="assets/db.js?v=20261224v16"></script>
+<script src="assets/notify.js?v=20261224v16"></script>
+<script src="assets/seed-trade.js?v=20261224v16"></script>
+<script src="assets/seed-extra.js?v=20261224v16"></script>
+<script src="assets/festivals-data.js?v=20261224v16"></script>
+<script src="assets/seed-new.js?v=20261224v16"></script>
+<script src="assets/seed-comments.js?v=20261224v16"></script>
+<script src="assets/admin-data.js?v=20261224v16"></script>
 <script>
 var id = new URLSearchParams(location.search).get("id");
 var post = findPost(id);
@@ -233,7 +233,7 @@ if (!post) {
     extra +
     reInfoHtml(post) +
     galleryHtml(post) +
-    '<div class="pv-content">' + (post.content ? contentHtml(post.board === "이웃 홍보판" ? String(post.content).replace(/^※\s*/gm, "") : post.content, promoLinks(post)) : "(내용 없음)") + '</div>' +
+    '<div class="pv-content">' + (post.content ? contentHtml(post.board === "이웃 홍보판" ? String(post.content).replace(/^※\s*/gm, "") : splitRelated(post.content).body, promoLinks(post)) : "(내용 없음)") + '</div>' +
     (post.db ? likeBtnHtml(post, true) : '') +
     (post.board === "구인구직" && isMyPost(post)
       ? '<div class="job-status' + (post.head === "채용완료" ? " done" : "") + '"><div><b>' + (post.head === "채용완료" ? "✅ 채용이 끝난 공고예요" : "📢 지금 모집 중인 공고예요") + '</b>' +
@@ -262,13 +262,23 @@ if (!post) {
   var acts = document.querySelector("#pv .pv-actions"), cw = document.querySelector(".cmt-wrap");
   document.querySelectorAll(".pv-actions-bottom").forEach(function (x) { if (x !== acts) x.remove(); });   // 다시 그릴 때 예전 버튼 줄 지우기 (중복 방지)
   if (acts && cw) { acts.classList.add("pv-actions-bottom"); cw.parentNode.insertBefore(acts, cw.nextSibling); }
-  /* 함께 보면 좋은 글: 같은 게시판의 최근 글 3개 */
+  /* 다른 글 둘러보기: 글쓴이가 본문 끝에 적어 둔 글을 먼저, 모자라면 같은 게시판 글로 3개까지 (본문과 다른 바탕색 띠) */
   (function(){
     var el = document.getElementById("pv-rel"); if (!el || post.target !== undefined) return;
-    var l = allPosts().filter(function(p){ return p.board === post.board && p.id !== post.id && !p.hidden; });
-    l.sort(function(a, b){ return (a.head === post.head ? 0 : 1) - (b.head === post.head ? 0 : 1) || byRecent(a, b); }); l = l.slice(0, 3);
-    el.hidden = !l.length;
-    el.innerHTML = '<h2>함께 보면 좋은 글</h2><div class="cm-list">' + l.map(function(p){ return '<a class="cm-row" href="view.html?id=' + encodeURIComponent(p.id) + '"><strong>' + esc(p.title) + '</strong><span><b class="bd">' + esc(p.board) + '</b><em>' + fmtDate(p.date) + '</em></span></a>'; }).join("") + '</div>';
+    var all = allPosts(), used = {}; used[post.id] = 1;
+    var cards = splitRelated(post.content).links.slice(0, 6).map(function(x){
+      var k = (x[1].match(/^https:\/\/jejuieum\.com\/info\/([\w-]+)\.html$/) || [])[1], p = k && all.filter(function(q){ return q.extra && q.extra.op === k && !q.hidden; })[0];
+      if (p) { if (used[p.id]) return null; used[p.id] = 1; return card(p); }
+      var own = /^https:\/\/jejuieum\.com\//.test(x[1]);
+      return { u: x[1], t: x[0], b: own ? "제주이음 안내" : "외부 사이트", d: "", out: !own };
+    }).filter(Boolean);
+    function card(p){ return { u: "view.html?id=" + encodeURIComponent(p.id), t: p.title, b: p.board, d: fmtDate(p.date) }; }
+    var l = all.filter(function(p){ return p.board === post.board && !used[p.id] && !p.hidden; });
+    l.sort(function(a, b){ return (a.head === post.head ? 0 : 1) - (b.head === post.head ? 0 : 1) || byRecent(a, b); });
+    cards = cards.concat(l.slice(0, Math.max(0, 3 - cards.length)).map(card));
+    el.hidden = !cards.length;
+    el.innerHTML = '<div class="rh"><h2>다른 글 둘러보기</h2><a href="' + backHref + '">' + esc(backName) + ' 전체 보기 →</a></div><div class="rg">' + cards.map(function(c){
+      return '<a class="rc" href="' + esc(c.u).replace(/"/g, "&quot;") + '"' + (c.out ? ' target="_blank" rel="noopener"' : '') + '><small>' + esc(c.b) + '</small><strong>' + esc(c.t) + '</strong>' + (c.d ? '<em>' + c.d + '</em>' : '') + '</a>'; }).join("") + '</div>';
   })();
   paintAllJoinBtns();
   renderComments();

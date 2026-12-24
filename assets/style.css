@@ -2918,21 +2918,6 @@ body[data-active="trade"] .subnav{display:none}
 .n4-road section>a:not(.n4-pic):hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
 .n4-acts{display:flex;flex-wrap:wrap;gap:8px}
 .rose{background:#fae9ea}
-/* 줄 목록 (글 읽기의 함께 보면 좋은 글) */
-.cm-list{border-top:2px solid var(--ink)}
-.cm-row{display:block;padding:17px 0;border-bottom:1px solid var(--line);color:var(--ink)}
-.cm-row strong{display:block;font-size:19.5px;line-height:1.42;font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere}
-.cm-row:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.cm-row:visited strong{color:#4a5a66}
-.cm-row>span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:7px;font-size:15px;color:var(--ink-3)}
-.cm-row em,.cm-row i{font-style:normal}
-.cm-row .bd{font-weight:700;color:#a8470a}
-.cm-row .cmt{font-size:15px;font-weight:800;color:#a8470a;margin-left:4px}
-.cm-row .cmt::before{content:"댓글 ";font-weight:600;font-size:13.5px}
-.cm-row .new-badge{margin-left:8px}
-.cm-row.ntc{background:var(--n4-peach);margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom-color:#efd9bd}
-.cm-row.ntc:first-child{border-radius:0 0 0 0}
-.cm-row.ntc strong{font-size:17.5px}
 /* 글 읽기 */
 body main.wrap .post-view{max-width:760px;background:none;border:0;box-shadow:none;padding:0}
 .pv-back,.cmt-wrap,.pv-rel,.pv-actions-bottom{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}
@@ -2961,8 +2946,6 @@ main .cmt-head b{color:#a8470a}
 .cmt-wrap .cmt-form .btn{min-height:50px;padding:0 26px}
 .cmt-wrap .cmt-login{background:var(--n4-peach);border:0;border-radius:24px;padding:22px;font-size:16px;color:var(--ink);margin-top:20px}
 .cmt-login a{text-decoration:underline;text-underline-offset:4px}
-.pv-rel{margin-top:52px}
-.pv-rel h2{font-size:23px;font-weight:800;letter-spacing:-.035em;margin-bottom:12px}
 /* 글쓰기·로그인 */
 .auth-card,.form-card{border:0;box-shadow:none;border-radius:32px;background:#fff}
 .auth-card h1,.form-card h1{font-size:34px}
@@ -2993,8 +2976,6 @@ main .cmt-head b{color:#a8470a}
 .art-head h1{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.05em;line-height:1.28}
 @media (max-width:680px){
   .n4-road .n4-go{min-height:46px;min-width:112px;padding:0 20px;font-size:19px}
-  .cm-row{padding:15px 0}.cm-row strong{font-size:17.5px}.cm-row>span{font-size:14px;gap:4px 10px;margin-top:6px}
-  .cm-row.ntc strong{font-size:16.5px}
   main .pv-content{font-size:17px}main .pv-content .pv-h{font-size:21px}
   main .pv-meta{font-size:14.5px;margin:12px 0 22px;padding-bottom:16px}
   .filter-bar{gap:6px}.filter-bar .chip-btn,.pr-tab,.filter-bar select{min-height:40px;padding:0 13px;font-size:14.5px}
@@ -3055,3 +3036,23 @@ nav.subnav.few a.on,nav.subnav.few a.on:hover{border-color:var(--ink);background
 .n4-go>span{position:relative;display:inline-flex;align-items:center;gap:10px}
 .n4-go>span::after{content:"";position:absolute;left:0;right:-4px;bottom:0;height:2px;border-radius:2px;background:#fff;opacity:0;transition:opacity .15s}
 .n4-go:hover>span::after,.n4-go:focus-visible>span::after{opacity:1}
+/* 다른 글 둘러보기: 본문과 나뉘어 보이게 화면 끝까지 다른 바탕색 띠 + 흰 카드 */
+.pv-rel[hidden]{display:none}
+body main.wrap .pv-rel{max-width:1000px!important;margin:72px auto 0!important;padding:44px 0 52px;background:#f1e8d7;box-shadow:0 0 0 100vmax #f1e8d7;clip-path:inset(0 -100vmax)}
+.pv-rel .rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.pv-rel .rh h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.pv-rel .rh a{font-size:15px;font-weight:700;color:#56646e;white-space:nowrap}
+.pv-rel .rh a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.pv-rel .rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pv-rel .rc{display:flex;flex-direction:column;gap:8px;min-height:150px;padding:20px 22px;border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pv-rel .rc:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(60,40,10,.1)}
+.pv-rel .rc small{font-size:14px;font-weight:700;color:#a8470a}
+.pv-rel .rc strong{font-size:17.5px;line-height:1.42;font-weight:700;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pv-rel .rc em{margin-top:auto;font-style:normal;font-size:14px;color:#56646e}
+@media (max-width:680px){
+  body main.wrap .pv-rel{margin-top:52px!important;padding:32px 0 36px}
+  .pv-rel .rh h2{font-size:20px}.pv-rel .rh a{font-size:14px}
+  .pv-rel .rg{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pv-rel .rc{min-height:0;padding:16px 18px;gap:5px}.pv-rel .rc strong{font-size:16.5px}
+}
+@media (min-width:681px){.pv-rel .rg:has(.rc:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.pv-rel .rg:has(.rc:nth-child(4):last-child) .rc{min-height:110px}}
