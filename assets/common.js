@@ -586,139 +586,75 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
   var active = document.body.dataset.active || "";
   var user = currentUser();
 
-  /* 드롭다운 한 묶음: [제목, [[이름, 주소], ...]] */
-  function ddGroup(label, links, cls) {
-    return '<div class="dd-group"><div class="dd-label">' + label + '</div><div class="dd-grid' + (cls ? " " + cls : "") + '">' +
-      links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + "</a>"; }).join("") + "</div></div>";
-  }
-  /* 펼침 메뉴의 큰 카드: 묶음 전체가 버튼 하나 (안의 항목은 안내용 글씨) */
-  function ddCard(ico, label, href, desc, items) {
-    return '<a class="dd-card" href="' + href + '"><span class="dc-ico">' + lineIco(ico, 22) + '</span><b>' + label + ' <em>›</em></b><small>' + desc + '</small>' +
-      '<span class="dc-items">' + items.map(function (t) { return '<i>' + t + '</i>'; }).join("") + '</span></a>';
-  }
-  function boardLinks(names) {
-    return names.map(function (n) { return [n, "community.html?board=" + encodeURIComponent(n)]; });
-  }
-
-  var menus = [
-    { id: "guide", label: "제주살이 가이드", href: "guide.html", match: ["guide", "article", "tools", "tool"],
-      dd: '<div class="dd-cards">' +
-          ddCard("compass", "상황별로 보기", "guide.html?view=stage", "지금 내 상황에 맞는 글", ["이주 고민 중", "한달살기 준비", "막 이사 왔어요", "제주 사는 도민"]) +
-          ddCard("book", "주제별로 보기", "guide.html?view=topic", "궁금한 주제로 골라 읽기", ["동네 고르기", "계절 생활", "집·생활", "아이랑 제주", "일·돈", "마을·관계"]) +
-          ddCard("tool", "생활도구", "tools.html", "매일 쓰는 제주 생활 도구", ["열두 달 달력", "내 근처 찾기", "물때 시간표", "오일장 달력", "비구름·태풍 지도"]) +
-        '</div><a class="dd-survey" href="survey.html"><span>📝</span><b>제주 사는 분들께 — 한 달 생활비 설문</b><small>3분 · 모인 답은 \'제주 실제 생활비\'로 공개해요</small><em>참여하기 ›</em></a>' },
-    { id: "stay", label: "한달살기·이주", href: "stay.html" },
-    { id: "school", label: "학교 연계 집", href: "school.html" },
-    { id: "realestate", label: "부동산", href: "realestate.html",
-      dd: ddGroup("부동산", [["매물 보기", "realestate.html"], ["매물 등록", "write.html?board=부동산"]], "auto") },
-    { id: "trade", label: "일자리·장터", href: "trade.html", match: ["jobs", "market", "shops", "promo", "clubs", "deals", "festivals", "contests"],
-      dd: ddGroup("일자리", [["구인구직", "jobs.html"], ["전체 한눈에", "trade.html"]]) +
-          ddGroup("사고팔기", [["중고사고팔기", "market.html"], ["제주상점", "shops.html"], ["특가공구", "deals.html"]]) +
-          ddGroup("함께하기", [["동호회", "clubs.html"], ["축제정보", "festivals.html"], ["공모전", "contests.html"], ["이웃 홍보판", "promo.html"]]) },
-    { id: "community", label: "동네 커뮤니티", href: "community.html",
-      dd: ddGroup("안내", [["공지사항", "community.html?board=공지"]].concat(boardLinks(["제주살이 기록"]))) +
-          ddGroup("주제 게시판", boardLinks(["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙"])) +
-          ddGroup("지역 게시판", boardLinks(["제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"])) },
-    { id: "contact", label: "참여·문의", href: "events.html", match: ["contact", "events", "survey", "quiz"],
-      dd: ddGroup("참여", [["📝 설문·이벤트", "events.html"], ["🧩 오늘의 퀴즈", "quiz.html"]], "auto") + ddGroup("문의", [["문의·제보", "contact.html"], ["정보 정정 요청", "/contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "/contact.html?type=" + encodeURIComponent("입점·제휴 문의")]], "auto") }
+  /* ── 새 디자인(시안 4) 머리글·전체 메뉴·바닥글 (2026-12-24) ── */
+  function bd(n) { return [n, "community.html?board=" + encodeURIComponent(n)]; }
+  var MENU = [
+    { k: "오늘", href: "index.html#today", on: ["tools", "tool"], items: [["오일장 달력", "jangnal.html"], ["축제정보", "festivals.html"], ["버리는 날", "guide/waste.html"],
+      ["물때 시간표", "tool.html?t=tide"], ["비구름·태풍 지도", "rain.html"], ["열두 달 달력", "tool.html?t=cal"], ["내 근처 찾기", "tool.html?t=near"], ["생활도구 모음", "tools.html"]] },
+    { k: "이주", href: "guide.html", on: ["guide", "article", "stay"], items: [["상황별 가이드", "guide.html?view=stage"], ["주제별 가이드", "guide.html?view=topic"],
+      ["한달살기·이주", "stay.html"], ["지원 프로그램", "stay.html#programs-top"], ["내 이주 계획", "plan.html"], bd("제주살이 기록")] },
+    { k: "집", href: "school.html", on: ["school", "realestate"], items: [["학교 연계 집", "school.html"], ["농어촌유학", "school.html#sh-yuhak"], ["부동산 매물", "realestate.html"], ["매물 등록", "write.html?board=" + encodeURIComponent("부동산")], ["주거비 지원", "school.html#sh-support"]] },
+    { k: "이웃", href: "community.html", on: ["community"], items: [["공지사항", "community.html?board=" + encodeURIComponent("공지")]].concat(
+      ["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙", "제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"].map(bd)) },
+    { k: "장터", href: "trade.html", on: ["trade", "jobs", "market", "shops", "promo", "clubs", "deals", "festivals", "contests"], items: [["전체 한눈에", "trade.html"], ["구인구직", "jobs.html"], ["중고사고팔기", "market.html"],
+      ["제주상점", "shops.html"], ["특가공구", "deals.html"], ["동호회", "clubs.html"], ["이웃 홍보판", "promo.html"], ["공모전", "contests.html"]] },
+    { k: "참여", href: "events.html", on: ["contact", "about"], items: [["설문·이벤트", "events.html"], ["생활비 설문", "survey.html"], ["오늘의 퀴즈", "quiz.html"], ["문의·제보", "contact.html"],
+      ["정보 정정 요청", "/contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "/contact.html?type=" + encodeURIComponent("입점·제휴 문의")], ["운영자 소개", "about.html"]] }
   ];
-
-  /* 휴대폰 메뉴: PC와 같은 7개 + '전체 메뉴'를 그림과 함께 4칸×2줄로 (스크롤하면 작게 접힘) */
-  function mi(d) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
-  var M_MENU = [
-    ["제주살이<br>가이드", "guide.html", ["guide", "article", "tools", "tool"], mi('<path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/>')],
-    ["한달살기<br>·이주", "stay.html", ["stay"], mi('<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3"/>')],
-    ["학교<br>연계 집", "school.html", ["school"], mi('<path d="M3 11l9-6 9 6M5 10v9h14v-9M10 19v-5h4v5"/>')],
-    ["부동산", "realestate.html", ["realestate"], mi('<path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/>')],
-    ["일자리<br>·장터", "trade.html", ["trade", "jobs", "market", "shops", "promo", "clubs", "deals", "festivals", "contests"], mi('<path d="M4 9h16l-1 11H5zM8 9V6a4 4 0 0 1 8 0v3"/>')],
-    ["동네<br>커뮤니티", "community.html", ["community"], mi('<path d="M4 5h16v11H9l-5 4z"/>')],
-    ["참여·문의", "events.html", ["contact", "events", "survey"], mi('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/>')],
-    ["전체 메뉴", "#allmenu", [], mi('<path d="M4 6h16M4 12h16M4 18h16"/>')]
-  ];
-  var gnbMobile = '<nav class="gnb-m" aria-label="메뉴">' + M_MENU.map(function (m) {
-    var on = m[2].indexOf(active) > -1;
-    return '<a href="' + m[1] + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + m[3] + '<span>' + m[0] + '</span></a>';
-  }).join("") + '</nav>';
-  var gnbItems = menus.map(function (m) {
-    var on = active === m.id || (m.match && m.match.indexOf(active) > -1);
-    return '<div class="gnb-item' + (on ? " active" : "") + (m.accent ? " accent" : "") + '">' +
-      '<a href="' + m.href + '">' + m.label + (m.dd ? ' <span class="caret">▾</span>' : "") + "</a>" +
-      (m.dd ? '<div class="dropdown' + (m.dd.indexOf("dd-grid auto") > -1 ? " fit" : "") + '">' + m.dd + "</div>" : "") + "</div>";
+  var nav = MENU.map(function (m) {
+    var on = m.on.indexOf(active) > -1;
+    return '<a href="' + m.href + '"' + (on ? ' class="on" aria-current="true"' : '') + '>' + m.k + '</a>';
   }).join("");
-
   var util = user
     ? '<a href="profile.html" class="me-link" title="내 정보' + (ROLE_BADGE[user.role] ? ' · ' + ROLE_LABEL[user.role] : '') + '"><span class="me-av">' + avatarHtml(26) + (ROLE_BADGE[user.role] ? '<i class="me-role" title="' + ROLE_LABEL[user.role] + '">' + ROLE_BADGE[user.role][0] + '</i>' : '') + '</span>' +
       '<span class="me-nick">' + user.nick + '</span><span class="me-region">' + user.region + '</span></a>' +
-      '<a class="btn soft hb-out" href="#" onclick="logout();return false">로그아웃</a>' +
-      '<a class="btn primary hb-write" href="write.html"><span class="hb-ico" aria-hidden="true">✏️</span>글쓰기</a>'
-    : '<a class="btn soft" href="login.html">로그인</a><a class="btn primary" href="signup.html">회원가입</a>';
+      '<a class="n4-t n4-pc" href="#" onclick="logout();return false">로그아웃</a>' +
+      '<a class="btn primary hb-write n4-pc" href="write.html">글쓰기</a>'
+    : '<a class="n4-t" href="login.html">로그인</a><a class="n4-t n4-pc" href="signup.html">회원가입</a>';
+  var S_ICO = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
 
   var top =
-    '<header class="site">' +
+    '<header class="site n4">' +
       '<div class="header-inner">' +
         '<a href="index.html" class="logo" aria-label="제주이음 홈"><img class="logo-img" src="assets/logo-header.png?v=1" alt="제주이음" width="652" height="139"></a>' +
-        '<div class="search"><span class="s-ico" aria-hidden="true"><svg viewBox="0 0 20 20" width="17" height="17"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>' +
-          '<input type="text" id="gsearch" placeholder="태풍 대비, 신구간, 소아과… 제주 생활을 찾아보세요"><button type="button" onclick="goSearch()">검색</button></div>' +
-        '<div class="header-actions"><button type="button" class="hd-share" onclick="JIShare.open()" aria-label="이 페이지 공유하기" title="공유하기">' + SHARE_ICO + '<span>공유</span></button>' + util + '</div>' +
+        '<nav class="n4-nav" aria-label="주 메뉴">' + nav + '</nav>' +
+        '<div class="header-actions">' +
+          '<button type="button" class="n4-i" id="n4-find" aria-label="찾기" title="찾기" aria-expanded="false">' + S_ICO + '</button>' +
+          '<button type="button" class="n4-i n4-pc" onclick="JIShare.open()" aria-label="이 페이지 공유하기" title="공유하기">' + SHARE_ICO + '</button>' + util +
+          '<button type="button" class="n4-m" id="n4-menu" aria-expanded="false" aria-controls="n4-all"><svg width="20" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M1.5 2H18.5M1.5 12H18.5"/></svg>전체 메뉴</button>' +
+        '</div>' +
       '</div>' +
-      '<nav class="gnb"><div class="gnb-inner">' + gnbItems + '</div></nav>' +
-      gnbMobile +
+      '<div class="n4-s" id="n4-s" hidden><label class="n4-hid" for="gsearch">찾을 내용</label><input type="search" id="gsearch" placeholder="신구간, 생활비, 작은학교"><button type="button" onclick="goSearch()">찾기</button></div>' +
+      '<nav class="n4-all" id="n4-all" aria-label="전체 메뉴" hidden><div class="n4-all-in">' +
+        MENU.map(function (m) { return '<section><h2><a href="' + m.href + '">' + m.k + '</a></h2>' + m.items.map(function (x) { return '<a href="' + x[1] + '">' + x[0] + '</a>'; }).join("") + '</section>'; }).join("") +
+        '<div class="n4-all-ft">' + (user ? '<a class="btn primary" href="write.html">글쓰기</a><a class="btn ghost" href="profile.html">내 정보</a><a class="btn ghost" href="#" onclick="logout();return false">로그아웃</a>'
+          : '<a class="btn primary" href="login.html">로그인</a><a class="btn ghost" href="signup.html">회원가입</a>') +
+          '<button type="button" class="btn ghost" id="n4-share">공유하기</button></div>' +
+      '</div></nav>' +
     '</header>';
 
-  /* 휴대폰 '전체 메뉴': 7개 메뉴와 그 안의 하위 메뉴(펼침 메뉴와 같은 내용)를 한 화면에 */
+  /* 전체 메뉴·찾기 여닫기 */
+  function n4Set(which) {
+    var all = document.getElementById("n4-all"), sr = document.getElementById("n4-s"), mb = document.getElementById("n4-menu"), fb = document.getElementById("n4-find");
+    var a = which === "all" && all.hidden, f = which === "find" && sr.hidden;
+    all.hidden = !a; sr.hidden = !f; mb.setAttribute("aria-expanded", a); fb.setAttribute("aria-expanded", f);
+    if (a) all.style.maxHeight = (window.innerHeight - all.getBoundingClientRect().top) + "px";
+    if (f) document.getElementById("gsearch").focus();
+  }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest('a[href="#allmenu"]'); if (!t) return;
-    e.preventDefault();
-    var old = document.getElementById("allmenu"); if (old) { old.remove(); return; }
-    var box = document.createElement("div"); box.id = "allmenu"; box.className = "am-wrap";
-    box.innerHTML = '<div class="am-sheet" role="dialog" aria-label="전체 메뉴"><div class="am-head"><b>전체 메뉴</b><button type="button" class="am-x" aria-label="닫기">✕</button></div>' +
-      menus.map(function (m) { return '<section class="am-sec"><a class="am-top" href="' + m.href + '">' + m.label + ' <span>›</span></a>' + (m.dd || "") + '</section>'; }).join("") + '</div>';
-    document.body.appendChild(box); document.body.style.overflow = "hidden";
-    box.onclick = function (ev) { if (ev.target === box || ev.target.closest(".am-x")) { box.remove(); document.body.style.overflow = ""; } };
+    var t = e.target; if (!t.closest) return;
+    if (t.closest("#n4-menu")) { n4Set("all"); return; }
+    if (t.closest("#n4-find")) { var hq = document.getElementById("hsearch"); if (hq && hq.getBoundingClientRect().bottom > 80) { n4Set(""); hq.focus(); } else n4Set("find"); return; }
+    if (t.closest("#n4-share")) { n4Set(""); JIShare.open(); return; }
+    if (!t.closest("header.site") || t.closest("#n4-all a")) n4Set("");
   });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") n4Set(""); });
 
   var foot =
-    '<footer class="site">' +
-      '<div class="footer-top">' +
-        '<div class="footer-brand">' +
-          '<div class="fb-logo"><img class="fb-img" src="assets/logo-footer.png?v=1" alt="제주이음" width="700" height="139"></div>' +
-          '<p>제주에 살고 있거나 살아보려는 사람들을 위한 생활 정보 채널이자 동네 커뮤니티입니다. ' +
-          '모든 가이드에는 업데이트 날짜와 출처를 적습니다.</p>' +
-          '<a class="fb-yt" href="' + SITE_CFG.youtube + '" target="_blank" rel="noopener">▶ 유튜브 제주몽</a>' +
-          '<br><a class="fb-yt fb-about" href="about.html">👋 운영자 소개</a>' +
-        '</div>' +
-        '<div class="footer-col"><h4>제주살이 정보</h4>' +
-          '<a href="guide.html">제주살이 가이드</a>' +
-          '<a href="stay.html">한달살기·이주 준비</a>' +
-          '<a href="school.html">학교 연계 집</a>' +
-          '<a href="tools.html">생활도구</a>' +
-          '<a href="festivals.html">축제정보</a>' +
-          '<a href="contests.html">공모전</a>' +
-          '<a href="community.html">동네 커뮤니티</a>' +
-        '</div>' +
-        '<div class="footer-col"><h4>일자리·부동산·장터</h4>' +
-          '<a href="jobs.html">구인구직</a>' +
-          '<a href="realestate.html">부동산 매물</a>' +
-          '<a href="market.html">중고사고팔기</a>' +
-          '<a href="shops.html">제주상점</a>' + '<a href="promo.html">이웃 홍보판</a>' +
-        '</div>' +
-        '<div class="footer-col"><h4>참여·안내</h4>' +
-          '<a href="events.html">설문·이벤트</a>' + '<a href="quiz.html">오늘의 퀴즈</a>' +
-          '<a href="contact.html">문의·제보</a>' +
-          '<a href="/contact.html?type=' + encodeURIComponent("정보 정정 요청") + '">정보 정정 요청</a>' +
-          '<a href="/contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">입점·제휴 문의</a>' +
-          '<a href="about.html#principles">정보 운영 원칙</a>' +
-        '</div>' +
-      '</div>' +
-      '<div class="footer-bottom"><div class="footer-inner">' +
-        '<div>© 2026 제주이음 · 제주특별자치도 제주시</div>' +
-        '<div class="footer-links">' +
-          '<a href="terms.html">이용약관</a>' +
-          '<a href="privacy.html"><b>개인정보처리방침</b></a>' +
-          '<a href="/contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">제휴문의</a>' +
-        '</div>' +
-      '</div></div>' +
-    '</footer>';
+    '<footer class="n4-ft"><svg viewBox="0 0 1280 90" width="100%" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 86 C150 86 210 82 300 62 C350 50 372 48 410 58 C450 68 470 70 520 62 C640 46 690 18 760 12 C786 10 800 16 826 15 C900 14 960 56 1080 70 C1150 78 1200 86 1280 86"/><circle cx="1010" cy="24" r="11" fill="#f28a2e" stroke="none"/></svg>' +
+      '<div class="n4-ft-in"><p>© 2026 제주이음 · 제주특별자치도 제주시<br>모든 가이드에 확인한 날짜와 출처를 함께 적습니다.</p>' +
+      '<nav aria-label="안내"><a href="about.html">운영자 소개</a><a href="about.html#principles">정보 운영 원칙</a><a href="' + SITE_CFG.youtube + '" target="_blank" rel="noopener">유튜브 제주몽</a><a href="contact.html">문의·제보</a>' +
+      '<a href="/contact.html?type=' + encodeURIComponent("입점·제휴 문의") + '">제휴문의</a><a href="terms.html">이용약관</a><a href="privacy.html"><b>개인정보처리방침</b></a></nav></div></footer>';
 
   document.body.insertAdjacentHTML("afterbegin", top);
   document.body.insertAdjacentHTML("beforeend", foot);
@@ -769,8 +705,8 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
 })();
 
 /* ── 검색: 커뮤니티 통합검색으로 이동 ── */
-function goSearch() {
-  var q = (document.getElementById("gsearch").value || "").trim();
+function goSearch(id) {
+  var q = (document.getElementById(id || "gsearch").value || "").trim();
   if (!q) { alert("검색어를 입력해주세요."); return; }
   /* 가이드 + 커뮤니티를 함께 보여주는 통합 검색 */
   location.href = "guide.html?q=" + encodeURIComponent(q);

@@ -7,273 +7,121 @@
 <meta name="description" content="제주에 살아보려는 사람과 이미 사는 사람을 잇는 생활 정보 채널. 동네 고르기, 한달살기·이주 지원 프로그램, 학교 연계 집, 동네 커뮤니티.">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f74d0">
+<meta name="theme-color" content="#fcf9f2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261222b">
+<link rel="stylesheet" href="assets/style.css?v=20261224v4">
 </head>
 <body data-active="home">
 
-<main class="wrap hx">
-  <!-- 오늘의 제주: PC 는 맨 위 낮은 카드, 휴대폰은 처음 들어올 때 아래에서 올라오는 창 + 다시 보기 한 줄 -->
-  <section class="td-card" id="tdCard" aria-label="오늘의 제주"></section>
-  <button class="td-chip" id="tdChip" type="button" hidden></button>
-  <!-- 1. 첫 화면: 한 문장 + 4개의 입구 -->
-  <section class="hx-hero">
-    <span class="hx-eb">제주 생활 정보 채널</span>
-    <h1>제주에 사는 우리를 잇는 <em>생활 정보</em></h1>
-    <p>오래 산 도민부터 막 이사 온 이웃, 제주살이를 꿈꾸는 사람까지.<br>관광 정보가 아닌 생활 정보를 확인 날짜·출처와 함께 나눕니다.</p>
+<main class="n4-home">
+  <!-- 1. 첫 문장 + 찾기 -->
+  <section class="n4-hero">
+    <h1>제주에 사는 일,<br>여기서 찾으세요</h1>
+    <form class="n4-search" onsubmit="goSearch('hsearch');return false"><label class="n4-hid" for="hsearch">찾을 내용</label><input type="search" id="hsearch" placeholder="신구간, 생활비, 작은학교"><button type="submit">찾기</button></form>
   </section>
-
-  <nav class="hx-doors" aria-label="주요 메뉴">
-    <a class="hx-door" href="guide.html">
-      <span class="d-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg></span>
-      <b>제주살이 가이드</b>
-      <span class="d-sub">동네 고르기, 생활비, 습기·태풍, 마을 생활</span>
-      <span class="d-meta" id="d-guides"></span>
-    </a>
-    <a class="hx-door" href="stay.html">
-      <span class="d-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></span>
-      <b>한달살기·이주 지원</b>
-      <span class="d-sub">체류 체험, 워케이션, 귀농·정착 지원 공고</span>
-      <span class="d-meta" id="d-programs"></span>
-    </a>
-    <a class="hx-door" href="school.html">
-      <span class="d-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-6 9 6M5 10v9h14v-9M10 19v-5h4v5"/></svg></span>
-      <b>학교 연계 집</b>
-      <span class="d-sub">작은학교 살리기 마을 공동주택·농어촌유학</span>
-      <span class="d-meta" id="d-houses"></span>
-    </a>
-    <a class="hx-door" href="trade.html">
-      <span class="d-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5zM8 9V6a4 4 0 0 1 8 0v3"/></svg></span>
-      <b>일자리·장터</b>
-      <span class="d-sub">구인구직, 중고거래, 제주상점, 동호회</span>
-      <span class="d-meta">이웃끼리 나누는 생활 정보</span>
-    </a>
-  </nav>
-
-  <div id="home-notice"></div>
-
-  <!-- 모바일 전용: 오늘의 제주 + 동네 소식 3줄 (PC 에서는 숨김) -->
-  <section class="hm-today" aria-label="오늘의 제주">
-    <h2>오늘 한눈에 <small id="hm-date"></small></h2>
-    <div id="hm-rows"></div>
-  </section>
-  <section class="hm-news">
-    <div class="hm-hd"><h2>지원 프로그램 소식</h2><a href="stay.html#programs-top">더 보기 →</a></div>
-    <div class="hm-feed" id="hm-prog"></div>
-  </section>
-  <section class="hm-news">
-    <div class="hm-hd"><h2>동네 소식</h2><a href="community.html">더 보기 →</a></div>
-    <div class="hm-feed" id="hm-feed"></div>
-  </section>
-  <section class="hm-news" id="hm-pick"></section>
-
-  <!-- 2. 처음이라면 이 순서로 -->
-  <section class="hx-sec">
-    <div class="hx-head">
-      <h2>처음이라면 이 순서로 읽어 보세요</h2>
-      <a href="guide.html">가이드 전체 보기 →</a>
+  <!-- 2. 네 가지 길 -->
+  <div class="n4-road">
+    <section>
+      <a class="n4-pic" href="#today" aria-label="오늘"><svg viewBox="0 26 300 170" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M0 150 C40 150 60 145 86 122 C104 106 116 99 131 106 C143 112 160 112 172 106 C188 99 204 116 220 130 C234 143 246 150 270 150 H301"/></svg><img src="assets/v4/tang.webp" width="360" height="362" alt="" style="left:43.6%;top:13.7%;width:13.5%"></a>
+      <h2><a href="#today">오늘</a></h2>
+      <a href="jangnal.html">오일장</a>
+      <a href="festivals.html">축제</a>
+      <a href="guide/waste.html">버리는 날</a>
+      <a href="tools.html">물때·비구름</a>
+    </section>
+    <section>
+      <a class="n4-pic" href="guide.html" aria-label="이주"><svg viewBox="0 26 300 170" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M0 150 H301"/></svg><img src="assets/v4/boxes.webp" width="560" height="439" alt="" style="left:28.4%;top:20.3%;width:45.2%"></a>
+      <h2><a href="guide.html">이주</a></h2>
+      <a href="guide.html">이주 가이드</a>
+      <a href="stay.html">한달살기</a>
+      <a href="stay.html#programs-top">지원 프로그램</a>
+      <a href="plan.html">내 이주 계획</a>
+    </section>
+    <section>
+      <a class="n4-pic" href="school.html" aria-label="집"><svg viewBox="0 26 300 170" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M0 150 H301"/></svg><img src="assets/v4/house.webp" width="860" height="567" alt="" style="left:20.6%;top:21.2%;width:60.8%"></a>
+      <h2><a href="school.html">집</a></h2>
+      <a href="school.html">학교 연계 집</a>
+      <a href="school.html#sh-yuhak">농어촌유학</a>
+      <a href="realestate.html">부동산</a>
+      <a href="school.html#sh-support">주거비 지원</a>
+    </section>
+    <section>
+      <a class="n4-pic" href="community.html" aria-label="이웃"><svg viewBox="0 26 300 170" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M0 150 H301"/></svg><img src="assets/v4/dol.webp" width="600" height="452" alt="" style="left:25.0%;top:14.0%;width:49.9%"></a>
+      <h2><a href="community.html">이웃</a></h2>
+      <a href="#n4-talk">우리 동네</a>
+      <a href="community.html?board=%EC%A7%88%EB%AC%B8%ED%95%98%EA%B8%B0">질문하기</a>
+      <a href="trade.html">사고팔기·일자리</a>
+      <a href="clubs.html">모임·가게 홍보</a>
+    </section>
+  </div>
+  <div class="n4-w">
+    <div id="home-notice"></div>
+    <div class="n4-tiles">
+      <!-- 3. 오늘의 제주 (관리자 콘솔의 오늘 사진·한 줄이 있으면 함께) -->
+      <section class="n4-tile wide n4-today" id="today" aria-label="오늘의 제주"><div id="tdCard" class="td-body"><h2>오늘의 제주</h2></div></section>
+      <!-- 4. 집 -->
+      <section class="n4-tile wide n4-house">
+        <div><h2>아이와 살 집,<br>학교 가까이에</h2><p>작은학교에 다니면 들어갈 수 있는<br>마을 집을 지도에 모았습니다.</p>
+          <div class="n4-btns"><a class="btn primary" href="school.html">학교 연계 집 보기</a><a class="btn ghost" href="realestate.html">부동산</a></div></div>
+        <a href="school.html" aria-label="학교 연계 집 지도 보기"><svg class="n4-map" id="n4-map" viewBox="36 18 526 300" aria-hidden="true"><path d="M50,224 C48,210 56,194 61,182 C67,171 75,162 84,154 C92,145 102,139 112,131 C123,123 132,112 144,105 C157,97 174,91 189,85 C204,79 219,73 234,68 C249,64 263,62 279,59 C295,57 314,56 330,53 C346,50 359,46 375,42 C391,38 409,30 426,30 C443,30 461,36 477,42 C493,48 510,55 522,65 C534,74 544,89 548,99 C551,108 552,113 544,122 C537,130 513,134 503,148 C493,162 494,192 484,205 C473,219 456,220 439,228 C422,236 399,244 381,251 C363,258 347,265 330,270 C313,274 296,277 279,277 C262,278 244,274 228,274 C212,274 196,274 183,277 C170,281 161,288 151,293 C140,297 127,306 119,306 C110,306 107,299 100,293 C92,286 82,277 74,266 C66,255 52,238 50,224Z" fill="#fff" stroke="#12212b" stroke-width="2.4"/><path d="M214 184 C246 180 258 152 280 149 C288 148 292 154 300 153 C322 152 336 180 366 184" fill="none" stroke="#12212b" stroke-width="2"/><circle cx="330" cy="136" r="8" fill="#f28a2e"/><g id="n4-mapn"></g></svg></a>
+      </section>
+      <!-- 5. 이주 -->
+      <section class="n4-tile n4-move">
+        <h2>지금 어디쯤이세요?</h2><p>상황을 고르면 읽을 글을 차례대로 보여 드립니다.</p>
+        <svg class="n4-art" viewBox="-70 6 660 112" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M-260 112 H-60 C-36 112 -30 105 -10 105 C10 105 16 112 40 112 C64 112 70 105 90 105 C110 105 118 112 140 112 H186 L166 80 H204 V56 H232 V32 H250 V56 H278 V80 H326 L300 112 H380 C404 112 410 105 430 105 C450 105 456 112 480 112 C504 112 510 105 530 105 C550 105 560 112 580 112 H780"/><circle cx="420" cy="36" r="15" fill="#f28a2e" stroke="none"/></svg>
+        <div class="n4-rows"><a href="guide.html?stage=%EA%B3%A0%EB%AF%BC">고민하고 있어요</a><a href="guide.html?stage=%ED%95%9C%EB%8B%AC%EC%82%B4%EA%B8%B0">한달살기를 준비해요</a><a href="guide.html?stage=%EC%A0%95%EC%B0%A9">막 이사 왔어요</a><a href="stay.html#programs-top">받을 수 있는 지원 <small id="n4-prog"></small></a></div>
+      </section>
+      <!-- 6. 이웃 -->
+      <section class="n4-tile n4-talk" id="n4-talk">
+        <h2>우리 동네 이야기</h2><p>네 동네와 관심사별로 글을 골라 볼 수 있어요.</p>
+        <svg class="n4-art" viewBox="-70 6 660 112" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><g transform="translate(60 -18)"><path d="M-400 130 H78 C78 102 92 93 104 89 C86 78 90 52 111 52 C132 52 136 78 118 89 C132 93 143 102 144 130 H158 C158 106 170 98 182 95 C166 85 169 62 188 62 C207 62 210 85 194 95 C206 98 217 106 218 130 H800"/></g><circle cx="400" cy="38" r="15" fill="#f28a2e" stroke="none"/></svg>
+        <div class="n4-rows two"><a href="community.html?board=%EC%A0%9C%EC%A3%BC%EB%B6%81%EC%AA%BD">북쪽</a><a href="community.html?board=%EC%A0%9C%EC%A3%BC%EB%8F%99%EC%AA%BD">동쪽</a><a href="community.html?board=%EC%A0%9C%EC%A3%BC%EC%84%9C%EC%AA%BD">서쪽</a><a href="community.html?board=%EC%A0%9C%EC%A3%BC%EB%82%A8%EC%AA%BD">남쪽</a><a href="community.html?board=%EC%A7%88%EB%AC%B8%ED%95%98%EA%B8%B0">질문하기</a><a href="market.html">사고팔기</a><a href="jobs.html">일자리</a><a href="community.html">모든 글</a></div>
+      </section>
     </div>
-    <ol class="hx-path" id="hx-path"></ol>
-  </section>
-
-  <!-- 3. 지금 모집 중 + 이번 달 -->
-  <section class="hx-sec hx-two">
-    <div class="hx-box">
-      <div class="hx-head">
-        <h2>지원 프로그램 소식</h2>
-        <a href="stay.html#programs-top">전체 보기 →</a>
-      </div>
-      <ul class="hx-list" id="hx-programs"></ul>
-    </div>
-    <div class="hx-box" id="hx-month"></div>
-  </section>
-
-  <!-- 4. 생활도구 -->
-  <section class="hx-sec">
-    <div class="hx-head"><h2>매일 쓰는 생활도구</h2><a href="tools.html">도구 모음 →</a></div>
-    <div class="hx-tools">
-      <a id="tl-cal" href="tool.html?t=cal"><span class="t-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>열두 달 달력</b><small>축제·행사·제철</small></a>
-      <a id="tl-near" href="tool.html?t=near"><span class="t-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><b>내 근처 찾기</b><small>버스·맛집·카페</small></a>
-      <a id="tl-tide" href="tool.html?t=tide"><span class="t-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M3 14c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M3 19c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/></svg></span><b>물때 시간표</b><small>오늘 만조·간조</small></a>
-      <a href="jangnal.html"><span class="t-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-2 10H5zM7 10l4-6M17 10l-4-6M9 14v3M15 14v3"/></svg></span><b>오일장 달력</b><small>오늘 열리는 장</small></a>
-      <a href="rain.html"><span class="t-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8a3.5 3.5 0 0 1 .5 7H7z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/></svg></span><b>비구름·태풍</b><small>몰려오는 비 미리 보기</small></a>
-    </div>
-  </section>
-
-  <!-- 5. 동네 소식 — 탭 하나로 -->
-  <section class="hx-sec">
-    <div class="hx-head"><h2>동네 소식</h2><a id="hx-more" href="community.html">더 보기 →</a></div>
-    <div class="hx-box hx-feed">
-      <div class="hx-tabs" role="tablist" id="hx-tabs"></div>
-      <ul class="hx-list" id="hx-feed"></ul>
-    </div>
-  </section>
-
-  <!-- 6. 신뢰 한 줄 -->
-  <section class="hx-trust">
-    <div><b>📅 확인 날짜</b>모든 가이드에 마지막 확인일을 적어요</div>
-    <div><b>🔗 출처 공개</b>공식 정보는 출처를, 경험은 경험이라고</div>
-    <div><b>🏷️ 광고 표시</b>입점·제휴 글은 눈에 보이게</div>
-    <div><b>✍️ 정정 환영</b><a href="contact.html?type=%EC%A0%95%EB%B3%B4%20%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD">바뀐 정보 알려 주기 →</a></div>
-  </section>
+    <!-- 7. 새로 올라온 글 -->
+    <section class="n4-new"><div class="n4-hd"><h2>새로 올라온 글</h2><a href="community.html">모두 보기</a></div><ul id="n4-new"></ul></section>
+  </div>
 </main>
 
-<script src="assets/common.js?v=20261222b"></script>
-<script src="assets/db.js?v=20261222b"></script>
-<script src="assets/notify.js?v=20261222b"></script>
-<script src="assets/seed-trade.js?v=20261222b"></script>
-<script src="assets/seed-extra.js?v=20261222b"></script>
-<script src="assets/festivals-data.js?v=20261222b"></script>
-<script src="assets/seed-new.js?v=20261222b"></script>
-<script src="assets/seed-comments.js?v=20261222b"></script>
-<script src="assets/admin-data.js?v=20261222b"></script>
-<script src="assets/guide-data.js?v=20261222b"></script>
-<script src="assets/programs-data.js?v=20261222b"></script>
-<script src="assets/school-housing-data.js?v=20261222b"></script>
-<script src="assets/jangnal-data.js?v=20261222b"></script>
+<script src="assets/common.js?v=20261224v4"></script>
+<script src="assets/db.js?v=20261224v4"></script>
+<script src="assets/notify.js?v=20261224v4"></script>
+<script src="assets/seed-trade.js?v=20261224v4"></script>
+<script src="assets/seed-extra.js?v=20261224v4"></script>
+<script src="assets/festivals-data.js?v=20261224v4"></script>
+<script src="assets/seed-new.js?v=20261224v4"></script>
+<script src="assets/seed-comments.js?v=20261224v4"></script>
+<script src="assets/admin-data.js?v=20261224v4"></script>
+<script src="assets/guide-data.js?v=20261224v4"></script>
+<script src="assets/programs-data.js?v=20261224v4"></script>
+<script src="assets/school-housing-data.js?v=20261224v4"></script>
+<script src="assets/jangnal-data.js?v=20261224v4"></script>
 <script>
-/* 메인 아이콘: 상단 메뉴와 같은 가는 선 아이콘 */
-var HICO = {guide:'<path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/>',stay:'<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3"/>',school:'<path d="M3 11l9-6 9 6M5 10v9h14v-9M10 19v-5h4v5"/>',trade:'<path d="M4 9h16l-1 11H5zM8 9V6a4 4 0 0 1 8 0v3"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',wave:'<path d="M3 9c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M3 14c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M3 19c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/>',basket:'<path d="M3 10h18l-2 10H5zM7 10l4-6M17 10l-4-6M9 14v3M15 14v3"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/>',leaf:'<circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c0-2 1.5-3.5 3.5-3.5M12 7c-1.2-1.4-3-1.8-4.5-1.2"/>',pinpost:'<path d="M9 4h6l-1 5 3 3H7l3-3zM12 12v8"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',ask:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.1"/>',club:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/>',house:'<path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/>',job:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',shop:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'};
-function hico(k, sz){ sz = sz || 20; return '<svg viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (HICO[k] || "") + '</svg>'; }
 (function(){ var n = noticesFor(null)[0]; if (n) document.getElementById("home-notice").innerHTML = noticeStripHtml(n); })();
 
 (function(){
-  function esc(t){ var d=document.createElement("div"); d.textContent=t==null?"":String(t); return d.innerHTML.replace(/"/g, "&quot;"); }
+  function esc(t){ var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML.replace(/"/g, "&quot;"); }
   function $(id){ return document.getElementById(id); }
 
-  // 입구 카드 숫자
-  $("d-guides").textContent = "가이드 " + GUIDES.length + "편";
+  /* 학교 연계 집 지도: 읍·면마다 지금 있는 집 수 (지을 예정은 빼고) */
+  var XY = { "애월읍":[190,120], "한림읍":[124,160], "한경면":[92,214], "대정읍":[126,268], "안덕면":[194,250], "구좌읍":[446,80], "성산읍":[492,126], "표선면":[436,204], "조천읍":[352,92], "남원읍":[340,244], "제주시":[270,100], "서귀포시":[270,250] };
+  var cnt = {}; SCHOOL_HOUSES.forEach(function(x){ if (x.status === "plan") return; var k = (x.village || "").split(" ")[0]; cnt[k] = (cnt[k] || 0) + 1; });
+  $("n4-mapn").innerHTML = Object.keys(cnt).filter(function(k){ return XY[k]; }).map(function(k){ return '<text x="' + XY[k][0] + '" y="' + XY[k][1] + '">' + esc(k.replace(/[읍면시]$/, "")) + " " + cnt[k] + '</text>'; }).join("");
+
+  /* 지원 프로그램: 지금 신청할 수 있는 수 */
   var openN = PROGRAMS.filter(function(p){ return p.status === "open" || p.status === "always"; }).length;
-  $("d-programs").textContent = "프로그램 " + PROGRAMS.length + "개 · 지금 신청 가능 " + openN + "개";
-  var t = schoolHouseTotals();
-  $("d-houses").textContent = t.villages + "개 마을 · " + t.units + "세대";
+  $("n4-prog").textContent = openN ? "지금 " + openN + "개 신청 가능" : PROGRAMS.length + "가지";
 
-  // 처음 읽는 순서
-  $("hx-path").innerHTML = GUIDE_PATH.map(function(x, i){
-    var g = guideById(x.id); if (!g) return "";
-    return '<li><a href="guide/' + g.id + '.html"><span class="p-n">' + (i+1) + '</span>' +
-      '<span class="p-q">' + esc(x.q) + '</span><b>' + esc(g.title.split(" — ")[0]) + '</b>' +
-      '<span class="p-m">' + g.min + '분 읽기</span></a></li>';
-  }).join("");
-
-  // 지원 프로그램: 모집 중·상시 먼저, 5개
-  var order = { open:0, always:1, wait:2, ask:3 };
-  var progs = PROGRAMS.slice().sort(function(a,b){ return (a.status in order ? order[a.status] : 9) - (b.status in order ? order[b.status] : 9) || (b.top?1:0) - (a.top?1:0); }).slice(0, 5);
-  $("hx-programs").innerHTML = progs.map(function(p){
-    var st = PROGRAM_STATUS[p.status] || ["확인", "ask"];
-    return '<li><a href="stay.html#programs-top"><span class="pst ' + st[1] + '">' + st[0] + '</span><span class="l-t">' + esc(p.name) + '</span></a></li>';
-  }).join("");
-
-  var m = new Date().getMonth() + 1, note = MONTH_NOTES[m] || { t: "", items: [] };   // 휴대폰 첫 화면 '이번 달의 제주' 줄에서 씀
-  // 오른쪽 칸: 새로고침할 때마다 다른 게시판을 골라 최근 글 5개 (글이 있는 게시판만, 바로 전에 본 것은 피함)
-  (function(){
-    var all = allPosts();
-    var notEnded = function(p){ return !(p.board === "축제정보" && typeof festStatus === "function" && festStatus(p) === "만료"); };
-    var SRC = [
-      { ico:"job", k:"구인구직", board:"구인구직", more:"jobs.html" },
-      { ico:"club", k:"동호회", board:"동호회", more:"clubs.html" },
-      { ico:"house", k:"부동산", board:"부동산", more:"realestate.html" },
-      { ico:"box", k:"중고거래", board:"중고사고팔기", more:"market.html" },
-      { ico:"shop", k:"제주상점", board:"제주상점", more:"shops.html" },
-      { ico:"tag", k:"특가공구", board:"특가공구", more:"deals.html" },
-      { ico:"star", k:"축제정보", board:"축제정보", more:"festivals.html" },
-      { ico:"chat", k:"자유게시판", board:"자유게시판", more:"community.html?board=" + encodeURIComponent("자유게시판") },
-      { ico:"ask", k:"질문하기", board:"질문하기", more:"community.html?board=" + encodeURIComponent("질문하기") },
-      { ico:"grid", k:"생활도구", more:"tools.html", items:[
-        ["guide/region.html", "🧭 제주 동네 비교표", "비교"], ["festivals.html", "🎉 축제 지도", "지도"], ["jangnal.html", "🧺 오늘 열리는 오일장", "오일장"], ["rain.html", "🌧️ 제주 비구름·태풍 지도", "날씨"]] }
-    ];
-    SRC.forEach(function(x){
-      if (x.items) return;
-      x.list = all.filter(function(p){ return p.board === x.board && notEnded(p); }).sort(byRecent).slice(0, 5);
-    });
-    var ok = SRC.filter(function(x){ return x.items || x.list.length; });
-    var last = ""; try { last = sessionStorage.getItem("hx-pick") || ""; } catch (e) {}
-    var pool = ok.length > 1 ? ok.filter(function(x){ return x.k !== last; }) : ok;
-    var pk = pool[Math.floor(Math.random() * pool.length)];
-    try { sessionStorage.setItem("hx-pick", pk.k); } catch (e) {}
-    var rows = pk.items
-      ? pk.items.map(function(t){ return '<li><a href="' + t[0] + '"><span class="l-t">' + esc(t[1]) + '</span><span class="l-m">' + t[2] + '</span></a></li>'; })
-      : pk.list.map(function(p){
-          var pr = shortPrice(p);
-          return '<li><a href="view.html?id=' + encodeURIComponent(p.id) + '"><span class="l-t">' + esc(p.title) + '</span>' +
-            (pr ? '<span class="l-p">' + pr + '</span>' : '<span class="l-m">' + fmtDate(p.date) + '</span>') + '</a></li>';
-        });
-    $("hx-month").innerHTML =
-      '<div class="hx-head"><h2><span class="hx-pk-ico ico-c">' + hico(pk.ico, 18) + '</span>' + pk.k + '</h2><a href="' + pk.more + '">더 보기 →</a></div>' +
-      '<ul class="hx-list">' + rows.join("") + '</ul>';
-    // 휴대폰: 같은 게시판을 '동네 소식' 아래에 3줄로
-    var mrows = pk.items
-      ? pk.items.slice(0, 3).map(function(t){ return '<a href="' + t[0] + '"><span>' + esc(t[1]) + '</span></a>'; })
-      : pk.list.slice(0, 3).map(function(p){ var pr = shortPrice(p); return '<a href="view.html?id=' + encodeURIComponent(p.id) + '"><span>' + esc(p.title) + '</span><small>' + (pr || fmtDate(p.date)) + '</small></a>'; });
-    $("hm-pick").innerHTML = '<div class="hm-hd"><h2><span class="hx-pk-ico ico-c">' + hico(pk.ico, 17) + '</span>' + pk.k + '</h2><a href="' + pk.more + '">더 보기 →</a></div><div class="hm-feed">' + mrows.join("") + '</div>';
-  })();
-
-  // 생활도구 주소
-
-  // 동네 소식 탭
-  var posts = allPosts();
-  var cc = typeof commentCountOf === "function" ? commentCountOf : function(){ return 0; };
-  function shortPrice(p){
-    var v = (p.price || "").toString().replace(/[^0-9]/g, ""); if (!v) return "";
-    var n = +v; if (n >= 100000000) return (Math.round(n/10000000)/10) + "억";
-    if (n >= 10000) return Math.round(n/10000).toLocaleString() + "만"; return n.toLocaleString();
-  }
-  var TABS = [
-    { k:"인기글", more:"community.html", list:function(){ return posts.filter(function(p){ return TRADE_BOARDS.indexOf(p.board) < 0 && p.board !== "공지"; }).sort(function(a,b){ return viewsOf(b) - viewsOf(a); }); } },
-    { k:"부동산", more:"realestate.html" },
-    { k:"구인구직", more:"jobs.html" },
-    { k:"중고거래", board:"중고사고팔기", more:"market.html" }
-  ];
-  function draw(i){
-    var tb = TABS[i];
-    var list = tb.list ? tb.list() : posts.filter(function(p){ return p.board === (tb.board || tb.k); }).sort(byRecent);
-    // 인기글이 아직 없으면 최근 소식(끝난 축제 제외)을 대신 보여 줌 — 빈 상자로 두지 않기
-    var fallback = false;
-    if (i === 0 && !list.length) { fallback = true; list = posts.filter(function(p){ return p.board !== "공지" && !(p.board === "축제정보" && typeof festStatus === "function" && festStatus(p) === "만료"); }).sort(byRecent); }
-    $("hx-feed").innerHTML = list.slice(0, 6).map(function(p){
-      var pr = shortPrice(p), n = cc(p.id);
-      var side = pr ? '<span class="l-p">' + pr + '</span>' : (n ? '<span class="l-m">💬 ' + n + '</span>' : '<span class="l-m">' + fmtDate(p.date) + '</span>');
-      return '<li><a href="view.html?id=' + p.id + '">' + (isPremium(p) ? '<span class="l-ad">AD</span>' : '') + (fallback ? '<span class="l-tag">' + esc(p.board.replace("정보", "")) + '</span>' : '') +
-        '<span class="l-t">' + esc(p.title) + '</span>' + side + '</a></li>';
-    }).join("") || '<li class="l-empty">아직 글이 없어요 · <a href="' + (tb.more || "community.html") + '">첫 글 올리기 →</a></li>';
-    $("hx-more").href = tb.more;
-    [].forEach.call($("hx-tabs").children, function(b, j){ b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); });
-  }
-  $("hx-tabs").innerHTML = TABS.map(function(tb, i){ return '<button type="button" role="tab" data-i="' + i + '">' + tb.k + '</button>'; }).join("");
-  $("hx-tabs").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) draw(+b.dataset.i); });
-  draw(0);
-
-  // ── 모바일: 오늘의 제주 ──
-  var WD = ["일","월","화","수","목","금","토"], today = jangTodayKST();
-  $("hm-date").textContent = (today.getMonth()+1) + "월 " + today.getDate() + "일 (" + WD[today.getDay()] + ")";
-  var openM = JANG_MARKETS.filter(function(x){ return jangState(x, today) === 1; });
-  function row(href, ico, title, sub){ return '<a class="hm-row" href="' + href + '"><i class="ico-c">' + hico(ico, 19) + '</i><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div></a>'; }
-  var nt = noticesFor(null)[0];
-  var openProgs = PROGRAMS.filter(function(p){ return p.status === "open"; });
-  $("hm-rows").innerHTML =
-    (nt ? row("view.html?id=" + encodeURIComponent(nt.id), "pinpost", "공지", nt.title || "") : "") +
-    row("jangnal.html", "basket", "오늘 열리는 오일장", openM.length ? openM.map(function(x){ return x.n.replace(/ (민속|향토)?오일장/, "").replace(" (성산)", ""); }).join(" · ") + " (" + openM[0].d.join("·") + "일장)" : "오늘은 열리는 장이 없어요") +
-    row("tool.html?t=cal", "cal", "열두 달 달력", "이번 달 축제·행사·제철 먹거리") +
-    row("guide/seasons.html", "leaf", m + "월의 제주", note.t) +
-    row("stay.html#programs-top", "notice", "지원 프로그램 " + (openProgs.length ? "모집 중 " + openProgs.length + "곳" : "소식"), (openProgs[0] || progs[0] || {}).name ? ((openProgs[0] || progs[0]).name + (openProgs.length > 1 ? " 외" : "")) : "");
-  // ── 모바일: 동네 소식 3줄 (인기글 1 + 최근 글 2) ──
-  var LABEL = { "자유게시판":"자유", "질문하기":"질문", "생활정보":"정보", "최신뉴스":"뉴스", "취미·여행":"취미", "중고사고팔기":"중고", "구인구직":"구인", "부동산":"부동산", "제주상점":"상점", "특가공구":"공구", "동호회":"동호회", "축제정보":"축제" };
-  var pop = posts.filter(function(p){ return TRADE_BOARDS.indexOf(p.board) < 0 && p.board !== "공지"; }).sort(function(a,b){ return viewsOf(b) - viewsOf(a); })[0];
-  if (pop && viewsOf(pop) < 30) pop = null;   // 실제로 많이 본 글이 생기기 전엔 '인기' 표시 안 함
-  var recent = posts.filter(function(p){ return p.board !== "공지" && (!pop || p.id !== pop.id) && !(p.board === "축제정보" && festStatus(p) === "만료"); }).sort(byRecent).slice(0, pop ? 2 : 3);
-  $("hm-feed").innerHTML = [pop].concat(recent).filter(Boolean).map(function(p, i){
-    var n = cc(p.id), lb = (pop && i === 0) ? "인기" : (LABEL[p.board] || p.board);
-    return '<a href="view.html?id=' + p.id + '"><em>' + esc(lb) + '</em><span>' + esc(p.title) + '</span><small>' + (n ? "💬" + n : fmtDate(p.date)) + '</small></a>';
-  }).join("") || '<p class="hm-empty">아직 글이 없어요 · <a href="write.html" style="color:var(--sea-700);font-weight:700">첫 글 올리기 →</a></p>';
-  // ── 모바일: 지원 프로그램 소식 3줄 (모집 중 → 상시 → 문의 → 대기 순) ──
-  $("hm-prog").innerHTML = progs.slice(0, 3).map(function(p){
-    var st = PROGRAM_STATUS[p.status] || ["", "", "#a3adb8"];
-    return '<a href="' + (p.id ? "program/" + p.id + ".html" : "stay.html#programs-top") + '"><em class="hm-st" style="color:' + st[2] + ';background:' + st[2] + '1a">' + esc(st[0].replace("다음 공고 ", "")) + '</em><span>' + esc(p.name) + '</span></a>';
-  }).join("") || '<p class="hm-empty">지원 프로그램 소식을 준비하고 있어요</p>';
+  /* 새로 올라온 글: 공지와 끝난 축제는 빼고 최근 순 6개 */
+  var T = jangTodayKST(), day = function(d){ return Math.round((new Date(T.getFullYear(), T.getMonth(), T.getDate()) - new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10))) / 864e5); };
+  var when = function(d){ if (!d) return ""; var n = day(d); return n === 0 ? "오늘" : n === 1 ? "어제" : (+d.slice(5, 7)) + "월 " + (+d.slice(8, 10)) + "일"; };
+  var list = allPosts().filter(function(p){ return p.board !== "공지" && !(p.board === "축제정보" && typeof festStatus === "function" && festStatus(p) === "만료"); }).sort(byRecent).slice(0, 6);
+  $("n4-new").innerHTML = list.map(function(p){
+    return '<li><a href="view.html?id=' + encodeURIComponent(p.id) + '"><b>' + esc(p.board) + '</b><span>' + (isPremium(p) ? '<i>AD</i>' : '') + esc(p.title) + '</span><small>' + when(p.date) + '</small></a></li>';
+  }).join("") || '<li class="n4-none">아직 글이 없어요. <a href="write.html" style="display:inline;text-decoration:underline">첫 글 올리기</a></li>';
 })();
 
 /* ── 오늘의 제주 (PC 카드 · 휴대폰 팝업) ── */
@@ -304,7 +152,7 @@ function hico(k, sz){ sz = sz || 20; return '<svg viewBox="0 0 24 24" width="' +
     return '<a class="td-plan" href="plan.html">📋 내 이주 계획 ' + (d > 0 ? "D-" + d : "D-DAY") + ' · 준비 ' + (tot ? Math.round(got / tot * 100) : 0) + '% <b>›</b></a>'; }
   function render(t){
     var has = t && t.d === key, img = has && t.img ? t.img : "assets/about-sea.jpg", place = has ? (t.place || "") : "";
-    var line = has && t.line ? "“" + t.line + "”" : (note.t ? (T.getMonth() + 1) + "월의 제주 — " + note.t : "");
+    var line = has && t.line ? "“" + t.line + "”" : (note.t ? (T.getMonth() + 1) + "월의 제주: " + note.t : "");
     var tiles = [
       ["🧺 오늘 열리는 장", open.length ? open.map(function(x){ return short(x.n); }).join("·") + " 오일장" : "오늘은 장이 없어요", openT.length ? "내일은 " + openT.map(function(x){ return short(x.n); }).join("·") : "", "jangnal.html"],
       ["🎄 지금 열리는 축제", fest.length ? fest.length + "곳 진행 중" : "진행 중인 축제 없음", fest[0] ? fest[0].title.split(" — ")[0].replace(/^\d{4} /, "") + (fest.length > 1 ? " 외" : "") : "", "festivals.html"],
@@ -313,12 +161,17 @@ function hico(k, sz){ sz = sz || 20; return '<svg viewBox="0 0 24 24" width="' +
     var tile = function(x){ return '<a class="td-tile" href="' + x[3] + '"><b>' + x[0] + '</b><p>' + esc(x[1]) + '</p>' + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</a>'; };
     var date = (T.getMonth() + 1) + "월 " + T.getDate() + "일(" + W[wd] + ")";
     var photo = '<div class="td-photo" style="background-image:url(\'' + img.replace(/'/g, "%27") + '\')">' + (place ? '<span>📍 ' + esc(place) + '</span>' : '') + '</div>';
-    /* PC 카드 */
-    $("tdCard").innerHTML = photo + '<div class="td-body"><div class="td-hd"><h2>오늘의 제주 · ' + date + '</h2><a href="quiz.html">' + (streak ? '🔥 연속 방문 <b>' + streak + '일째</b> · ' : '🧩 ') + '오늘의 퀴즈 풀기 ›</a></div>' +
-      (line ? '<p class="td-line">' + esc(line) + '</p>' : '') + '<div class="td-tiles">' + tiles.map(tile).join("") + '</div>' + planLine() + '</div>';
-    /* 휴대폰: 다시 보기 한 줄 + 팝업 (물때·버리는 날은 빼고 2칸) */
-    var chip = $("tdChip"); chip.hidden = false;
-    chip.innerHTML = '☀️ 오늘의 제주 · ' + esc(open.length ? open.map(function(x){ return short(x.n); }).join("·") + "장 서는 날" : date) + ' <b>다시 보기 ›</b>';
+    /* 첫 화면 '오늘의 제주' 상자 */
+    var four = [
+      ["오일장", open.length ? open.map(function(x){ return short(x.n); }).join(", ") : "오늘은 쉬어요", openT.length ? "내일은 " + openT.map(function(x){ return short(x.n); }).join(", ") : "내일은 장이 없어요", "jangnal.html"],
+      ["버리는 날", trash, "캔·병·음식물은 매일", "guide/waste.html"],
+      ["축제", fest.length ? fest.length + "곳 진행 중" : "지금은 없어요", fest[0] ? fest[0].title.split(" — ")[0].replace(/^\d{4} /, "") + (fest.length > 1 ? " 외" : "") : "축제 달력 보기", "festivals.html"],
+      ["바다", "물때 시간표", "만조와 간조 보기", "tool.html?t=tide"]];
+    $("tdCard").innerHTML = '<div class="n4-hd"><h2>오늘의 제주</h2><span>' + (T.getMonth() + 1) + "월 " + T.getDate() + "일 " + W[wd] + '요일</span></div>' +
+      (has && (t.img || t.line) ? '<div class="n4-line">' + (t.img ? photo : '') + (t.line ? '<p>' + esc(line) + '</p>' : '') + '</div>' : '') +
+      '<div class="n4-four">' + four.map(function(x){ return '<a href="' + x[3] + '"><b>' + x[0] + '</b><strong>' + esc(x[1]) + '</strong><small>' + esc(x[2]) + '</small></a>'; }).join("") + '</div>' +
+      '<div class="n4-more"><a href="quiz.html">오늘의 퀴즈 풀기' + (streak ? '<b>연속 방문 ' + streak + '일째</b>' : '') + '</a><a href="tool.html?t=cal">열두 달 달력</a><a href="rain.html">비구름·태풍 지도</a></div>' + planLine();
+    /* 휴대폰: 처음 들어올 때 아래에서 올라오는 창 */
     var pop = '<div class="td-dim" id="tdDim"></div><div class="td-sheet" id="tdSheet" role="dialog" aria-label="오늘의 제주"><div class="td-grab"></div>' + photo +
       '<h2>오늘의 제주 · ' + date + '</h2>' + (line ? '<p class="td-line">' + esc(line) + '</p>' : '') + '<div class="td-tiles">' + tiles.slice(0, 2).map(tile).join("") + '</div>' +
       '<a class="td-streak" href="quiz.html"><span>' + (streak ? '🔥 연속 방문 <b>' + streak + '일째</b>' : '🧩 오늘의 제주살이 퀴즈') + '</span><span>' + (streak ? '오늘의 퀴즈 풀기 ›' : '풀러 가기 ›') + '</span></a>' + planLine() +
@@ -335,7 +188,6 @@ function hico(k, sz){ sz = sz || 20; return '<svg viewBox="0 0 24 24" width="' +
       document.body.insertAdjacentHTML("beforeend", render.pop); document.body.style.overflow = "hidden"; bind(); }
     /* 창이 열려 있는 동안 오늘 사진이 늦게 도착하면: 창을 닫지 않고 안의 내용만 바꿈 */
     if ($("tdSheet")) { var tmp = document.createElement("div"); tmp.innerHTML = pop; $("tdSheet").innerHTML = tmp.querySelector("#tdSheet").innerHTML; bind(); }
-    chip.onclick = openPop;
     /* PC: 카드 사진을 누르면 크게 보기 — 사진이나 바깥 아무 곳을 누르거나 Esc 로 닫힘 */
     var cp = document.querySelector("#tdCard .td-photo");
     if (cp) { cp.style.cursor = "zoom-in"; cp.title = "크게 보기"; cp.onclick = function(){
@@ -353,6 +205,9 @@ function hico(k, sz){ sz = sz || 20; return '<svg viewBox="0 0 24 24" width="' +
   if (window.JIDB && JIDB.enabled) JIDB.call("today").then(function(t){ if (t && t.d === key) render(t); }, function(){});
   if (currentUser() && window.JIDB && JIDB.enabled && !plan) JIDB.call("plan_get", {}).then(function(r){ if (r) { plan = r; ls("ji_plan", JSON.stringify(r)); var b = document.querySelector(".td-body"); if (b && !b.querySelector(".td-plan")) b.insertAdjacentHTML("beforeend", planLine()); } }, function(){});
 })();
+/* 위쪽 메뉴 '오늘'로 들어오면 오늘의 제주 상자로 바로 이동 */
+function goToday(){ if (location.hash === "#today") document.getElementById("today").scrollIntoView({ behavior: "instant", block: "start" }); }
+goToday(); window.addEventListener("load", goToday);
 window.onJIData = function(){ if (document.getElementById("tdSheet")) { window._tdReload = true; return; } location.reload(); };   // 새 글이 생기면 한 번 새로 그림 (오늘의 제주 창이 열려 있으면 닫은 뒤에)   // 새 글이 생기면 한 번 새로 그림
 </script>
 </body>

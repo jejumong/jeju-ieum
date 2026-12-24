@@ -57,7 +57,7 @@ function page({ file, title, desc, active, body, jsonld, extraScripts = "", ogTy
 <meta property="og:locale" content="ko_KR">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f74d0">
+<meta name="theme-color" content="#fcf9f2">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
 <link rel="stylesheet" href="assets/style.css?v=${VER}">
