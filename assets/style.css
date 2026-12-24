@@ -3050,3 +3050,8 @@ nav.subnav.few a{padding:12px 18px;font-size:16px}
 nav.subnav.few a{border:2px solid #f0a45c}
 nav.subnav.few a:hover{border-color:#f28a2e;background:#fffaf3;color:var(--ink)}
 nav.subnav.few a.on,nav.subnav.few a.on:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+/* 첫 화면 큰 버튼: 마우스를 올리면 글자와 화살표 아래에 선 하나 */
+.n4-road .n4-go,.n4-road .n4-go:hover{text-decoration:none}
+.n4-go>span{position:relative;display:inline-flex;align-items:center;gap:10px}
+.n4-go>span::after{content:"";position:absolute;left:0;right:-4px;bottom:0;height:2px;border-radius:2px;background:#fff;opacity:0;transition:opacity .15s}
+.n4-go:hover>span::after,.n4-go:focus-visible>span::after{opacity:1}
