@@ -12,77 +12,55 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261224v5">
+<link rel="stylesheet" href="assets/style.css?v=20261224v6">
 </head>
 <body data-active="community">
 
-<div class="page-head"><div class="inner">
-  <div>
-    <div class="crumb"><a href="index.html">홈</a> › 커뮤니티</div>
-    <h1 id="board-title">커뮤니티</h1>
-    <p id="board-desc">제주 곳곳의 이웃들과 나누는 동네 이야기</p>
-  </div>
-  <a class="btn accent pg-write" id="write-link" href="write.html?board=%EC%9E%90%EC%9C%A0%EA%B2%8C%EC%8B%9C%ED%8C%90">✏️ 글쓰기</a>
-</div></div>
+<main class="wrap n4-pg cm">
+  <div class="n4-top cm-top"><div>
+    <div class="crumb"><a href="index.html">홈</a> › <a href="community.html">이웃</a></div>
+    <h1 id="board-title">이웃</h1>
+    <p id="board-desc">같은 동네, 같은 관심사끼리 나누는 이야기입니다.</p>
+    <a class="btn primary" id="write-link" href="write.html?board=%EC%9E%90%EC%9C%A0%EA%B2%8C%EC%8B%9C%ED%8C%90">글쓰기</a>
+  </div><img src="assets/v4/dol.webp" width="600" height="452" alt="나란히 선 돌하르방 둘"></div>
 
-<main class="wrap">
-  <div class="layout">
-    <aside class="side" id="side-nav">
-      <h3>안내</h3>
-      <a href="?board=공지">공지사항</a>
-      <a href="?board=제주살이 기록">제주살이 기록</a>
-      <h3>주제 게시판</h3>
-      <a href="?board=자유게시판">자유게시판</a>
-      <a href="?board=질문하기">질문하기</a>
-      <a href="?board=최신뉴스">최신뉴스</a>
-      <a href="?board=생활정보">생활정보</a>
-      <a href="?board=취미·여행">취미·여행</a>
-      <a href="?board=교육">교육</a>
-      <a href="?board=건강웰빙">건강웰빙</a>
-      <h3>지역 게시판</h3>
-      <a href="?board=제주북쪽">제주북쪽</a>
-      <a href="?board=제주동쪽">제주동쪽</a>
-      <a href="?board=제주서쪽">제주서쪽</a>
-      <a href="?board=제주남쪽">제주남쪽</a>
-    </aside>
+  <section class="cm-town"><h2>우리 동네</h2><div class="cm-tiles"><a class="sky" href="?board=제주북쪽"><strong>북쪽</strong><span>제주시, 조천</span></a><a class="peach" href="?board=제주동쪽"><strong>동쪽</strong><span>구좌, 성산, 표선</span></a><a class="green" href="?board=제주서쪽"><strong>서쪽</strong><span>애월, 한림, 한경, 대정, 안덕</span></a><a class="rose" href="?board=제주남쪽"><strong>남쪽</strong><span>서귀포, 중문, 남원</span></a></div></section>
 
-    <section>
-      <div class="filter-bar">
-        <button class="chip-btn on" onclick="setMode(this,'all')">전체글</button>
+  <div class="cm-cols">
+    <section class="cm-main">
+      <h2 class="cm-h">관심사별 글</h2>
+      <nav class="cm-nav" id="side-nav" aria-label="게시판">
+        <a href="community.html" class="all">전체</a><a href="?board=자유게시판">자유게시판</a><a href="?board=질문하기">질문하기</a><a href="?board=최신뉴스">최신뉴스</a><a href="?board=생활정보">생활정보</a><a href="?board=취미·여행">취미·여행</a><a href="?board=교육">교육</a><a href="?board=건강웰빙">건강웰빙</a><a href="?board=제주살이 기록">제주살이 기록</a><a href="?board=공지">공지사항</a>
+        <span class="rg"><a href="?board=제주북쪽">제주북쪽</a><a href="?board=제주동쪽">제주동쪽</a><a href="?board=제주서쪽">제주서쪽</a><a href="?board=제주남쪽">제주남쪽</a></span>
+      </nav>
+      <div class="cm-bar">
+        <button class="chip-btn on" onclick="setMode(this,'all')">새 글</button>
         <button class="chip-btn" onclick="setMode(this,'hot')">인기글</button>
         <span class="spacer"></span>
         <span class="count">전체 <b id="total-count">0</b>건</span>
       </div>
-
-      <div class="board-card">
-        <table class="post">
-          <thead><tr>
-            <th style="width:60px" class="hide-m">번호</th>
-            <th style="width:96px">말머리</th>
-            <th>제목</th>
-            <th style="width:90px" class="hide-m">글쓴이</th>
-            <th style="width:70px">날짜</th>
-            <th style="width:60px" class="hide-m">조회</th>
-          </tr></thead>
-          <tbody id="post-body"></tbody>
-        </table>
-        <div id="post-empty"></div>
-      </div>
-
-      <div class="pg-row"><div class="pagination" id="pager"></div><a class="btn accent pg-write2" id="write-link2" href="write.html?board=%EC%9E%90%EC%9C%A0%EA%B2%8C%EC%8B%9C%ED%8C%90">✏️ 글쓰기</a></div>
+      <div class="cm-list" id="post-body"></div>
+      <div id="post-empty"></div>
+      <div class="pg-row"><div class="pagination" id="pager"></div><a class="btn primary pg-write2" id="write-link2" href="write.html?board=%EC%9E%90%EC%9C%A0%EA%B2%8C%EC%8B%9C%ED%8C%90">글쓰기</a></div>
     </section>
+    <aside class="cm-more"><h2>더 찾아보기</h2><div class="n4-list rows">
+      <a href="trade.html"><span><strong>장터</strong><small>사고팔기, 일자리</small></span></a>
+      <a href="together.html"><span><strong>모임·가게 홍보</strong><small>동호회와 이웃 가게</small></span></a>
+      <a href="festivals.html"><span><strong>축제정보</strong><small>지금 열리는 축제</small></span></a>
+      <a href="events.html"><span><strong>설문·퀴즈</strong><small>함께 만드는 제주 정보</small></span></a>
+    </div></aside>
   </div>
 </main>
 
-<script src="assets/common.js?v=20261224v5"></script>
-<script src="assets/db.js?v=20261224v5"></script>
-<script src="assets/notify.js?v=20261224v5"></script>
-<script src="assets/seed-trade.js?v=20261224v5"></script>
-<script src="assets/seed-extra.js?v=20261224v5"></script>
-<script src="assets/festivals-data.js?v=20261224v5"></script>
-<script src="assets/seed-new.js?v=20261224v5"></script>
-<script src="assets/seed-comments.js?v=20261224v5"></script>
-<script src="assets/admin-data.js?v=20261224v5"></script>
+<script src="assets/common.js?v=20261224v6"></script>
+<script src="assets/db.js?v=20261224v6"></script>
+<script src="assets/notify.js?v=20261224v6"></script>
+<script src="assets/seed-trade.js?v=20261224v6"></script>
+<script src="assets/seed-extra.js?v=20261224v6"></script>
+<script src="assets/festivals-data.js?v=20261224v6"></script>
+<script src="assets/seed-new.js?v=20261224v6"></script>
+<script src="assets/seed-comments.js?v=20261224v6"></script>
+<script src="assets/admin-data.js?v=20261224v6"></script>
 <script>
 var params = new URLSearchParams(location.search);
 var board = params.get("board");
@@ -100,26 +78,26 @@ if (board) {
     if (a.textContent.trim() === board) a.classList.add("on");
   });
   document.getElementById("write-link").href = "write.html?board=" + encodeURIComponent(board);
-  document.getElementById("write-link").textContent = "✏️ " + board + " 글쓰기";
+  document.getElementById("write-link").textContent = "" + board+ " 글쓰기";
   document.getElementById("write-link2").href = "write.html?board=" + encodeURIComponent(board);
-  document.body.classList.add("board-on");   // 휴대폰에서도 게시판 안에서는 글쓰기 버튼 보이기
 }
+if (board || q) document.body.classList.add("in-board");   // 게시판 안: 동네 칸·그림을 접고 목록부터
+if (!board && !q) document.querySelector("#side-nav .all").classList.add("on");
 var IS_NOTICE = board === "공지";   // 공지사항: 지금 공지 + 지난 공지(공지 해제)를 모두 모아 보기
 if (IS_NOTICE) {
   document.getElementById("board-title").textContent = "공지사항";
   document.title = "공지사항 — 제주이음";
   document.getElementById("board-desc").textContent = "제주이음의 지금 공지와 지난 공지를 모두 모아 두었어요";
   ["write-link", "write-link2"].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = "none"; });
-  document.body.classList.remove("board-on");
   document.querySelectorAll("#side-nav a").forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "?board=공지"); });
 }
 /* 제주살이 기록: 운영자(관리자·스텝)만 글쓰기 — 회원은 읽고 댓글·좋아요만 */
 var OPS_BOARD = "제주살이 기록";
 if (board === OPS_BOARD) {
   document.getElementById("board-desc").innerHTML = "운영자가 직접 살아 보며 정리하는 제주살이 기록이에요. 궁금한 점이나 경험은 댓글로 나눠 주세요." +
-    '<small style="display:block;margin-top:4px;font-size:12.5px;color:var(--ink-4)">🔒 이 게시판은 운영자만 글을 쓸 수 있어요. 회원은 댓글과 좋아요로 함께할 수 있습니다.</small>';
+    '<small>이 게시판은 운영자만 글을 쓸 수 있어요. 회원은 댓글과 좋아요로 함께할 수 있습니다.</small>';
   var _u = currentUser();
-  if (!_u || ["admin", "staff"].indexOf(_u.role) < 0) { ["write-link", "write-link2"].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = "none"; }); document.body.classList.remove("board-on"); }
+  if (!_u || ["admin", "staff"].indexOf(_u.role) < 0) { ["write-link", "write-link2"].forEach(function(id){ var el = document.getElementById(id); if (el) el.style.display = "none"; }); }
 }
 if (q) {
   document.getElementById("board-title").textContent = "‘" + q + "’ 검색 결과";
@@ -157,30 +135,22 @@ function render() {
   // 공지 (첫 페이지, 검색 아닐 때)
   if (page === 1 && !q && !IS_NOTICE) {
     noticesFor(board).forEach(function(n){
-      rows += '<tr class="notice-row"><td class="hide-m">공지</td><td><span class="chip hot">' + (n.pinned ? '📌 공지' : '공지') + '</span></td>' +
-        '<td class="title"><a href="view.html?id=' + encodeURIComponent(n.id) + '"><b>' + esc(n.title) + '</b></a></td>' +
-        '<td class="hide-m">' + esc(n.author && n.author !== "운영자" ? n.author : "제주이음") + '</td><td>' + fmtDate(n.date) + '</td><td class="hide-m">' + viewsOf(n).toLocaleString() + '</td></tr>';
+      rows += '<a class="cm-row ntc" href="view.html?id=' + encodeURIComponent(n.id) + '"><strong>' + esc(n.title) + '</strong><span><i class="chip hot">공지</i>' +
+        esc(n.author && n.author !== "운영자" ? n.author : "제주이음") + '<em>' + fmtDate(n.date) + '</em></span></a>';
     });
   }
 
   if (!pageList.length) {
-    document.getElementById("post-empty").innerHTML = '<div style="padding:12px">' + emptyInvite(board || null, "글") + '</div>';
+    document.getElementById("post-empty").innerHTML = '<div>' + emptyInvite(board || null, "글") + '</div>';
   } else {
     document.getElementById("post-empty").innerHTML = "";
     pageList.forEach(function(p, i){
-      var no = list.length - start - i;
       var cmts = { length: commentCountOf(p.id) };
-      var isNew = isUserPost(p);
-      rows += '<tr' + (IS_NOTICE && !noticeOff(p) ? ' class="ntc-row"' : '') + '>' +
-        '<td class="hide-m">' + no + '</td>' +
-        '<td>' + (IS_NOTICE ? '<span class="chip ' + (noticeOff(p) ? '' : 'hot') + '">' + (noticeOff(p) ? '지난 공지' : (p.pinned ? '📌 공지' : '공지')) + '</span>'
-          : p.head ? '<span class="chip ' + headCls(p.head) + '">' + esc(p.head) + '</span>'
-          : !board ? '<span class="chip">' + esc(p.board) + '</span>' : '') + '</td>' +   // 말머리 없는 글은 칸을 비워 둠 (전체 보기에서만 게시판 이름)
-        '<td class="title' + (IS_NOTICE ? (noticeOff(p) ? '' : ' ntc') : (isFresh(p) ? ' fresh' : '')) + '"><a href="view.html?id=' + p.id + '">' + esc(p.title) +
-          (cmts.length ? ' <span class="cmt">[' + cmts.length + ']</span>' : '') + (!IS_NOTICE && isFresh(p) ? '<span class="new-badge">새 글</span>' : '') + '</a></td>' +
-        '<td class="hide-m">' + esc(p.author) + roleMark(p) + '</td>' +
-        '<td>' + fmtDate(p.date) + '</td>' +
-        '<td class="hide-m">' + viewsOf(p).toLocaleString() + '</td></tr>';
+      rows += '<a class="cm-row' + (IS_NOTICE && !noticeOff(p) ? ' ntc' : '') + '" href="view.html?id=' + encodeURIComponent(p.id) + '"><strong>' + esc(p.title) +
+          (cmts.length ? ' <b class="cmt" title="댓글">' + cmts.length + '</b>' : '') + (!IS_NOTICE && isFresh(p) ? '<b class="new-badge">새 글</b>' : '') + '</strong><span>' +
+          (IS_NOTICE ? '<i class="chip ' + (noticeOff(p) ? '' : 'hot') + '">' + (noticeOff(p) ? '지난 공지' : '공지') + '</i>'
+            : (!board ? '<b class="bd">' + esc(p.board) + '</b>' : '') + (p.head ? '<i class="chip ' + headCls(p.head) + '">' + esc(p.head) + '</i>' : '')) +
+          esc(p.author === "운영자" ? "제주이음" : p.author) + roleMark(p) + '<em>' + fmtDate(p.date) + '</em><em>조회 ' + viewsOf(p).toLocaleString() + '</em></span></a>';
     });
   }
   tb.innerHTML = rows;
@@ -188,7 +158,7 @@ function render() {
   // 페이지네이션
   var pages = Math.max(1, Math.ceil(list.length / PER));
   var pg = "";
-  function pl(n, t, c){ return '<a href="#" class="' + (c || "") + '" onclick="page=' + n + ';render();scrollTo(0,document.querySelector(\'table.post\').getBoundingClientRect().top+scrollY-120);return false">' + t + '</a>'; }
+  function pl(n, t, c){ return '<a href="#" class="' + (c || "") + '" onclick="page=' + n + ';render();scrollTo(0,document.querySelector(\'.cm-bar\').getBoundingClientRect().top+scrollY-90);return false">' + t + '</a>'; }
   if (pages > 1) {
     var win = innerWidth < 680 ? 2 : 4, a = Math.max(1, page - win), z = Math.min(pages, page + win);
     if (page > 1) pg += pl(page - 1, "‹", "pg-arrow");

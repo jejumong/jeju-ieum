@@ -560,9 +560,9 @@ function emptyInvite(board, noun) {
   var has = board && allPosts().some(function (p) { return p.board === board; });
   if (has) return '<div class="ji-empty f">조건에 맞는 ' + noun + _josa(noun, "이", "가") + ' 없어요. 필터나 검색어를 바꿔 보세요.</div>';
   var href = writeHref(board);
-  return '<div class="ji-empty"><span class="je-ico">🌱</span><b>아직 첫 ' + noun + _josa(noun, "이", "가") + ' 없어요</b>' +
+  return '<div class="ji-empty"><img class="je-ico" src="/assets/v4/tang.webp" width="64" height="64" alt=""><b>아직 첫 ' + noun + _josa(noun, "이", "가") + ' 없어요</b>' +
     '<p>제주이음은 이제 막 문을 열었어요. 첫 ' + noun + _josa(noun, "을", "를") + ' 올려 주시면 이 자리에 가장 먼저 보여요. 등록은 무료예요.</p>' +
-    '<a class="btn primary" href="' + href + '">✏️ 첫 ' + noun + ' 올리기</a></div>';
+    '<a class="btn primary" href="' + href + '">첫 ' + noun + ' 올리기</a></div>';
 }
 function viewsOf(p) {
   if (p && p.db) return p.views || 0;   // 회원 글(서버): 서버가 센 숫자 그대로
@@ -594,9 +594,9 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
     { k: "이주", href: "guide.html", on: ["guide", "article", "stay"], items: [["상황별 가이드", "guide.html?view=stage"], ["주제별 가이드", "guide.html?view=topic"],
       ["한달살기·이주", "stay.html"], ["지원 프로그램", "stay.html#programs-top"], ["내 이주 계획", "plan.html"], bd("제주살이 기록")] },
     { k: "집", href: "school.html", on: ["school", "realestate"], items: [["학교 연계 집", "school.html"], ["농어촌유학", "school.html#sh-yuhak"], ["부동산 매물", "realestate.html"], ["매물 등록", "write.html?board=" + encodeURIComponent("부동산")], ["주거비 지원", "school.html#sh-support"]] },
-    { k: "이웃", href: "community.html", on: ["community"], items: [["공지사항", "community.html?board=" + encodeURIComponent("공지")]].concat(
-      ["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙", "제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"].map(bd)) },
-    { k: "장터", href: "trade.html", on: ["trade", "jobs", "market", "shops", "promo", "clubs", "deals", "festivals", "contests"], items: [["전체 한눈에", "trade.html"], ["구인구직", "jobs.html"], ["중고사고팔기", "market.html"],
+    { k: "이웃", href: "community.html", on: ["community", "together", "clubs", "promo"], items: [["공지사항", "community.html?board=" + encodeURIComponent("공지")]].concat(
+      ["자유게시판", "질문하기", "최신뉴스", "생활정보", "취미·여행", "교육", "건강웰빙", "제주북쪽", "제주동쪽", "제주서쪽", "제주남쪽"].map(bd), [["모임·가게 홍보", "together.html"]]) },
+    { k: "장터", href: "trade.html", on: ["trade", "jobs", "market", "shops", "deals", "festivals", "contests"], items: [["전체 한눈에", "trade.html"], ["구인구직", "jobs.html"], ["중고사고팔기", "market.html"],
       ["제주상점", "shops.html"], ["특가공구", "deals.html"], ["동호회", "clubs.html"], ["이웃 홍보판", "promo.html"], ["공모전", "contests.html"]] },
     { k: "참여", href: "events.html", on: ["contact", "about"], items: [["설문·이벤트", "events.html"], ["생활비 설문", "survey.html"], ["오늘의 퀴즈", "quiz.html"], ["문의·제보", "contact.html"],
       ["정보 정정 요청", "/contact.html?type=" + encodeURIComponent("정보 정정 요청")], ["입점·제휴 문의", "/contact.html?type=" + encodeURIComponent("입점·제휴 문의")], ["운영자 소개", "about.html"]] }
@@ -677,8 +677,9 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
     ["clubs", "동호회", "clubs.html", "🏄"], ["festivals", "축제정보", "festivals.html", "🎉"], ["contests", "공모전", "contests.html", "🏆"], ["promo", "이웃 홍보판", "promo.html", "📣"]];
   var isTrade = TRADE_TABS.some(function (t) { return t[0] === active; });
   if (isTrade) {
-    var sub = '<nav class="subnav" aria-label="일자리·장터 게시판"><div class="subnav-inner"><span class="subnav-l">일자리·장터</span>' +
-      TRADE_TABS.map(function (t) {
+    var club = active === "clubs" || active === "promo";   // 동호회·이웃 홍보판은 '모임·가게 홍보' 묶음
+    var sub = '<nav class="subnav' + (club ? " few" : "") + '" aria-label="' + (club ? "모임·가게 홍보" : "장터") + ' 게시판"><div class="subnav-inner">' +
+      (club ? [["together", "모임·가게 전체", "together.html", ""], TRADE_TABS[5], TRADE_TABS[8]] : TRADE_TABS).map(function (t) {
         var cls = [t[0] === active ? "on" : "", t[4] || ""].join(" ").trim();
         return '<a href="' + t[2] + '"' + (cls ? ' class="' + cls + '"' : "") + (t[0] === active ? ' aria-current="page"' : "") + '><span class="sn-i">' + t[3] + "</span>" + t[1] + "</a>";
       }).join("") + "</div></nav>";
@@ -689,7 +690,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
       pn.scrollLeft = rel + on.offsetWidth > pn.clientWidth - 16 ? Math.max(0, rel - 40) : 0;
     }
     var cr = document.querySelector(".page-head .crumb");
-    if (cr && active !== "trade") cr.innerHTML = cr.innerHTML.replace('</a> ›', '</a> › <a href="trade.html">일자리·장터</a> ›');
+    if (cr && active !== "trade") cr.innerHTML = cr.innerHTML.replace('</a> ›', active === "clubs" || active === "promo" ? '</a> › <a href="together.html">모임·가게 홍보</a> ›' : '</a> › <a href="trade.html">장터</a> ›');
   }
 
   var gs = document.getElementById("gsearch");

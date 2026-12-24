@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모임·가게 홍보: 제주 동호회와 이웃 가게 · 제주이음</title>
+<!--og--><meta property="og:type" content="website"><meta property="og:site_name" content="제주이음"><meta property="og:title" content="모임·가게 홍보: 제주 동호회와 이웃 가게 · 제주이음"><meta property="og:description" content="제주 동호회와 취미 모임, 이웃이 직접 운영하는 가게·숙소·체험을 종류별로 찾고 무료로 알리는 곳입니다."><meta property="og:url" content="https://jejuieum.com/together.html"><meta property="og:image" content="https://jejuieum.com/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://jejuieum.com/together.html"><!--/og-->
+<meta name="description" content="제주 동호회와 취미 모임, 이웃이 직접 운영하는 가게·숙소·체험을 종류별로 찾고 무료로 알리는 곳입니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fcf9f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="제주이음">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
+<link rel="stylesheet" href="assets/style.css?v=20261224v6">
+</head>
+<body data-active="together">
+
+<main class="wrap n4-pg">
+  <div class="n4-top"><div><h1>모임·가게 홍보</h1><p>함께할 모임을 찾고, 이웃이 하는 가게를 만납니다.</p><div class="n4-acts"><a class="btn primary" href="write.html?board=%EB%8F%99%ED%98%B8%ED%9A%8C">모임 만들기</a><a class="btn ghost" href="promo.html?write=1">내 가게 알리기</a></div></div><img src="assets/v4/dol.webp" width="600" height="452" alt="나란히 선 돌하르방 둘"></div>
+  <div class="n4-two" id="hub"></div>
+  <a class="n4-wide green" href="trade.html"><span><b>사고팔기와 일자리도 있어요</b><small>중고거래, 구인구직, 제주상점은 장터에 모았습니다.</small></span><i>장터 보기</i></a>
+</main>
+
+<script src="assets/common.js?v=20261224v6"></script>
+<script src="assets/db.js?v=20261224v6"></script>
+<script src="assets/contest-data.js?v=20261224v6"></script>
+<script src="assets/notify.js?v=20261224v6"></script>
+<script src="assets/seed-trade.js?v=20261224v6"></script>
+<script src="assets/seed-extra.js?v=20261224v6"></script>
+<script src="assets/festivals-data.js?v=20261224v6"></script>
+<script src="assets/seed-new.js?v=20261224v6"></script>
+<script src="assets/seed-comments.js?v=20261224v6"></script>
+<script src="assets/admin-data.js?v=20261224v6"></script>
+<script>
+(function(){
+  function esc(s){ var d=document.createElement("div"); d.textContent=s||""; return d.innerHTML.replace(/"/g, "&quot;"); }
+  var posts = allPosts();
+  function row(name, href, n, sub){ return '<a href="' + href + '"><span><strong>' + name + '</strong><small>' + esc(sub) + '</small></span>' + (n ? '<u>' + n + '</u>' : '') + '</a>'; }
+  /* 한 게시판을 분류별로: 이름, 글 수, 가장 최근 글 제목 (글이 없으면 설명) */
+  function group(title, board, page, all, cats, etc){
+    var l = posts.filter(function(p){ return p.board === board; }).sort(byRecent), names = cats.map(function(c){ return c[0]; });
+    function sub(k){ return l.filter(function(p){ return k === "기타" ? names.indexOf(p.head) < 0 || p.head === "기타" : p.head === k; }); }
+    return '<section><h2>' + title + '</h2><div class="n4-list rows">' + row(all, page, l.length, l[0] ? "최근 글: " + l[0].title : "아직 첫 글을 기다리고 있어요") +
+      cats.map(function(c){ var m = sub(c[0]); return row(c[0], page + "?cat=" + encodeURIComponent(c[0]), m.length, m[0] ? m[0].title : c[1]); }).join("") + '</div></section>';
+  }
+  var fs = activeFestivals().filter(function(p){ return p.head !== "마감"; }).sort(function(a, z){ return (a.start || "") < (z.start || "") ? -1 : 1; });
+  var cs = typeof CONTESTS !== "undefined" ? CONTESTS.filter(function(x){ return contestState(x) !== "past"; }) : [];
+  document.getElementById("hub").innerHTML =
+    group("모임 찾기", "동호회", "clubs.html", "모임 전체", [["운동·아웃도어", "오름, 바다, 달리기"], ["문화·취미", "책, 사진, 음악, 만들기"], ["육아·가족", "아이와 함께하는 모임"], ["봉사·마을", "마을 일손과 나눔"], ["공부·자기계발", "외국어, 자격증, 독서"], ["기타", "그 밖의 모임"]]) +
+    group("이웃 가게 찾기", "이웃 홍보판", "promo.html", "홍보판 전체", [["가게·카페", "식당, 카페, 동네 가게"], ["숙소·펜션", "이웃이 직접 운영하는 숙소"], ["체험·클래스", "배우고 만들어 보는 곳"], ["농수산 직판", "농장과 바다에서 바로"], ["생활 서비스", "수리, 청소, 돌봄"], ["앱·홈페이지", "유튜브 채널과 온라인 서비스"]]) +
+    '<section><h2>함께 가기</h2><div class="n4-list rows">' + row("축제정보", "festivals.html", fs.length, fs[0] ? fs[0].title : "지금 열리는 축제") + row("공모전", "contests.html", cs.length, cs[0] ? cs[0].name : "제주에서 참여할 수 있는 공모") + '</div></section>' +
+    '<section><h2>직접 알리기</h2><div class="n4-list rows">' + row("모임 만들기", "write.html?board=" + encodeURIComponent("동호회"), 0, "회원이면 무료, 가입 신청도 받을 수 있어요") + row("내 가게 알리기", "promo.html?write=1", 0, "회원이면 무료, 한 사람이 3곳까지") + '</div></section>';
+})();
+window.onJIData = function(){ location.reload(); };   // 새 글이 생기면 한 번 새로 그림
+</script>
+</body>
+</html>

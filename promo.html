@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261224v5">
+<link rel="stylesheet" href="assets/style.css?v=20261224v6">
 <style>
 .pr-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 10px}
 .pr-tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
@@ -103,7 +103,7 @@
     <h1>이웃 홍보판</h1>
     <p>제주 이웃이 직접 운영하는 가게·숙소·체험·앱을 소개해요. 회원이면 누구나 무료로 올릴 수 있어요.</p>
   </div>
-  <a class="btn accent" href="promo.html?write=1" id="pr-write-btn" onclick="return openWrite()">📣 내 가게·서비스 알리기</a>
+  <a class="btn accent" href="promo.html?write=1" id="pr-write-btn" onclick="return openWrite()">내 가게·서비스 알리기</a>
 </div></div>
 
 <main class="wrap">
@@ -134,19 +134,20 @@
   <div class="pr-rules">📌 <b>이용 규칙</b> — ① 회원 본인이 운영하는 곳만 (대행·홍보업체 글 금지) ② 한 사람이 3곳까지, 2주마다 '끌어올리기' 1번 ③ 주소·전화는 운영진이 확인하면 <b style="color:var(--moss)">✔ 확인</b> 표시가 붙어요 ④ 사실과 다른 내용이나 가짜 추천은 숨겨요</div>
 </main>
 
-<script src="assets/common.js?v=20261224v5"></script>
-<script src="assets/db.js?v=20261224v5"></script>
-<script src="assets/notify.js?v=20261224v5"></script>
-<script src="assets/seed-trade.js?v=20261224v5"></script>
-<script src="assets/seed-extra.js?v=20261224v5"></script>
-<script src="assets/seed-new.js?v=20261224v5"></script>
-<script src="assets/admin-data.js?v=20261224v5"></script>
+<script src="assets/common.js?v=20261224v6"></script>
+<script src="assets/db.js?v=20261224v6"></script>
+<script src="assets/notify.js?v=20261224v6"></script>
+<script src="assets/seed-trade.js?v=20261224v6"></script>
+<script src="assets/seed-extra.js?v=20261224v6"></script>
+<script src="assets/seed-new.js?v=20261224v6"></script>
+<script src="assets/admin-data.js?v=20261224v6"></script>
 <script>
 var BOARD = "이웃 홍보판";
 var CATS = [["가게·카페", "☕", "#ffe2c2"], ["숙소·펜션", "🏡", "#d3e7fa"], ["체험·클래스", "🎨", "#ebe3fb"], ["농수산 직판", "🍊", "#dbf1e5"], ["생활 서비스", "🛠", "#eceef1"], ["앱·홈페이지", "📱", "#e3e5fb"]];
 var AREAS = ["제주시", "동쪽", "서쪽", "서귀포", "온라인"];
 var LINK_KINDS = [["home", "홈페이지"], ["insta", "인스타"], ["youtube", "유튜브"], ["app", "앱 받기"], ["book", "예약"], ["store", "스토어"]];
-var F = { cat: "all", area: "all", perk: false, sort: "new" };
+var _qc = new URLSearchParams(location.search).get("cat");
+var F = { cat: CATS.some(function (c) { return c[0] === _qc; }) ? _qc : "all", area: "all", perk: false, sort: "new" };
 var SERVER = null;   // 이 게시판 전체 (서버에서 받아 옴)
 
 function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML.replace(/"/g, "&quot;"); }
@@ -192,7 +193,7 @@ function card(p) {
 function drawFilters(all) {
   var cnt = {}; all.forEach(function (p) { cnt[p.head] = (cnt[p.head] || 0) + 1; });
   document.getElementById("pr-tabs").innerHTML = '<button class="pr-tab' + (F.cat === "all" ? " on" : "") + '" onclick="setF(\'cat\',\'all\')">전체 ' + all.length + '</button>' +
-    CATS.map(function (c) { return '<button class="pr-tab' + (F.cat === c[0] ? " on" : "") + '" onclick="setF(\'cat\',\'' + c[0] + '\')">' + c[1] + ' ' + c[0] + (cnt[c[0]] ? ' <small>' + cnt[c[0]] + '</small>' : '') + '</button>'; }).join("");
+    CATS.map(function (c) { return '<button class="pr-tab' + (F.cat === c[0] ? " on" : "") + '" onclick="setF(\'cat\',\'' + c[0] + '\')">' + c[0] + (cnt[c[0]] ? ' <small>' + cnt[c[0]] + '</small>' : '') + '</button>'; }).join("");
   document.getElementById("pr-sub").innerHTML = ['all'].concat(AREAS).map(function (a) { return '<button class="r' + (F.area === a ? " on" : "") + '" onclick="setF(\'area\',\'' + a + '\')">' + (a === "all" ? "전체 지역" : a) + '</button>'; }).join("") +
     '<span class="sp"></span><label><input type="checkbox"' + (F.perk ? " checked" : "") + ' onchange="setF(\'perk\',this.checked)"> 도민 혜택 있는 곳만</label>' +
     '<select onchange="setF(\'sort\',this.value)" aria-label="정렬"><option value="new"' + (F.sort === "new" ? " selected" : "") + '>최근 올린 순</option><option value="like"' + (F.sort === "like" ? " selected" : "") + '>이웃 추천 순</option></select>';
@@ -202,7 +203,7 @@ function render() {
   var all = listAll();
   drawFilters(all);
   var week = all.filter(function (p) { return Date.now() - (p.ts || 0) < 7 * 86400000; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, 4);
-  document.getElementById("pr-new").innerHTML = week.length ? '<div class="pr-new"><b>🆕 이번 주 새로 온 이웃</b><div class="lst">' + week.map(function (p) {
+  document.getElementById("pr-new").innerHTML = week.length ? '<div class="pr-new"><b>이번 주 새로 온 이웃</b><div class="lst">' + week.map(function (p) {
     var c = catOf(p.head);
     return '<a class="pr-mini" href="view.html?id=' + encodeURIComponent(p.id) + '"><span class="th" style="background:' + c[2] + '">' + thumb(p) + '</span><span>' + esc(p.title) + '<em>' + esc((p.loc || (p.extra || {}).area || "") + " · " + c[0]) + '</em></span></a>';
   }).join("") + '</div></div>' : '';
@@ -212,7 +213,7 @@ function render() {
   }).sort(function (a, b) { return F.sort === "like" ? (realLikes(b.id) - realLikes(a.id)) || (bumpTs(b) - bumpTs(a)) : bumpTs(b) - bumpTs(a); });
   document.getElementById("pr-list").innerHTML = list.length ? '<div class="pr-grid">' + list.map(card).join("") + '</div>'
     : '<div class="pr-empty">' + (all.length ? "조건에 맞는 곳이 아직 없어요." : "아직 올라온 곳이 없어요.<br>직접 운영하는 가게·숙소·체험·앱이 있다면 첫 번째 이웃이 되어 주세요!") +
-      '<br><br><a class="btn accent" href="promo.html?write=1" onclick="return openWrite()">📣 내 가게·서비스 알리기</a></div>';
+      '<br><br><a class="btn accent" href="promo.html?write=1" onclick="return openWrite()">내 가게·서비스 알리기</a></div>';
 }
 function load() {
   if (!(window.JIDB && JIDB.enabled)) { render(); return; }

@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261224v5">
+<link rel="stylesheet" href="assets/style.css?v=20261224v6">
 <style>
 .post-view{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 34px;max-width:860px;margin:0 auto;box-shadow:var(--sh-2)}
 .pv-board{font-size:12px;font-weight:800;color:var(--sea-600);margin-bottom:9px;letter-spacing:.04em}
@@ -88,22 +88,23 @@
   <article class="post-view" id="pv"></article>
 
   <div class="cmt-wrap">
-    <div class="cmt-head"><span class="cmt-ico">💬</span>댓글 <b id="cmt-count">0</b></div>
+    <div class="cmt-head">댓글 <b id="cmt-count">0</b></div>
     <div id="cmt-list"></div>
     <div id="cmt-input"></div>
   </div>
+  <section class="pv-rel" id="pv-rel" hidden></section>
 </main>
 
-<script src="assets/kmap.js?v=20261224v5"></script>
-<script src="assets/common.js?v=20261224v5"></script>
-<script src="assets/db.js?v=20261224v5"></script>
-<script src="assets/notify.js?v=20261224v5"></script>
-<script src="assets/seed-trade.js?v=20261224v5"></script>
-<script src="assets/seed-extra.js?v=20261224v5"></script>
-<script src="assets/festivals-data.js?v=20261224v5"></script>
-<script src="assets/seed-new.js?v=20261224v5"></script>
-<script src="assets/seed-comments.js?v=20261224v5"></script>
-<script src="assets/admin-data.js?v=20261224v5"></script>
+<script src="assets/kmap.js?v=20261224v6"></script>
+<script src="assets/common.js?v=20261224v6"></script>
+<script src="assets/db.js?v=20261224v6"></script>
+<script src="assets/notify.js?v=20261224v6"></script>
+<script src="assets/seed-trade.js?v=20261224v6"></script>
+<script src="assets/seed-extra.js?v=20261224v6"></script>
+<script src="assets/festivals-data.js?v=20261224v6"></script>
+<script src="assets/seed-new.js?v=20261224v6"></script>
+<script src="assets/seed-comments.js?v=20261224v6"></script>
+<script src="assets/admin-data.js?v=20261224v6"></script>
 <script>
 var id = new URLSearchParams(location.search).get("id");
 var post = findPost(id);
@@ -227,8 +228,8 @@ if (!post) {
     '<div class="pv-board"><a href="' + backHref + '" onclick="return goBackList(this)">' + esc(post.board) + '</a>' + (post.head && post.head !== post.board ? ' · ' + esc(post.head) : '') + '</div>' +
     '<h1 class="pv-title">' + (post.head === "채용완료" ? '<span class="closed-tag">채용완료</span>' : '') + esc(post.title) + '</h1>' +
     (post.hidden ? '<div class="pv-hidden">🔒 이 글은 지금 다른 사람에게 보이지 않아요. 글쓴이의 판매자 승인이 해제됐거나 입점 기간이 끝났어요. (글쓴이와 운영진만 볼 수 있어요)</div>' : '') +
-    '<div class="pv-meta"><span>✍️ ' + esc(post.author === "운영자" ? "제주이음" : post.author) + ' ' + roleBadgeHtml(post) + (isMyPost(post) ? ' <span class="own-tag big">' + (post.board === "동호회" ? "👑 내 모임" : "✍️ 내 글") + '</span>' : msgLink(post.authorId, post.author)) + '</span>' +
-    '<span>🕐 ' + esc(post.date) + (post.time ? ' ' + esc(post.time) : '') + '</span><span>👁 ' + viewsOf(post).toLocaleString() + '</span>' + (typeof isFresh === "function" && isFresh(post) && !(post.target !== undefined) ? '<span class="new-badge">새 글</span>' : '') + likeBtnHtml(post) + '</div>' +
+    '<div class="pv-meta"><span>' + esc(post.author === "운영자" ? "제주이음" : post.author) + ' ' + roleBadgeHtml(post) + (isMyPost(post) ? ' <span class="own-tag big">' + (post.board === "동호회" ? "내 모임" : "내 글") + '</span>' : msgLink(post.authorId, post.author)) + '</span>' +
+    '<span>' + esc(post.date) + (post.time ? ' ' + esc(post.time) : '') + '</span><span>조회 ' + viewsOf(post).toLocaleString() + '</span>' + (typeof isFresh === "function" && isFresh(post) && !(post.target !== undefined) ? '<span class="new-badge">새 글</span>' : '') + likeBtnHtml(post) + '</div>' +
     extra +
     reInfoHtml(post) +
     galleryHtml(post) +
@@ -248,7 +249,7 @@ if (!post) {
       ? '<div class="own-actions">' +
         '<button class="mini-btn" onclick="editPost()">수정</button>' +
         '<button class="mini-btn danger-btn" onclick="removePost()">삭제</button></div>'
-      : (post.db ? '<div class="own-actions"><button class="mini-btn rep-btn" onclick="reportIt(\'post\', post.id)" title="문제가 있는 글을 운영진에게 알리기">🚨 신고</button></div>' : '')) +
+      : (post.db ? '<div class="own-actions"><button class="mini-btn rep-btn" onclick="reportIt(\'post\', post.id)" title="문제가 있는 글을 운영진에게 알리기">신고</button></div>' : '')) +
     '</div>';
   if ((post.board === "구인구직" || post.board === "제주상점") && post.addr) JIMap.show(document.getElementById("pv-map"), post.addr);
   if (post.board === "부동산") {
@@ -259,8 +260,16 @@ if (!post) {
 
   // '목록으로·수정·삭제'는 댓글 아래로
   var acts = document.querySelector("#pv .pv-actions"), cw = document.querySelector(".cmt-wrap");
-  document.querySelectorAll(".pv-actions-bottom").forEach(function (x) { x.remove(); });   // 다시 그릴 때 예전 버튼 줄 지우기 (중복 방지)
+  document.querySelectorAll(".pv-actions-bottom").forEach(function (x) { if (x !== acts) x.remove(); });   // 다시 그릴 때 예전 버튼 줄 지우기 (중복 방지)
   if (acts && cw) { acts.classList.add("pv-actions-bottom"); cw.parentNode.insertBefore(acts, cw.nextSibling); }
+  /* 함께 보면 좋은 글: 같은 게시판의 최근 글 3개 */
+  (function(){
+    var el = document.getElementById("pv-rel"); if (!el || post.target !== undefined) return;
+    var l = allPosts().filter(function(p){ return p.board === post.board && p.id !== post.id && !p.hidden; });
+    l.sort(function(a, b){ return (a.head === post.head ? 0 : 1) - (b.head === post.head ? 0 : 1) || byRecent(a, b); }); l = l.slice(0, 3);
+    el.hidden = !l.length;
+    el.innerHTML = '<h2>함께 보면 좋은 글</h2><div class="cm-list">' + l.map(function(p){ return '<a class="cm-row" href="view.html?id=' + encodeURIComponent(p.id) + '"><strong>' + esc(p.title) + '</strong><span><b class="bd">' + esc(p.board) + '</b><em>' + fmtDate(p.date) + '</em></span></a>'; }).join("") + '</div>';
+  })();
   paintAllJoinBtns();
   renderComments();
   if (post.db && post.board === "동호회") drawClubJoin();
