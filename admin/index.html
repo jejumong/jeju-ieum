@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../assets/icons/favicon.png?v=2">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=20261224v4">
+<link rel="stylesheet" href="../assets/style.css?v=20261224v5">
 <style>
 body{background:#f3f5f8;margin:0}
 .adm{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
@@ -618,18 +618,18 @@ document.addEventListener("touchmove", function(e){ if (e.touches && e.touches.l
 (function(){ var last = 0; document.addEventListener("touchend", function(e){ var n = Date.now(); if (n - last < 300 && !e.target.closest("input,textarea,select,button,a")) e.preventDefault(); last = n; }, { passive: false }); })();
 </script>
 <script>window.JI_AUTH_NS = "admin";   // 관리자 로그인은 사이트와 따로</script>
-<script src="../assets/common.js?v=20261224v4"></script>
-<script src="../assets/db.js?v=20261224v4"></script>
-<script src="../assets/notify.js?v=20261224v4"></script>
-<script src="../assets/seed-trade.js?v=20261224v4"></script>
-<script src="../assets/seed-extra.js?v=20261224v4"></script>
-<script src="../assets/festivals-data.js?v=20261224v4"></script>
-<script src="../assets/seed-new.js?v=20261224v4"></script>
-<script src="../assets/seed-comments.js?v=20261224v4"></script>
-<script src="../assets/photos.js?v=20261224v4"></script>
-<script src="../assets/admin-data.js?v=20261224v4"></script>
-<script src="../assets/kmap.js?v=20261224v4"></script>
-<script src="../assets/quiz-data.js?v=20261224v4"></script>
+<script src="../assets/common.js?v=20261224v5"></script>
+<script src="../assets/db.js?v=20261224v5"></script>
+<script src="../assets/notify.js?v=20261224v5"></script>
+<script src="../assets/seed-trade.js?v=20261224v5"></script>
+<script src="../assets/seed-extra.js?v=20261224v5"></script>
+<script src="../assets/festivals-data.js?v=20261224v5"></script>
+<script src="../assets/seed-new.js?v=20261224v5"></script>
+<script src="../assets/seed-comments.js?v=20261224v5"></script>
+<script src="../assets/photos.js?v=20261224v5"></script>
+<script src="../assets/admin-data.js?v=20261224v5"></script>
+<script src="../assets/kmap.js?v=20261224v5"></script>
+<script src="../assets/quiz-data.js?v=20261224v5"></script>
 <script src="../assets/op-posts.js?v=20261224b"></script>
 <script>
 /* ─────────────────────────────────────────────
@@ -716,7 +716,7 @@ function restorePost(p){
 function cmtCount(p){ return typeof commentCountOf === "function" ? commentCountOf(p.id) : 0; }
 
 /* ── 화면 틀 ── */
-var view = ["dash","traffic","reacts","reports","account","posts","notices","premium","inquiries","sellers","trash","members","alerts","opposts","today","backup"].indexOf((location.hash || "").slice(1)) > -1 ? location.hash.slice(1) : "dash";
+var view = ["dash","traffic","reacts","reports","account","posts","notices","premium","inquiries","sellers","trash","members","alerts","opposts","backup"].indexOf((location.hash || "").slice(1)) > -1 ? location.hash.slice(1) : "dash";
 var MENU = [
   ["dash","대시보드"],["posts","게시글 관리"],["notices","공지 관리"],["premium","프리미엄 관리"],
   ["inquiries","문의·제보"],["sellers","판매자 승인"],["trash","삭제된 글"],["settings","설정"]
@@ -742,7 +742,7 @@ function boot(){
   draw();
 }
 /* 스텝(관리자가 아닌 운영진)에게 안 보이는 메뉴 */
-var STAFF_HIDE = ["premium", "sellers", "opposts", "account", "reacts", "today", "backup"];
+var STAFF_HIDE = ["premium", "sellers", "opposts", "account", "reacts", "backup"];
 /* 스텝은 관리자 계정이 쓴 글(회원 글 중 역할이 admin)과 사이트 기본 글을 고치거나 지울 수 없음 */
 function staffLocked(p){ if (isBoss() || !p) return false; return p.db ? p.authorRole === "admin" : !(p.id && p.id.charAt(0) === "u"); }
 function isBoss(){ var u = window.JIDB && JIDB.me && JIDB.me(); return !!(u && u.role === "admin"); }
@@ -1475,35 +1475,13 @@ if (SRV) {
   };
 
 
-  /* 오늘의 제주 (관리자만): 홈 맨 위 카드에 나오는 오늘 사진·장소·한 줄. 날짜가 지나면 홈에는 기본 사진이 나옴 */
-  window.drawToday = function(){
-    var k = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), cur = null, img = "";
-    M().innerHTML = '<h1>오늘의 제주</h1><p class="sub">홈 맨 위(휴대폰은 처음 들어올 때 뜨는 창)에 나오는 <b>오늘 사진과 한 줄</b>이에요. 오늘(' + k + ') 날짜로 저장되고, 내일이 되면 다시 올리기 전까지 기본 사진과 이달의 제주 문장이 나와요. 오일장·축제·쓰레기 요일 칸은 자동이에요.</p>' +
-      '<div class="card" style="max-width:640px;padding:20px"><div id="td-prev" style="height:220px;border-radius:12px;background:#eef1f4 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#8a94a3;font-size:14px;margin-bottom:14px">사진 없음</div>' +
-      '<label style="display:block;font-weight:700;margin:6px 0">사진</label><input type="file" id="td-file" accept="image/*">' +
-      '<label style="display:block;font-weight:700;margin:14px 0 6px">찍은 곳 (예: 한동리 바닷가 · 오전 8시)</label><input id="td-place" maxlength="40" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit">' +
-      '<label style="display:block;font-weight:700;margin:14px 0 6px">오늘의 한 줄 (100자 안쪽)</label><textarea id="td-line" maxlength="120" rows="3" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea>' +
-      '<div class="td-acts"><button class="btn primary" id="td-save">오늘로 저장</button><button class="btn ghost" id="td-clear">오늘 것 지우기</button><a class="btn soft" href="../index.html" target="_blank">홈에서 보기 ↗</a></div><p class="sub" id="td-msg" style="margin-top:10px"></p></div>';
-    var prev = document.getElementById("td-prev"), msg = document.getElementById("td-msg");
-    function show(u){ img = u || ""; prev.style.backgroundImage = img ? 'url("' + img + '")' : ""; prev.textContent = img ? "" : "사진 없음"; }
-    JIDB.call("today").then(function(t){ cur = t; if (t && t.d === k) { show(t.img); document.getElementById("td-place").value = t.place || ""; document.getElementById("td-line").value = t.line || ""; msg.textContent = "오늘 올린 내용이 홈에 나오고 있어요 (" + (t.at || "") + ")"; } else msg.textContent = t && t.d ? "마지막으로 올린 날: " + t.d + " — 오늘은 아직 올리지 않았어요" : "아직 올린 적이 없어요"; }, function(){});
-    document.getElementById("td-file").onchange = function(e){ var f = e.target.files[0]; if (!f) return; msg.textContent = "사진 올리는 중…";
-      JIDB.shrinkImage(f, 1600, 0.84).then(function(b){ return JIDB.uploadPhoto(b, "today.jpg"); }).then(function(r){ show(r.url || r); msg.textContent = "사진을 올렸어요. '오늘로 저장'을 눌러야 홈에 나와요."; }, function(er){ msg.textContent = "사진을 올리지 못했어요: " + er.message; }); };
-    document.getElementById("td-save").onclick = function(){
-      var line = document.getElementById("td-line").value.trim(), place = document.getElementById("td-place").value.trim();
-      if (!img && !line) { alert("사진이나 한 줄 중 하나는 있어야 해요"); return; }
-      var v = { d: k, img: img, place: place, line: line, at: new Date().toTimeString().slice(0, 5) };
-      JIDB.call("admin_set", { k: "today", v: v }).then(function(){ toast("오늘의 제주를 저장했어요 — 홈에 바로 나와요"); msg.textContent = "저장했어요 (" + v.at + ")"; }, function(er){ alert(er.message); }); };
-    document.getElementById("td-clear").onclick = function(){ if (!confirm("오늘 올린 사진·한 줄을 지울까요? 홈에는 기본 사진이 나와요.")) return;
-      JIDB.call("admin_set", { k: "today", v: { d: "", img: "", place: "", line: "" } }).then(function(){ toast("지웠어요"); drawToday(); }, function(er){ alert(er.message); }); };
-  };
   /* 회원 관리 (서버 모드에서만) */
-  MENU.splice(MENU.length - 1, 1, ["today", "오늘의 제주"], ["opposts", "운영자 글"], ["members", "회원 관리"], ["alerts", "설정"]);   // 설정 = 알림 · 백업 · 비밀번호
+  MENU.splice(MENU.length - 1, 1, ["opposts", "운영자 글"], ["members", "회원 관리"], ["alerts", "설정"]);   // 설정 = 알림 · 백업 · 비밀번호
   MENU.splice(1, 0, ["traffic", "방문 통계"]);
   MENU.splice(MENU.findIndex(function(m){ return m[0] === "inquiries"; }) + 1, 0, ["reports", "신고"]);
   MENU.splice(MENU.findIndex(function(m){ return m[0] === "traffic"; }) + 1, 0, ["reacts", "내 글 반응"]);
   var _draw = draw;
-  draw = function(){ if (!isBoss() && STAFF_HIDE.indexOf(view) > -1) { view = "dash"; try { history.replaceState(null, "", "#dash"); } catch (e) {} boot(); return; } if (view === "account") return drawAccount(); if (view === "backup") return drawBackup(); if (view === "traffic") return drawTraffic(); if (view === "members") return drawMembers(); if (view === "alerts") return drawAlerts(); if (view === "opposts") return drawOpPosts(); if (view === "today") return drawToday(); if (view === "reports") return drawReports(); if (view === "reacts") return drawReacts(); if (view === "settings") view = "members"; return _draw(); };
+  draw = function(){ if (!isBoss() && STAFF_HIDE.indexOf(view) > -1) { view = "dash"; try { history.replaceState(null, "", "#dash"); } catch (e) {} boot(); return; } if (view === "account") return drawAccount(); if (view === "backup") return drawBackup(); if (view === "traffic") return drawTraffic(); if (view === "members") return drawMembers(); if (view === "alerts") return drawAlerts(); if (view === "opposts") return drawOpPosts(); if (view === "reports") return drawReports(); if (view === "reacts") return drawReacts(); if (view === "settings") view = "members"; return _draw(); };
 
   /* 내 글 반응 (관리자만): 관리자 계정 글에 달린 댓글·답글·좋아요를 한곳에서 보고, 바로 답글 달기
      · 확인 안 한 것 = 진하게(왼쪽 파란 줄·'새'), 확인한 것 = 연하게. 줄을 누르거나 '확인'·답글을 하면 확인한 것으로 */

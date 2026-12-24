@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261224v4">
+<link rel="stylesheet" href="assets/style.css?v=20261224v5">
 <style>
 .sr-posts{background:var(--card,#fff);border:1px solid var(--line,#e5e9f0);border-radius:var(--r,14px);padding:6px 4px;margin:0 0 18px}
 .sr-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;font-size:15px}
@@ -26,6 +26,7 @@
 </head>
 <body data-active="guide">
 
+<div class="n4-band b" id="g-band" aria-hidden="true"><svg viewBox="0 30 1280 146" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M0 150 C40 150 50 142 80 142 C110 142 120 150 160 150 C200 150 210 142 240 142 C270 142 280 150 320 150 H1280"/></svg><img src="assets/v4/boxes.webp" width="560" height="439" alt=""></div>
 <main class="wrap gd">
   <div class="gd-top">
     <div class="crumb"><a href="index.html">홈</a> › 제주살이 가이드</div>
@@ -53,15 +54,15 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261224v4"></script>
-<script src="assets/db.js?v=20261224v4"></script>
-<script src="assets/notify.js?v=20261224v4"></script>
-<script src="assets/seed-trade.js?v=20261224v4"></script>
-<script src="assets/seed-extra.js?v=20261224v4"></script>
-<script src="assets/festivals-data.js?v=20261224v4"></script>
-<script src="assets/seed-new.js?v=20261224v4"></script>
-<script src="assets/admin-data.js?v=20261224v4"></script>
-<script src="assets/guide-data.js?v=20261224v4"></script>
+<script src="assets/common.js?v=20261224v5"></script>
+<script src="assets/db.js?v=20261224v5"></script>
+<script src="assets/notify.js?v=20261224v5"></script>
+<script src="assets/seed-trade.js?v=20261224v5"></script>
+<script src="assets/seed-extra.js?v=20261224v5"></script>
+<script src="assets/festivals-data.js?v=20261224v5"></script>
+<script src="assets/seed-new.js?v=20261224v5"></script>
+<script src="assets/admin-data.js?v=20261224v5"></script>
+<script src="assets/guide-data.js?v=20261224v5"></script>
 <script>
 (function(){
   var P = new URLSearchParams(location.search);
@@ -91,19 +92,28 @@
   function titlesOf(f){ return GUIDES.filter(f).slice(0, 3).map(function(g){ return '<li>' + esc(g.title.split(" — ")[0]) + '</li>'; }).join(""); }
   var hub = $("gd-hub"), strip = $("gd-stages");
 
+  if (stage || cat || q || view) $("g-band").hidden = true;
   if (!stage && !cat && !q && !view) {
-    // 가이드 첫 화면: 세 묶음을 크게
-    hub.innerHTML = '<a class="sv-banner" href="survey.html"><span class="sb-ico">📝</span><div><span class="sb-tag">제주 사는 분들께 묻습니다</span><b>제주살이, 한 달 기본 생활비는 얼마나 드나요?</b><p>실제 생활비를 모아 \'제주 진짜 생활비\'로 공개해요. 이름·연락처 없이 3분이면 끝나요.</p></div><em>설문 참여하기 ›</em></a>' +
-      '<div class="gh3">' +
-      '<section class="gh-panel stage"><a class="gh-head" href="guide.html?view=stage"><span class="gh-ico">' + I("compass", 24) + '</span><div><h2>상황별로 보기</h2><p>지금 내 상황을 고르면 꼭 필요한 글만</p></div><em>›</em></a>' +
-        '<div class="gh-btns">' + GUIDE_STAGES.map(function(s){ return '<a href="' + stageUrl(s.id) + '"><span>' + I(STAGE_ICO[s.id]) + '</span><b>' + esc(s.label) + '</b><small>' + esc(s.sub) + ' · ' + nStage(s.id) + '편</small></a>'; }).join("") + '</div></section>' +
-      '<section class="gh-panel topic"><a class="gh-head" href="guide.html?view=topic"><span class="gh-ico">' + I("book", 24) + '</span><div><h2>주제별로 보기</h2><p>궁금한 주제로 골라 읽기</p></div><em>›</em></a>' +
-        '<div class="gh-btns">' + CATS.map(function(c){ return '<a href="' + catUrl(c[0]) + '"><span>' + I(c[1]) + '</span><b>' + esc(c[0]) + '</b><small>' + nCat(c[0]) + '편</small></a>'; }).join("") + '</div></section>' +
-      '<section class="gh-panel tool"><a class="gh-head" href="tools.html"><span class="gh-ico">' + I("tool", 24) + '</span><div><h2>생활도구</h2><p>매일 쓰는 제주 생활 도구</p></div><em>›</em></a>' +
-        '<div class="gh-btns">' + TOOLS.map(function(t){ return '<a href="' + t[2] + '"><span>' + I(t[0]) + '</span><b>' + esc(t[1]) + '</b></a>'; }).join("") + '</div></section>' +
-    '</div>';
-    strip.style.display = "none";
-    document.querySelector(".gd-top p").textContent = "상황이나 주제로 골라 읽고, 생활도구도 바로 써 보세요.";
+    // 이주 첫 화면: 상황을 고르면 읽을 글이 차례대로 (새 디자인)
+    $("g-title").textContent = "지금 어디쯤이세요?";
+    document.querySelector(".gd-top p").textContent = "상황을 고르면 꼭 필요한 글만 차례대로 보여 드려요.";
+    var ALL = GUIDE_STAGES.map(function(s){ return [s.id, s.label]; }).concat([["", "전체"]]);
+    hub.innerHTML = '<div class="n4-chips" id="g-chips">' + ALL.map(function(s, i){ return '<button type="button" data-s="' + esc(s[0]) + '" aria-pressed="' + (i === 0) + '">' + esc(s[1]) + '</button>'; }).join("") + '</div>' +
+      '<div class="n4-list rows gl" id="g-rows"></div>' +
+      '<a class="n4-wide peach" href="stay.html#programs-top"><span><b>받을 수 있는 지원</b><small>체류 체험, 귀농, 정착, 주거비, 청년</small></span><i>지원 찾기</i></a>' +
+      '<div class="n4-two"><section><h2>주제별로 읽기</h2><div class="n4-list rows">' + CATS.map(function(c){ return '<a href="' + catUrl(c[0]) + '"><span><strong>' + esc(c[0]) + '</strong><small>' + esc(c[2]) + '</small></span><u>' + nCat(c[0]) + '편</u></a>'; }).join("") + '</div></section>' +
+      '<section><h2>이주 준비에 쓰는 것</h2><div class="n4-list rows"><a href="stay.html"><span><strong>한달살기</strong><small>먼저 살아 보고 정하기</small></span></a><a href="plan.html"><span><strong>내 이주 계획</strong><small>D-day와 준비 상황 적어 두기</small></span></a>' +
+        '<a href="school.html"><span><strong>학교 연계 집</strong><small>작은학교 옆 마을 주택</small></span></a><a href="community.html?board=' + encodeURIComponent("제주살이 기록") + '"><span><strong>제주살이 기록</strong><small>먼저 온 이웃의 이야기</small></span></a>' +
+        '<a href="community.html?board=' + encodeURIComponent("질문하기") + '"><span><strong>이웃에게 물어보기</strong><small>궁금한 점을 바로 질문</small></span></a><a href="tools.html"><span><strong>생활도구</strong><small>달력, 물때, 내 근처 찾기</small></span></a></div></section></div>' +
+      '<a class="sv-banner" href="survey.html"><div><span class="sb-tag">제주 사는 분들께 묻습니다</span><b>제주살이, 한 달 기본 생활비는 얼마나 드나요?</b><p>실제 생활비를 모아 공개해요. 이름·연락처 없이 3분이면 끝나요.</p></div><em>설문 참여하기</em></a>';
+    var drawStage = function(id){
+      var L = GUIDES.filter(function(x){ return !id || (x.stage||[]).indexOf(id) > -1; });
+      $("g-rows").innerHTML = L.map(function(x){ var p = x.title.split(" — "); return '<a href="guide/' + x.id + '.html"><span><strong>' + esc(p[0]) + '</strong></span><small>' + esc(p[1] || x.min + "분 읽기") + '</small></a>'; }).join("");
+      [].forEach.call($("g-chips").children, function(b){ b.setAttribute("aria-pressed", b.dataset.s === id); });
+    };
+    $("g-chips").addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) drawStage(b.dataset.s); });
+    drawStage(GUIDE_STAGES[0].id);
+    strip.style.display = "none"; $("list-h").style.display = "none"; $("gd-list").style.display = "none";
   } else if (view === "stage" || view === "topic") {
     // 묶음 하나를 크게: 상황별 / 주제별
     var isS = view === "stage";

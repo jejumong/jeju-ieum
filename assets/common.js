@@ -589,7 +589,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
   /* ── 새 디자인(시안 4) 머리글·전체 메뉴·바닥글 (2026-12-24) ── */
   function bd(n) { return [n, "community.html?board=" + encodeURIComponent(n)]; }
   var MENU = [
-    { k: "오늘", href: "index.html#today", on: ["tools", "tool"], items: [["오일장 달력", "jangnal.html"], ["축제정보", "festivals.html"], ["버리는 날", "guide/waste.html"],
+    { k: "오늘", href: "today.html", on: ["today", "tools", "tool"], items: [["오일장 달력", "jangnal.html"], ["축제정보", "festivals.html"], ["버리는 날", "guide/waste.html"],
       ["물때 시간표", "tool.html?t=tide"], ["비구름·태풍 지도", "rain.html"], ["열두 달 달력", "tool.html?t=cal"], ["내 근처 찾기", "tool.html?t=near"], ["생활도구 모음", "tools.html"]] },
     { k: "이주", href: "guide.html", on: ["guide", "article", "stay"], items: [["상황별 가이드", "guide.html?view=stage"], ["주제별 가이드", "guide.html?view=topic"],
       ["한달살기·이주", "stay.html"], ["지원 프로그램", "stay.html#programs-top"], ["내 이주 계획", "plan.html"], bd("제주살이 기록")] },

@@ -11,36 +11,30 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261224v4">
+<link rel="stylesheet" href="assets/style.css?v=20261224v5">
 <meta name="description" content="제주 학교살리기 주택 20곳(마을 공동주택·빈집 정비·건립 예정)의 주소·입주 조건·비용·문의처를 정리했어요. 더럭초·한동초·신산초 등 학교별로 보고, 빈자리 무료 알림도 받을 수 있습니다.">
 <style>
 /* 학교 연계 집 (2026-12 개편) */
 .sc2{padding-top:22px}
-.sc-hero{background:linear-gradient(135deg,#0b2034 0%,#1b4268 100%);color:#fff;border-radius:26px;padding:30px 34px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:26px;align-items:center;position:relative;overflow:hidden}
-.sc-hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,31,.25),transparent 70%);pointer-events:none}
-.sc-hero .crumb{background:none;border:0;padding:0;margin:0;color:#a6cef4;font-size:13px}.sc-hero .crumb a{color:#a6cef4}
-.sc-hero h1{font-size:34px;letter-spacing:-.05em;margin:8px 0 10px;line-height:1.2;color:#fff}
-.sc-hero p{color:#d3e7fa;font-size:15.5px;line-height:1.65;margin:0 0 18px}
-.sc-btns{display:flex;gap:8px;flex-wrap:wrap}
-.sc-b{border-radius:999px;padding:12px 18px;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
-.sc-b.o{background:#ff8a1f;color:#fff}.sc-b.w{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
-.jmap{position:relative;z-index:1;scroll-margin-top:90px}
-.jmap svg{width:100%;height:auto;display:block;overflow:visible}
-.jmap .cap{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#a6cef4;margin:0 4px 4px}
-.jmap .cap b{color:#fff}.jmap .cap a{color:#ffb15c;font-weight:700}
-.jmap .pin{cursor:pointer;outline:none}.jmap .pin rect{fill:#fff;transition:fill .15s}.jmap .pin .t{font-size:13px;font-weight:800;fill:#0e1621}
-.jmap .pin .bc{fill:#ff8a1f}.jmap .pin .bn{font-size:12px;font-weight:900;fill:#fff;text-anchor:middle}
-.jmap .pin:hover rect,.jmap .pin:focus rect{fill:#fff4e8}
-.jmap .pin.on rect{fill:#ff8a1f}.jmap .pin.on .t{fill:#fff}.jmap .pin.on .bc{fill:#fff}.jmap .pin.on .bn{fill:#e2700a}
-.sc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.sc-stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px}
-.sc-stats b{display:block;font-size:22px;letter-spacing:-.04em;color:var(--ink)}.sc-stats span{font-size:12.5px;color:var(--ink-4)}
-.sc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.sc-step{background:#fff;border-radius:18px;padding:16px 18px;border:1px solid var(--line);display:flex;gap:12px;transition:box-shadow .3s,border-color .3s}
-.sc-step.hi{border-color:#ff8a1f;box-shadow:0 0 0 4px #fff4e8}
-.sc-step i{flex:none;width:36px;height:36px;border-radius:12px;background:var(--sea-50);color:var(--sea-600);display:grid;place-items:center;font-style:normal;font-weight:900}
-.sc-step h3{margin:0 0 3px;font-size:15px}.sc-step p{margin:0;font-size:13.5px;color:var(--ink-3);line-height:1.55}
-.sc-nav{position:sticky;top:var(--hdr-h,64px);z-index:20;background:rgba(244,246,249,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:18px -4px 0;padding:10px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.sc-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.sc-top h1{font-size:clamp(34px,4.3vw,54px);line-height:1.16;letter-spacing:-.05em;font-weight:800;color:var(--ink);margin:4px 0 14px}
+.sc-top p{font-size:17px;line-height:1.65;color:var(--ink-3);margin:0 0 20px}
+.sc-top img{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.sc-btns{display:flex;gap:8px;flex-wrap:wrap}.sc-btns .btn{padding:12px 24px;font-size:16px}
+.sc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px}
+.sc-stats div{border-top:2px solid var(--ink);padding-top:12px}
+.sc-stats b{display:block;font-size:23px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}.sc-stats span{font-size:14.5px;color:var(--ink-3)}
+.sc-mapbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:34px;background:var(--n4-green);border-radius:32px;padding:34px 40px}
+.jmap{scroll-margin-top:90px;min-width:0}.jmap svg{display:block;width:100%;height:auto}
+.jmap .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;color:var(--ink-3);margin-bottom:12px}
+.jmap .cap b{color:var(--ink)}.jmap .cap a{color:#a8470a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.jmap .isl{fill:#fff;stroke:#12212b;stroke-width:2.4}.jmap .mt{fill:none;stroke:#12212b;stroke-width:2}
+.jmap .pin{cursor:pointer;outline:none}.jmap .pin rect{fill:transparent}.jmap .pin text{font-size:17px;font-weight:700;fill:#12212b;text-anchor:middle}
+.jmap .pin:hover rect,.jmap .pin:focus-visible rect{fill:#fbe0c3}.jmap .pin.on rect{fill:#12212b}.jmap .pin.on text{fill:#fff}
+.sc-step{border-top:1px solid rgba(18,33,43,.2);padding:16px 0;scroll-margin-top:150px;transition:background .3s}
+.sc-step:first-child{border-top:2px solid var(--ink)}.sc-step.hi{background:#fbe9d4;box-shadow:0 0 0 10px #fbe9d4}
+.sc-step h3{margin:0 0 3px;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}.sc-step p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink-3)}
+.sc-nav{position:sticky;top:var(--hdr-h,64px);z-index:20;background:rgba(252,249,242,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:18px -4px 0;padding:10px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .sc-nav::-webkit-scrollbar{display:none}
 .sc-nav a{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none}
 .sc-nav a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -53,35 +47,35 @@
 .tg2.on{background:#fff4e8;border-color:#ffe2c2;color:#b35604}
 .sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hc2{background:#fff;border-radius:18px;border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.hc2:hover,.hc2:focus{border-color:#a6cef4;box-shadow:0 6px 18px rgba(16,40,70,.08);outline:none}
+.hc2:hover,.hc2:focus{border-color:#b9b3a6;box-shadow:0 6px 18px rgba(60,45,20,.08);outline:none}
 .hc2-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .hc2 .pl{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
-.p-check{background:#eef2f6;color:#5b6774}.p-wait{background:#fff4e8;color:#b35604}.p-open{background:#e3f6ee;color:#17a06a}.p-plan{background:#ebe3fb;color:#6142b3}
+.p-check{background:#f0eadd;color:#5b6774}.p-wait{background:#fff4e8;color:#b35604}.p-open{background:#e3f6ee;color:#17a06a}.p-plan{background:#ebe3fb;color:#6142b3}
 .hc2 .pl.yu{background:var(--sea-50);color:var(--sea-600)}
 .hc2 .ar{margin-left:auto;font-size:12px;color:var(--ink-4)}
 .hc2 h3{margin:0;font-size:19px;letter-spacing:-.04em}.hc2 h3 small{font-size:13px;color:var(--ink-3);font-weight:600;margin-left:6px;letter-spacing:-.02em}
 .hc2 .facts{display:flex;gap:6px;flex-wrap:wrap}
-.hc2 .facts span{font-size:12.5px;background:#f2f5f8;border-radius:8px;padding:5px 9px;color:var(--ink-2)}
+.hc2 .facts span{font-size:12.5px;background:#f8f3e8;border-radius:8px;padding:5px 9px;color:var(--ink-2)}
 .hc2 .facts em{font-style:normal;color:var(--ink-4);margin-right:4px}
-.hc2 .rule{font-size:12.5px;background:var(--sea-50);color:#1559b8;border-radius:10px;padding:7px 10px;line-height:1.5}
+.hc2 .rule{font-size:12.5px;background:var(--sea-50);color:#12212b;border-radius:10px;padding:7px 10px;line-height:1.5}
 .hc2 .cost{font-size:13px;background:#fff4e8;color:#8a4a06;border-radius:10px;padding:8px 10px;line-height:1.5}
 .hc2 .ft{display:flex;gap:6px;margin-top:auto}
 .hc2 .ft>*{flex:1;text-align:center;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;border:0;text-decoration:none;font-family:inherit;cursor:pointer;white-space:nowrap}
-.hc2 .f1{background:var(--sea-50);color:#1559b8}.hc2 .f2{background:#f2f5f8;color:var(--ink-2)}
+.hc2 .f1{background:var(--sea-50);color:#12212b}.hc2 .f2{background:#f8f3e8;color:var(--ink-2)}
 .hc2 .f3{background:#fff;border:1px solid #ffe2c2!important;color:#b35604}.hc2 .f3.on{background:#fff4e8}
-.sc-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:18px auto 0;background:var(--sea,#1f74d0);border:0;border-radius:16px;padding:16px 24px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;font-size:16px;box-shadow:0 8px 20px rgba(31,116,208,.28);transition:transform .15s,box-shadow .15s}
-.sc-more:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,116,208,.34)}
+.sc-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:18px auto 0;background:var(--ink);border:0;border-radius:16px;padding:16px 24px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;font-size:16px;transition:transform .15s,box-shadow .15s}
+.sc-more:hover{transform:translateY(-2px);background:#294453}
 .sc-more .ar{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);font-size:13px}
-.sc-fade{position:relative}.sc-fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(244,246,249,0),var(--bg,#f4f6f9));pointer-events:none;border-radius:0 0 18px 18px}
+.sc-fade{position:relative}.sc-fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(252,249,242,0),var(--bg,#fcf9f2));pointer-events:none;border-radius:0 0 18px 18px}
 .sc2 .sh-note{margin-top:14px}
 .sc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sc-tz{border:0;text-align:left;border-radius:20px;padding:20px 22px;color:#fff;cursor:pointer;font-family:inherit}
 .sc-tz h3{margin:0 0 6px;font-size:18px}.sc-tz p{margin:0 0 12px;font-size:14px;opacity:.92;line-height:1.55}.sc-tz b{font-size:13.5px}
-.sc-tz.a{background:linear-gradient(135deg,#1a6fcb,#2b8ce6)}.sc-tz.b{background:linear-gradient(135deg,#e2700a,#ff8a1f)}
-.sc-tz.on{box-shadow:0 0 0 4px rgba(26,111,203,.18)}
+.sc-tz.a{background:#e2eef2;color:#12212b}.sc-tz.b{background:#fbe9d4;color:#12212b}
+.sc-tz.on{box-shadow:0 0 0 4px rgba(18,33,43,.25)}
 .sc-panel{display:none;margin-top:14px;scroll-margin-top:130px}.sc-panel.on{display:block}
 .sc-faq{background:#fff;border-radius:18px;border:1px solid var(--line)}
-.sc-faq details{border-bottom:1px solid #eef2f6;padding:15px 20px}.sc-faq details:last-child{border:0}
+.sc-faq details{border-bottom:1px solid #f0eadd;padding:15px 20px}.sc-faq details:last-child{border:0}
 .sc-faq summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
 .sc-faq summary::-webkit-details-marker{display:none}
 .sc-faq summary:after{content:"＋";color:var(--ink-4)}.sc-faq details[open] summary:after{content:"－"}
@@ -91,13 +85,9 @@
 .sc-rel a small{display:block;color:var(--ink-4);font-weight:600;font-size:12px;margin-bottom:3px}
 @media (max-width:760px){
   .sc2{padding-top:14px}
-  .sc-hero{grid-template-columns:minmax(0,1fr);padding:22px 20px;border-radius:20px;gap:14px}
-  .sc-hero h1{font-size:26px}.sc-hero p{font-size:14.5px;margin-bottom:14px}
-  .sc-b{flex:1;text-align:center;padding:11px 8px;font-size:13.5px}
-  .jmap{margin:0 -4px}.jmap svg{width:116%;margin:0 -8%}.jmap .cap{font-size:11.5px}
-  .sc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sc-stats b{font-size:18px}
-  .sc-steps{display:flex;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 2px;scrollbar-width:none}
-  .sc-step{min-width:250px}
+  .sc-top{grid-template-columns:minmax(0,1fr);gap:6px}.sc-top p{font-size:16px}.sc-top img{max-width:280px}
+  .sc-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:22px}.sc-stats b{font-size:19px}
+  .sc-mapbox{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 18px;border-radius:24px;margin-top:24px}.jmap .pin text{font-size:19px}
   .sc-nav{position:static;margin:14px -16px 0;padding:9px 16px}.sc-nav a{font-size:13px;padding:8px 13px}
   .sc-grid,.sc-two,.sc-rel{grid-template-columns:minmax(0,1fr)}
   .hc2 h3{font-size:17px}.hc2 h3 small{display:block;margin:3px 0 0}
@@ -108,22 +98,23 @@
 <body data-active="school">
 
 <main class="wrap sc2">
-  <section class="sc-hero">
-    <div class="sc-hl">
-      <div class="crumb"><a href="index.html">홈</a> › 학교 연계 집</div>
-      <h1>제주 학교살리기 주택<br>한눈에 보기</h1>
-      <p>작은학교를 지키려고 마을이 직접 지은 집이에요. 일반 부동산엔 거의 나오지 않아서, 주소·입주 조건·리사무소 연락처를 한곳에 모았어요.</p>
-      <div class="sc-btns"><a class="sc-b o" href="#school-stay">🏫 주택 <span class="sc-nb"></span>곳 보기</a><a class="sc-b w" href="#sc-bell" id="sc-bell-go">🔔 빈자리 알림 받기</a></div>
-    </div>
-    <div class="jmap"><div class="cap"><span>🗺️ 동네를 누르면 그 동네 주택만 보여요</span><span id="sc-cur">전체 <b><span class="sc-nb"></span>곳</b></span></div><div id="sc-map"></div></div>
+  <section class="sc-top">
+    <div><div class="crumb"><a href="index.html">홈</a> › 학교 연계 집</div>
+      <h1>학교 가까이<br>살 집</h1>
+      <p>작은학교를 지키려고 마을이 직접 지은 집입니다. 일반 부동산에는 거의 나오지 않아서, 주소와 입주 조건, 리사무소 연락처를 한곳에 모았어요.</p>
+      <div class="sc-btns"><a class="btn primary" href="#school-stay"><span>주택 <span class="sc-nb"></span>곳 보기</span></a><a class="btn ghost" href="#sc-bell" id="sc-bell-go">빈자리 알림 받기</a></div></div>
+    <img src="assets/v4/house.webp" width="860" height="567" alt="돌담과 귤나무가 있는 제주 초가 모형">
   </section>
   <div class="sc-stats" id="sc-stats"></div>
-  <div class="sc-steps">
-    <div class="sc-step"><i>1</i><div><h3>어떤 집인가요?</h3><p>학생이 줄어든 마을이 아이 있는 가족을 부르려고 지은 공동주택·빈집 정비 주택이에요.</p></div></div>
-    <div class="sc-step"><i>2</i><div><h3>누가 살 수 있나요?</h3><p>대부분 그 학교로 전학하는 가족이 대상이에요. 다자녀 우선 등 조건은 마을마다 달라요.</p></div></div>
-    <div class="sc-step" id="sc-bell"><i>3</i><div><h3>어떻게 들어가나요?</h3><p>빈자리는 리사무소가 알려 줘요. 주택마다 🔔 알림을 켜 두면 소식이 확인될 때 바로 알려 드려요.</p></div></div>
-  </div>
-  <nav class="sc-nav" aria-label="이 페이지 바로가기"><a href="#school-stay">🏫 주택 <small id="sh-n1"></small></a><a href="#sc-map-top" id="sc-nav-map">🗺️ 지역별</a><a href="#sh-yuhak" data-open="yuhak">🎓 농어촌유학 학교 <small id="sh-n2"></small></a><a href="#sh-support" data-open="support">🧳 체류형 지원</a><a href="#sc-faq">❓ 자주 묻는 질문</a></nav>
+  <section class="sc-mapbox">
+    <div class="jmap"><div class="cap"><span>동네를 누르면 그 동네 주택만 보여요</span><span id="sc-cur"></span></div><div id="sc-map"></div></div>
+    <div class="sc-steps">
+      <div class="sc-step"><h3>어떤 집인가요?</h3><p>학생이 줄어든 마을이 아이 있는 가족을 부르려고 지은 공동주택과 빈집 정비 주택이에요.</p></div>
+      <div class="sc-step"><h3>누가 살 수 있나요?</h3><p>대부분 그 학교로 전학하는 가족이 대상입니다. 다자녀 우선 같은 조건은 마을마다 달라요.</p></div>
+      <div class="sc-step" id="sc-bell"><h3>어떻게 들어가나요?</h3><p>빈자리는 리사무소가 알려 줍니다. 주택마다 알림을 켜 두면 소식이 확인될 때 바로 알려 드려요.</p></div>
+    </div>
+  </section>
+  <nav class="sc-nav" aria-label="이 페이지 바로가기"><a href="#school-stay">주택 <small id="sh-n1"></small></a><a href="#sc-map-top" id="sc-nav-map">지역별</a><a href="#sh-yuhak" data-open="yuhak">농어촌유학 <small id="sh-n2"></small></a><a href="#sh-support" data-open="support">체류형 지원</a><a href="#sc-faq">자주 묻는 질문</a></nav>
 
   <!-- 학교 연계·체류형 집 (데이터: assets/school-housing-data.js, programs-data.js) -->
   <section class="sc-sec" id="school-stay">
@@ -137,8 +128,8 @@
   <section class="sc-sec">
     <h2>다른 방법도 있어요</h2><p class="sc-sd">학교 주택에 빈자리가 없을 때</p>
     <div class="sc-two">
-      <button type="button" class="sc-tz a" data-open="yuhak"><h3>🎓 농어촌유학 학교 주변 집 찾기</h3><p>월 60만~120만 원을 지원받는 함께온제주 농어촌유학. 집은 직접 구해야 해서, 학교 <span id="sc-yu-n"></span>곳 주변 집을 바로 찾아 드려요.</p><b>학교별로 찾기 ▾</b></button>
-      <button type="button" class="sc-tz b" data-open="support"><h3>🧳 체류형 지원 프로그램</h3><p>한달살기·귀농인의 집·살아 보기처럼 먼저 살아 보고 정할 수 있는 지원을 모았어요.</p><b>지원 프로그램 보기 ▾</b></button>
+      <button type="button" class="sc-tz a" data-open="yuhak"><h3>농어촌유학 학교 주변 집 찾기</h3><p>월 60만~120만 원을 지원받는 함께온제주 농어촌유학. 집은 직접 구해야 해서, 학교 <span id="sc-yu-n"></span>곳 주변 집을 바로 찾아 드려요.</p><b>학교별로 찾기 ▾</b></button>
+      <button type="button" class="sc-tz b" data-open="support"><h3>체류형 지원 프로그램</h3><p>한달살기·귀농인의 집·살아 보기처럼 먼저 살아 보고 정할 수 있는 지원을 모았어요.</p><b>지원 프로그램 보기 ▾</b></button>
     </div>
     <div class="sh-panel sc-panel" id="sh-yuhak">
       <p class="sh-lead">함께온제주 농어촌유학(가구당 월 60만~120만 원 지원)은 <b>집을 가정이 직접 구해야</b> 해요. 학교별로 주변 집을 바로 찾아보세요. 개별 매물은 각 사이트에서 확인합니다.</p>
@@ -159,21 +150,21 @@
       <details><summary>빈자리는 어떻게 알 수 있나요?</summary><p>리사무소에 직접 묻는 게 가장 빨라요. 주택마다 🔔 빈자리 알림을 켜 두면 모집 소식이 확인될 때 알려 드려요.</p></details>
     </div>
     <div class="sc-rel">
-      <a href="info/edu-school-saving-house.html"><small>📚 함께 보면 좋은 글</small>제주 학교살리기 주택이란 — 어디에 있고 어떻게 생겼나</a>
-      <a href="info/edu-school-house-cost.html"><small>📚 함께 보면 좋은 글</small>입주 조건·비용 — 보도와 후기로 확인된 곳</a>
-      <a href="info/edu-yuhak-vs-house.html"><small>📚 함께 보면 좋은 글</small>농어촌유학 vs 학교 연계 집 비교</a>
+      <a href="info/edu-school-saving-house.html"><small>함께 보면 좋은 글</small>제주 학교살리기 주택이란 — 어디에 있고 어떻게 생겼나</a>
+      <a href="info/edu-school-house-cost.html"><small>함께 보면 좋은 글</small>입주 조건·비용 — 보도와 후기로 확인된 곳</a>
+      <a href="info/edu-yuhak-vs-house.html"><small>함께 보면 좋은 글</small>농어촌유학 vs 학교 연계 집 비교</a>
     </div>
   </section>
 </main>
 
-<script src="assets/common.js?v=20261224v4"></script>
-<script src="assets/db.js?v=20261224v4"></script>
-<script src="assets/seed-trade.js?v=20261224v4"></script>
-<script src="assets/admin-data.js?v=20261224v4"></script>
-<script src="assets/school-housing-data.js?v=20261224v4"></script>
-<script src="assets/programs-data.js?v=20261224v4"></script>
-<script src="assets/notify.js?v=20261224v4"></script>
-<script src="assets/kmap.js?v=20261224v4"></script>
+<script src="assets/common.js?v=20261224v5"></script>
+<script src="assets/db.js?v=20261224v5"></script>
+<script src="assets/seed-trade.js?v=20261224v5"></script>
+<script src="assets/admin-data.js?v=20261224v5"></script>
+<script src="assets/school-housing-data.js?v=20261224v5"></script>
+<script src="assets/programs-data.js?v=20261224v5"></script>
+<script src="assets/notify.js?v=20261224v5"></script>
+<script src="assets/kmap.js?v=20261224v5"></script>
 <script>
 /* ── 학교 연계·체류형 집 ── */
 (function(){
@@ -250,32 +241,10 @@
   // 디자인 지도 (위치는 대략)
   var fArea = "", fYuhak = false, fWatch = false, shAll = false, SH_FIRST = 6;
   function jejuMap(){
-    var C = [[126.163,33.305],[126.18,33.36],[126.215,33.398],[126.26,33.428],[126.31,33.462],[126.38,33.488],[126.45,33.51],[126.52,33.522],[126.6,33.53],[126.67,33.545],[126.75,33.56],[126.83,33.545],[126.9,33.515],[126.94,33.47],[126.935,33.44],[126.87,33.405],[126.84,33.33],[126.77,33.3],[126.68,33.27],[126.6,33.245],[126.52,33.235],[126.44,33.24],[126.37,33.235],[126.32,33.215],[126.27,33.198],[126.24,33.215],[126.2,33.25]];
-    var X = function(l){ return (l - 126.1) * 640 + 10; }, Y = function(a){ return (33.6 - a) * 760; };
-    var P = C.map(function(c){ return [X(c[0]), Y(c[1])]; }), n = P.length, d = "M" + P[0].join(",");
-    for (var i = 0; i < n; i++) { var p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
-      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + "," + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + "," + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1); }
-    d += "Z";
-    var hx = X(126.533), hy = Y(33.362);
-    var OR = [[126.62,33.43],[126.7,33.45],[126.76,33.43],[126.72,33.39],[126.64,33.4],[126.42,33.4],[126.35,33.36],[126.3,33.33],[126.4,33.31],[126.8,33.47],[126.58,33.46],[126.46,33.44],[126.67,33.34]];
-    var Z = [["애월",126.37,33.455,"애월읍"],["한림",126.265,33.405,"한림읍"],["한경",126.205,33.325,"한경면"],["대정",126.27,33.245,"대정읍"],["안덕",126.375,33.27,"안덕면"],["구좌",126.8,33.512,"구좌읍"],["성산",126.885,33.43,"성산읍"],["표선",126.79,33.33,"표선면"],["조천",126.66,33.51,"조천읍"],["남원",126.68,33.29,"남원읍"]];
-    var pins = Z.filter(function(z){ return cnt(z[3]); }).map(function(z){ var x = X(z[1]), y = Y(z[2]), w = z[0].length * 14 + 40;
-      return '<g class="pin' + (fArea === z[3] ? " on" : "") + '" data-area="' + z[3] + '" transform="translate(' + (x - w / 2) + ',' + (y - 14) + ')" tabindex="0" role="button" aria-label="' + z[3] + ' 주택 ' + cnt(z[3]) + '곳 보기"><rect width="' + w + '" height="28" rx="14" filter="url(#jm-sh)"/><text class="t" x="12" y="19">' + z[0] + '</text><circle class="bc" cx="' + (w - 15) + '" cy="14" r="10"/><text class="bn" x="' + (w - 15) + '" y="18">' + cnt(z[3]) + '</text></g>'; }).join("");
-    var sc = function(k){ return 'transform="translate(290,155) scale(' + k + ') translate(-290,-155)"'; };
-    return '<svg viewBox="0 0 580 310" role="img" aria-label="제주 동네별 학교 연계 주택 수"><defs>' +
-      '<linearGradient id="jm-ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe0bf"/><stop offset=".55" stop-color="#3fbf97"/><stop offset="1" stop-color="#22977a"/></linearGradient>' +
-      '<filter id="jm-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#04111f" flood-opacity=".35"/></filter>' +
-      '<filter id="jm-gl"><feGaussianBlur stdDeviation="14"/></filter></defs>' +
-      '<path d="' + d + '" fill="#3fbf97" opacity=".35" filter="url(#jm-gl)"/>' +
-      [1.1, 1.06, 1.03].map(function(k, i){ return '<path d="' + d + '" fill="none" stroke="#a6cef4" stroke-opacity="' + (.12 + i * .08) + '" stroke-width="1.2" stroke-dasharray="' + (i === 2 ? "0" : "3 5") + '" ' + sc(k) + '/>'; }).join("") +
-      '<path d="' + d + '" fill="#f3e3bf" ' + sc(1.012) + '/><path d="' + d + '" fill="url(#jm-ig)"/>' +
-      OR.map(function(o){ return '<circle cx="' + X(o[0]) + '" cy="' + Y(o[1]) + '" r="4" fill="#fff" fill-opacity=".22"/>'; }).join("") +
-      [62, 46, 31, 17].map(function(r, i){ return '<ellipse cx="' + hx + '" cy="' + hy + '" rx="' + r * 1.5 + '" ry="' + r + '" fill="' + (i === 3 ? "#fff" : "none") + '" fill-opacity=".35" stroke="#fff" stroke-opacity="' + (.18 + i * .1) + '" stroke-width="1.3"/>'; }).join("") +
-      '<text x="' + hx + '" y="' + (hy + 4) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0b4f3d">한라산</text>' +
-      '<ellipse cx="' + X(126.955) + '" cy="' + Y(33.505) + '" rx="9" ry="6" fill="url(#jm-ig)" stroke="#f3e3bf" stroke-width="1.5"/>' +
-      '<text x="' + (X(126.955) + 12) + '" y="' + (Y(33.505) - 8) + '" font-size="10" fill="#a6cef4">우도</text>' +
-      '<text x="' + X(126.52) + '" y="' + (Y(33.522) - 12) + '" text-anchor="middle" font-size="10.5" fill="#a6cef4">제주시</text>' +
-      '<text x="' + X(126.56) + '" y="' + (Y(33.235) + 22) + '" text-anchor="middle" font-size="10.5" fill="#a6cef4">서귀포시</text>' + pins + '</svg>';
+    var Z = [["애월",190,115,"애월읍"],["한림",128,156,"한림읍"],["한경",98,210,"한경면"],["대정",134,264,"대정읍"],["안덕",206,246,"안덕면"],["구좌",444,76,"구좌읍"],["성산",490,122,"성산읍"],["표선",434,200,"표선면"],["조천",352,88,"조천읍"],["남원",340,240,"남원읍"]];
+    return '<svg viewBox="36 18 526 300" role="group" aria-label="제주 동네별 학교 연계 주택 수"><path class="isl" d="M50,224 C48,210 56,194 61,182 C67,171 75,162 84,154 C92,145 102,139 112,131 C123,123 132,112 144,105 C157,97 174,91 189,85 C204,79 219,73 234,68 C249,64 263,62 279,59 C295,57 314,56 330,53 C346,50 359,46 375,42 C391,38 409,30 426,30 C443,30 461,36 477,42 C493,48 510,55 522,65 C534,74 544,89 548,99 C551,108 552,113 544,122 C537,130 513,134 503,148 C493,162 494,192 484,205 C473,219 456,220 439,228 C422,236 399,244 381,251 C363,258 347,265 330,270 C313,274 296,277 279,277 C262,278 244,274 228,274 C212,274 196,274 183,277 C170,281 161,288 151,293 C140,297 127,306 119,306 C110,306 107,299 100,293 C92,286 82,277 74,266 C66,255 52,238 50,224Z"/>' +
+      '<path class="mt" d="M214 184 C246 180 258 152 280 149 C288 148 292 154 300 153 C322 152 336 180 366 184"/><circle cx="330" cy="136" r="8" fill="#f28a2e"/>' +
+      Z.filter(function(z){ return cnt(z[3]); }).map(function(z){ return '<g class="pin' + (fArea === z[3] ? " on" : "") + '" data-area="' + z[3] + '" transform="translate(' + (z[1] - 34) + ',' + (z[2] - 17) + ')" tabindex="0" role="button" aria-label="' + z[3] + ' 주택 ' + cnt(z[3]) + '곳 보기"><rect width="68" height="34" rx="17"/><text x="34" y="23">' + z[0] + " " + cnt(z[3]) + '</text></g>'; }).join("") + '</svg>';
   }
   function drawMap(){
     document.getElementById("sc-map").innerHTML = jejuMap();
@@ -325,7 +294,7 @@
       if (known(h.stay)) f.push('<span><em>기간</em>' + esc(h.stay.split("(")[0].trim()) + '</span>');
       return '<article class="hc2" data-id="' + h.id + '" tabindex="0" role="button" aria-label="' + esc(h.name) + ' 자세히 보기">' +
         '<div class="hc2-top"><span class="pl ' + PILL[h.status] + '">' + st[0] + '</span>' + (isYuhak(h) ? '<span class="pl yu">농어촌유학</span>' : '') + '<span class="ar">📍 ' + esc(h.village) + '</span></div>' +
-        '<h3>🏫 ' + esc(h.school) + '<small>' + esc(h.name) + '</small></h3>' +
+        '<h3>' + esc(h.school) + '<small>' + esc(h.name) + '</small></h3>' +
         (f.length ? '<div class="facts">' + f.join("") + '</div>' : '') +
         (known(h.rule) ? '<div class="rule">📋 ' + esc(h.rule.split("—")[0].trim()) + '</div>' : '') +
         (known(h.cost) ? '<div class="cost">💰 ' + esc(h.cost) + '</div>' : '') +
@@ -334,7 +303,7 @@
     }).join("") || '<div class="card" style="text-align:center;color:var(--ink-3);padding:30px;grid-column:1/-1">조건에 맞는 주택이 없어요.</div>';
     var rest = list.length - shown.length;
     document.getElementById("sh-list").classList.toggle("sc-fade", rest > 0);
-    document.getElementById("sh-pager").innerHTML = rest > 0 ? '<button type="button" class="sc-more" data-more="1">🏫 나머지 ' + rest + '곳 더 보기 <span class="ar">▼</span></button>' : '';
+    document.getElementById("sh-pager").innerHTML = rest > 0 ? '<button type="button" class="sc-more" data-more="1">나머지 ' + rest + '곳 더 보기 <span class="ar">▼</span></button>' : '';
   }
   document.getElementById("sh-pager").addEventListener("click", function(e){
     if (e.target.closest("[data-more]")) { shAll = true; drawList(); }

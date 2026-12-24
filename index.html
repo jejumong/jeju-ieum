@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261224v4">
+<link rel="stylesheet" href="assets/style.css?v=20261224v5">
 </head>
 <body data-active="home">
 
@@ -25,8 +25,8 @@
   <!-- 2. 네 가지 길 -->
   <div class="n4-road">
     <section>
-      <a class="n4-pic" href="#today" aria-label="오늘"><svg viewBox="0 26 300 170" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M0 150 C40 150 60 145 86 122 C104 106 116 99 131 106 C143 112 160 112 172 106 C188 99 204 116 220 130 C234 143 246 150 270 150 H301"/></svg><img src="assets/v4/tang.webp" width="360" height="362" alt="" style="left:43.6%;top:13.7%;width:13.5%"></a>
-      <h2><a href="#today">오늘</a></h2>
+      <a class="n4-pic" href="today.html" aria-label="오늘"><svg viewBox="0 26 300 170" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M0 150 C40 150 60 145 86 122 C104 106 116 99 131 106 C143 112 160 112 172 106 C188 99 204 116 220 130 C234 143 246 150 270 150 H301"/></svg><img src="assets/v4/tang.webp" width="360" height="362" alt="" style="left:43.6%;top:13.7%;width:13.5%"></a>
+      <h2><a href="today.html">오늘</a></h2>
       <a href="jangnal.html">오일장</a>
       <a href="festivals.html">축제</a>
       <a href="guide/waste.html">버리는 날</a>
@@ -60,7 +60,7 @@
   <div class="n4-w">
     <div id="home-notice"></div>
     <div class="n4-tiles">
-      <!-- 3. 오늘의 제주 (관리자 콘솔의 오늘 사진·한 줄이 있으면 함께) -->
+      <!-- 3. 오늘의 제주 -->
       <section class="n4-tile wide n4-today" id="today" aria-label="오늘의 제주"><div id="tdCard" class="td-body"><h2>오늘의 제주</h2></div></section>
       <!-- 4. 집 -->
       <section class="n4-tile wide n4-house">
@@ -86,19 +86,19 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261224v4"></script>
-<script src="assets/db.js?v=20261224v4"></script>
-<script src="assets/notify.js?v=20261224v4"></script>
-<script src="assets/seed-trade.js?v=20261224v4"></script>
-<script src="assets/seed-extra.js?v=20261224v4"></script>
-<script src="assets/festivals-data.js?v=20261224v4"></script>
-<script src="assets/seed-new.js?v=20261224v4"></script>
-<script src="assets/seed-comments.js?v=20261224v4"></script>
-<script src="assets/admin-data.js?v=20261224v4"></script>
-<script src="assets/guide-data.js?v=20261224v4"></script>
-<script src="assets/programs-data.js?v=20261224v4"></script>
-<script src="assets/school-housing-data.js?v=20261224v4"></script>
-<script src="assets/jangnal-data.js?v=20261224v4"></script>
+<script src="assets/common.js?v=20261224v5"></script>
+<script src="assets/db.js?v=20261224v5"></script>
+<script src="assets/notify.js?v=20261224v5"></script>
+<script src="assets/seed-trade.js?v=20261224v5"></script>
+<script src="assets/seed-extra.js?v=20261224v5"></script>
+<script src="assets/festivals-data.js?v=20261224v5"></script>
+<script src="assets/seed-new.js?v=20261224v5"></script>
+<script src="assets/seed-comments.js?v=20261224v5"></script>
+<script src="assets/admin-data.js?v=20261224v5"></script>
+<script src="assets/guide-data.js?v=20261224v5"></script>
+<script src="assets/programs-data.js?v=20261224v5"></script>
+<script src="assets/school-housing-data.js?v=20261224v5"></script>
+<script src="assets/jangnal-data.js?v=20261224v5"></script>
 <script>
 (function(){ var n = noticesFor(null)[0]; if (n) document.getElementById("home-notice").innerHTML = noticeStripHtml(n); })();
 
@@ -150,30 +150,21 @@
     var d = Math.round((new Date(+plan.ym.slice(0, 4), +plan.ym.slice(5, 7) - 1, 1) - T) / 864e5), tot = 0, got = 0;
     ["house", "school", "work", "car", "move"].forEach(function(k){ var v = (plan.ck || {})[k] || ""; if (v === "na") return; tot++; got += v === "done" ? 1 : v === "doing" ? .5 : 0; });
     return '<a class="td-plan" href="plan.html">📋 내 이주 계획 ' + (d > 0 ? "D-" + d : "D-DAY") + ' · 준비 ' + (tot ? Math.round(got / tot * 100) : 0) + '% <b>›</b></a>'; }
-  function render(t){
-    var has = t && t.d === key, img = has && t.img ? t.img : "assets/about-sea.jpg", place = has ? (t.place || "") : "";
-    var line = has && t.line ? "“" + t.line + "”" : (note.t ? (T.getMonth() + 1) + "월의 제주: " + note.t : "");
-    var tiles = [
-      ["🧺 오늘 열리는 장", open.length ? open.map(function(x){ return short(x.n); }).join("·") + " 오일장" : "오늘은 장이 없어요", openT.length ? "내일은 " + openT.map(function(x){ return short(x.n); }).join("·") : "", "jangnal.html"],
-      ["🎄 지금 열리는 축제", fest.length ? fest.length + "곳 진행 중" : "진행 중인 축제 없음", fest[0] ? fest[0].title.split(" — ")[0].replace(/^\d{4} /, "") + (fest.length > 1 ? " 외" : "") : "", "festivals.html"],
-      ["📢 모집 중인 지원", progOpen.length ? progOpen.length + "개 신청 가능" : "지원 프로그램 보기", progOpen[0] ? progOpen[0].name : "체류·정착 지원 공고", "stay.html#programs-top"],
-      ["🗑 오늘 버리는 날", trash + " (" + W[wd] + "요일)", "캔·병·음식물은 매일", "guide/waste.html"]];
-    var tile = function(x){ return '<a class="td-tile" href="' + x[3] + '"><b>' + x[0] + '</b><p>' + esc(x[1]) + '</p>' + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</a>'; };
+  function render(){
     var date = (T.getMonth() + 1) + "월 " + T.getDate() + "일(" + W[wd] + ")";
-    var photo = '<div class="td-photo" style="background-image:url(\'' + img.replace(/'/g, "%27") + '\')">' + (place ? '<span>📍 ' + esc(place) + '</span>' : '') + '</div>';
     /* 첫 화면 '오늘의 제주' 상자 */
     var four = [
       ["오일장", open.length ? open.map(function(x){ return short(x.n); }).join(", ") : "오늘은 쉬어요", openT.length ? "내일은 " + openT.map(function(x){ return short(x.n); }).join(", ") : "내일은 장이 없어요", "jangnal.html"],
       ["버리는 날", trash, "캔·병·음식물은 매일", "guide/waste.html"],
       ["축제", fest.length ? fest.length + "곳 진행 중" : "지금은 없어요", fest[0] ? fest[0].title.split(" — ")[0].replace(/^\d{4} /, "") + (fest.length > 1 ? " 외" : "") : "축제 달력 보기", "festivals.html"],
       ["바다", "물때 시간표", "만조와 간조 보기", "tool.html?t=tide"]];
+    var fourHtml = function(x){ return '<a href="' + x[3] + '"><b>' + x[0] + '</b><strong>' + esc(x[1]) + '</strong><small>' + esc(x[2]) + '</small></a>'; };
     $("tdCard").innerHTML = '<div class="n4-hd"><h2>오늘의 제주</h2><span>' + (T.getMonth() + 1) + "월 " + T.getDate() + "일 " + W[wd] + '요일</span></div>' +
-      (has && (t.img || t.line) ? '<div class="n4-line">' + (t.img ? photo : '') + (t.line ? '<p>' + esc(line) + '</p>' : '') + '</div>' : '') +
-      '<div class="n4-four">' + four.map(function(x){ return '<a href="' + x[3] + '"><b>' + x[0] + '</b><strong>' + esc(x[1]) + '</strong><small>' + esc(x[2]) + '</small></a>'; }).join("") + '</div>' +
-      '<div class="n4-more"><a href="quiz.html">오늘의 퀴즈 풀기' + (streak ? '<b>연속 방문 ' + streak + '일째</b>' : '') + '</a><a href="tool.html?t=cal">열두 달 달력</a><a href="rain.html">비구름·태풍 지도</a></div>' + planLine();
+      '<div class="n4-four">' + four.map(fourHtml).join("") + '</div>' +
+      '<div class="n4-more"><a href="quiz.html">오늘의 퀴즈 풀기' + (streak ? '<b>연속 방문 ' + streak + '일째</b>' : '') + '</a><a href="today.html">오늘 정보 모두 보기</a></div>' + planLine();
     /* 휴대폰: 처음 들어올 때 아래에서 올라오는 창 */
-    var pop = '<div class="td-dim" id="tdDim"></div><div class="td-sheet" id="tdSheet" role="dialog" aria-label="오늘의 제주"><div class="td-grab"></div>' + photo +
-      '<h2>오늘의 제주 · ' + date + '</h2>' + (line ? '<p class="td-line">' + esc(line) + '</p>' : '') + '<div class="td-tiles">' + tiles.slice(0, 2).map(tile).join("") + '</div>' +
+    var pop = '<div class="td-dim" id="tdDim"></div><div class="td-sheet" id="tdSheet" role="dialog" aria-label="오늘의 제주"><div class="td-grab"></div>' +
+      '<h2>오늘의 제주 · ' + date + '</h2>' + '<div class="n4-four">' + four.map(fourHtml).join("") + '</div>' +
       '<a class="td-streak" href="quiz.html"><span>' + (streak ? '🔥 연속 방문 <b>' + streak + '일째</b>' : '🧩 오늘의 제주살이 퀴즈') + '</span><span>' + (streak ? '오늘의 퀴즈 풀기 ›' : '풀러 가기 ›') + '</span></a>' + planLine() +
       '<div class="td-btns"><button type="button" id="tdHide">오늘은 그만 보기</button><button type="button" class="k" id="tdClose">닫기</button></div></div>';
     function bind(){ var close = function(){ var a = $("tdSheet"), b = $("tdDim"); if (a) a.remove(); if (b) b.remove(); document.body.style.overflow = "";
@@ -186,28 +177,13 @@
     function openPop(){ if ($("tdSheet")) return;
       if (document.getElementById("ji-a2hs")) { window.__a2Closed = function(){ window.__a2Closed = null; setTimeout(openPop, 600); }; return; }   // 안내 창이 먼저 떠 있으면 닫은 뒤에
       document.body.insertAdjacentHTML("beforeend", render.pop); document.body.style.overflow = "hidden"; bind(); }
-    /* 창이 열려 있는 동안 오늘 사진이 늦게 도착하면: 창을 닫지 않고 안의 내용만 바꿈 */
-    if ($("tdSheet")) { var tmp = document.createElement("div"); tmp.innerHTML = pop; $("tdSheet").innerHTML = tmp.querySelector("#tdSheet").innerHTML; bind(); }
-    /* PC: 카드 사진을 누르면 크게 보기 — 사진이나 바깥 아무 곳을 누르거나 Esc 로 닫힘 */
-    var cp = document.querySelector("#tdCard .td-photo");
-    if (cp) { cp.style.cursor = "zoom-in"; cp.title = "크게 보기"; cp.onclick = function(){
-      if ($("tdZoom")) return;
-      document.body.insertAdjacentHTML("beforeend", '<div class="td-zoom" id="tdZoom" role="dialog" aria-label="오늘의 제주 사진"><img src="' + esc(img) + '" alt="오늘의 제주 사진">' + (place ? '<span>📍 ' + esc(place) + '</span>' : '') + '</div>');
-      var z = $("tdZoom"), shut = function(){ z.classList.remove("on"); document.removeEventListener("keydown", key2); setTimeout(function(){ z.remove(); }, 200); };
-      var key2 = function(e){ if (e.key === "Escape") shut(); };
-      z.onclick = shut; document.addEventListener("keydown", key2);
-      requestAnimationFrame(function(){ z.classList.add("on"); }); }; }
     var seen = null; try { seen = sessionStorage.getItem("ji_td_seen"); } catch (e) {}
     if (!render.started && mobile() && ls("ji_td_hide") !== key && seen !== key) { window.__tdWillOpen = true; setTimeout(openPop, 500); }
     render.started = true;
   }
-  render(null);
-  if (window.JIDB && JIDB.enabled) JIDB.call("today").then(function(t){ if (t && t.d === key) render(t); }, function(){});
+  render();
   if (currentUser() && window.JIDB && JIDB.enabled && !plan) JIDB.call("plan_get", {}).then(function(r){ if (r) { plan = r; ls("ji_plan", JSON.stringify(r)); var b = document.querySelector(".td-body"); if (b && !b.querySelector(".td-plan")) b.insertAdjacentHTML("beforeend", planLine()); } }, function(){});
 })();
-/* 위쪽 메뉴 '오늘'로 들어오면 오늘의 제주 상자로 바로 이동 */
-function goToday(){ if (location.hash === "#today") document.getElementById("today").scrollIntoView({ behavior: "instant", block: "start" }); }
-goToday(); window.addEventListener("load", goToday);
 window.onJIData = function(){ if (document.getElementById("tdSheet")) { window._tdReload = true; return; } location.reload(); };   // 새 글이 생기면 한 번 새로 그림 (오늘의 제주 창이 열려 있으면 닫은 뒤에)   // 새 글이 생기면 한 번 새로 그림
 </script>
 </body>
