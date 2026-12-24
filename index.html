@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261224v9">
+<link rel="stylesheet" href="assets/style.css?v=20261224v10">
 </head>
 <body data-active="home">
 
@@ -85,19 +85,20 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261224v9"></script>
-<script src="assets/db.js?v=20261224v9"></script>
-<script src="assets/notify.js?v=20261224v9"></script>
-<script src="assets/seed-trade.js?v=20261224v9"></script>
-<script src="assets/seed-extra.js?v=20261224v9"></script>
-<script src="assets/festivals-data.js?v=20261224v9"></script>
-<script src="assets/seed-new.js?v=20261224v9"></script>
-<script src="assets/seed-comments.js?v=20261224v9"></script>
-<script src="assets/admin-data.js?v=20261224v9"></script>
-<script src="assets/guide-data.js?v=20261224v9"></script>
-<script src="assets/programs-data.js?v=20261224v9"></script>
-<script src="assets/school-housing-data.js?v=20261224v9"></script>
-<script src="assets/jangnal-data.js?v=20261224v9"></script>
+<script src="assets/common.js?v=20261224v10"></script>
+<script src="assets/db.js?v=20261224v10"></script>
+<script src="assets/notify.js?v=20261224v10"></script>
+<script src="assets/seed-trade.js?v=20261224v10"></script>
+<script src="assets/seed-extra.js?v=20261224v10"></script>
+<script src="assets/festivals-data.js?v=20261224v10"></script>
+<script src="assets/seed-new.js?v=20261224v10"></script>
+<script src="assets/seed-comments.js?v=20261224v10"></script>
+<script src="assets/admin-data.js?v=20261224v10"></script>
+<script src="assets/quiz-data.js?v=20261224v10"></script>
+<script src="assets/guide-data.js?v=20261224v10"></script>
+<script src="assets/programs-data.js?v=20261224v10"></script>
+<script src="assets/school-housing-data.js?v=20261224v10"></script>
+<script src="assets/jangnal-data.js?v=20261224v10"></script>
 <script>
 (function(){ var n = noticesFor(null)[0]; if (n) document.getElementById("home-notice").innerHTML = noticeStripHtml(n); })();
 
@@ -158,13 +159,17 @@
       ["축제", fest.length ? fest.length + "곳 진행 중" : "지금은 없어요", fest[0] ? fest[0].title.split(" — ")[0].replace(/^\d{4} /, "") + (fest.length > 1 ? " 외" : "") : "축제 달력 보기", "festivals.html"],
       ["바다", "물때 시간표", "만조와 간조 보기", "tool.html?t=tide"]];
     var fourHtml = function(x){ return '<a href="' + x[3] + '"><b>' + x[0] + '</b><strong>' + esc(x[1]) + '</strong><small>' + esc(x[2]) + '</small></a>'; };
+    /* 오늘의 퀴즈 띠: 오늘 문제를 그대로 보여 주고 바로 풀러 가게. 이미 풀었으면 결과 보기 */
+    var qz = typeof quizFor === "function" ? quizFor(key) : null, solved = false;
+    try { solved = (JSON.parse(ls("ji_quiz_mine") || "{}") || {})[key] != null; } catch (e) {}
+    var quizHtml = '<a class="n4-quiz" href="quiz.html"><span class="qm" aria-hidden="true">Q</span><span class="qt"><b>오늘의 퀴즈' + (streak > 1 ? '<i>연속 방문 ' + streak + '일째</i>' : '') + '</b><strong>' + esc(qz ? qz.q : "하루 한 문제, 제주살이 상식 퀴즈") + '</strong></span><span class="qb">' + (solved ? "결과 보기" : "퀴즈 풀기") + ' <i aria-hidden="true">→</i></span></a>';
     $("tdCard").innerHTML = '<div class="n4-hd"><h2>오늘의 제주</h2><span>' + (T.getMonth() + 1) + "월 " + T.getDate() + "일 " + W[wd] + '요일</span></div>' +
       '<div class="n4-four">' + four.map(fourHtml).join("") + '</div>' +
-      '<div class="n4-more"><a href="quiz.html">오늘의 퀴즈 풀기' + (streak ? '<b>연속 방문 ' + streak + '일째</b>' : '') + '</a><a href="today.html">오늘 정보 모두 보기</a></div>' + planLine();
+      quizHtml + '<div class="n4-more"><a href="today.html">오늘 정보 모두 보기</a></div>' + planLine();
     /* 휴대폰: 처음 들어올 때 아래에서 올라오는 창 */
     var pop = '<div class="td-dim" id="tdDim"></div><div class="td-sheet" id="tdSheet" role="dialog" aria-label="오늘의 제주"><div class="td-grab"></div>' +
       '<h2>오늘의 제주 · ' + date + '</h2>' + '<div class="n4-four">' + four.map(fourHtml).join("") + '</div>' +
-      '<a class="td-streak" href="quiz.html"><span>' + (streak ? '🔥 연속 방문 <b>' + streak + '일째</b>' : '🧩 오늘의 제주살이 퀴즈') + '</span><span>' + (streak ? '오늘의 퀴즈 풀기 ›' : '풀러 가기 ›') + '</span></a>' + planLine() +
+      quizHtml + planLine() +
       '<div class="td-btns"><button type="button" id="tdHide">오늘은 그만 보기</button><button type="button" class="k" id="tdClose">닫기</button></div></div>';
     function bind(){ var close = function(){ var a = $("tdSheet"), b = $("tdDim"); if (a) a.remove(); if (b) b.remove(); document.body.style.overflow = "";
         try { sessionStorage.setItem("ji_td_seen", key); } catch (e) {}   // 닫았을 때만 '이번 방문에 봤음' — 열리자마자 새로고침돼도 다시 뜨게
