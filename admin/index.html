@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../assets/icons/favicon.png?v=2">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/style.css?v=20261224v8">
+<link rel="stylesheet" href="../assets/style.css?v=20261224v9">
 <style>
 body{background:#f8f3e9;margin:0}
 .adm{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
@@ -644,6 +644,11 @@ table.adm-t tr:hover td{background:#fdfaf4}
   .main h1{font-size:26px}.panel{padding:18px 16px;border-radius:20px}.stat{padding:16px 18px}.stat .v{font-size:24px}
 }
 .set-tabs button{border-radius:999px}
+.h1-row{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.rf{display:flex;align-items:center;gap:10px}.rf small{font-size:13px;color:var(--ink-3)}
+.rf .mb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 18px;font-size:14.5px;border-color:var(--ink);color:var(--ink)}
+.rf .mb i{font-style:normal;font-size:17px;line-height:1}.rf .mb.ing i{animation:rfs .8s linear infinite}.rf .mb:disabled{opacity:.6}
+@keyframes rfs{to{transform:rotate(360deg)}}
 .tbl-wrap{overflow-x:auto}
 .adm-t .acts .mb{padding:5px 10px}
 </style>
@@ -661,19 +666,19 @@ document.addEventListener("touchmove", function(e){ if (e.touches && e.touches.l
 (function(){ var last = 0; document.addEventListener("touchend", function(e){ var n = Date.now(); if (n - last < 300 && !e.target.closest("input,textarea,select,button,a")) e.preventDefault(); last = n; }, { passive: false }); })();
 </script>
 <script>window.JI_AUTH_NS = "admin";   // 관리자 로그인은 사이트와 따로</script>
-<script src="../assets/common.js?v=20261224v8"></script>
-<script src="../assets/db.js?v=20261224v8"></script>
-<script src="../assets/notify.js?v=20261224v8"></script>
-<script src="../assets/seed-trade.js?v=20261224v8"></script>
-<script src="../assets/seed-extra.js?v=20261224v8"></script>
-<script src="../assets/festivals-data.js?v=20261224v8"></script>
-<script src="../assets/seed-new.js?v=20261224v8"></script>
-<script src="../assets/seed-comments.js?v=20261224v8"></script>
-<script src="../assets/photos.js?v=20261224v8"></script>
-<script src="../assets/admin-data.js?v=20261224v8"></script>
-<script src="../assets/kmap.js?v=20261224v8"></script>
-<script src="../assets/quiz-data.js?v=20261224v8"></script>
-<script src="../assets/op-posts.js?v=20261224c"></script>
+<script src="../assets/common.js?v=20261224v9"></script>
+<script src="../assets/db.js?v=20261224v9"></script>
+<script src="../assets/notify.js?v=20261224v9"></script>
+<script src="../assets/seed-trade.js?v=20261224v9"></script>
+<script src="../assets/seed-extra.js?v=20261224v9"></script>
+<script src="../assets/festivals-data.js?v=20261224v9"></script>
+<script src="../assets/seed-new.js?v=20261224v9"></script>
+<script src="../assets/seed-comments.js?v=20261224v9"></script>
+<script src="../assets/photos.js?v=20261224v9"></script>
+<script src="../assets/admin-data.js?v=20261224v9"></script>
+<script src="../assets/kmap.js?v=20261224v9"></script>
+<script src="../assets/quiz-data.js?v=20261224v9"></script>
+<script src="../assets/op-posts.js?v=20261224d"></script>
 <script>
 /* ─────────────────────────────────────────────
    제주이음 관리자 콘솔
@@ -917,7 +922,7 @@ function boardOptions(sel, withAll){
     ALL_BOARDS.map(function(b){ return '<option' + (sel===b?' selected':'') + '>' + b + '</option>'; }).join("");
 }
 function drawPosts(){
-  M().innerHTML = '<h1>게시글 관리</h1><p class="sub">모든 게시판의 글을 열람하고 수정·삭제할 수 있습니다.' + (isBoss() ? ' 조회수·좋아요 칸은 숫자를 바꾸고 Enter를 누르면 바로 저장됩니다. 칸 위에 마우스를 올리고 휠을 돌려도 1씩(Shift를 누르면 10씩) 바뀌고, 멈추면 저장돼요.' : '') + '</p>' +
+  M().innerHTML = '<div class="h1-row"><h1>게시글 관리</h1><span class="rf"><small id="rf-at" role="status"></small><button class="mb" id="rf-btn" type="button"><i aria-hidden="true">↻</i> 새로고침</button></span></div><p class="sub">모든 게시판의 글을 열람하고 수정·삭제할 수 있습니다.' + (isBoss() ? ' 조회수·좋아요 칸은 숫자를 바꾸고 Enter를 누르면 바로 저장됩니다. 칸 위에 마우스를 올리고 휠을 돌려도 1씩(Shift를 누르면 10씩) 바뀌고, 멈추면 저장돼요.' : '') + '</p>' +
     '<div class="panel"><div class="toolbar">' +
       '<select id="f-board">' + boardOptions(postBoard, true) + '</select>' +
       '<input type="search" id="f-q" placeholder="제목·작성자·내용 검색" value="' + esc(postQ) + '">' +
@@ -926,7 +931,19 @@ function drawPosts(){
   document.getElementById("f-board").value = postBoard;
   document.getElementById("f-board").onchange = function(){ postBoard = this.value; postPage = 1; drawPostTable(); };
   document.getElementById("f-q").oninput = function(){ postQ = this.value.trim(); postPage = 1; drawPostTable(); };
+  document.getElementById("rf-btn").onclick = refreshPosts;
   drawPostTable();
+}
+/* 새로고침 버튼: 고른 게시판·검색어·쪽은 그대로 두고 글 목록만 서버에서 다시 받음 */
+function refreshPosts(){
+  var b = document.getElementById("rf-btn"), at = document.getElementById("rf-at"); if (!b || b.disabled) return;
+  b.disabled = true; b.classList.add("ing"); at.textContent = "불러오는 중…";
+  JIDB.syncFeed(true).then(function(){
+    if (document.getElementById("post-table")) drawPostTable();
+    var d = new Date(), p = function(n){ return ("0" + n).slice(-2); };
+    at.textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()) + " 기준";
+  }, function(){ at.textContent = "불러오지 못했어요. 잠시 뒤 다시 눌러 주세요."; })
+    .then(function(){ b.disabled = false; b.classList.remove("ing"); });
 }
 function drawPostTable(){
   var list = filteredPosts();

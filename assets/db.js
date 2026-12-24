@@ -79,7 +79,7 @@ var JIDB = (function () {
     list.unshift(p); JI.set("dbposts", list);
   }
   function cacheDrop(id) { JI.set("dbposts", JI.get("dbposts", []).filter(function (x) { return x.id !== id; })); }
-  function syncFeed() {
+  function syncFeed(strict) {   // strict = 실패하면 알려 줌 (관리자 콘솔 새로고침 버튼)
     return call("feed").then(function (r) {
       var posts = r.posts.map(toPost), counts = r.counts || {}, site = r.site || {};
       var ov = site.admin_ov || {}, ns = site.notices || [];
@@ -92,7 +92,7 @@ var JIDB = (function () {
       // 바뀌었으면 목록을 다시 그림 (페이지가 window.onJIData 를 정해 두었을 때)
       try { if (typeof window.onJIData === "function") window.onJIData(); } catch (e) { console.warn(e); }
       return true;
-    }).catch(function (e) { console.warn("[JIDB feed]", e.message); return false; });
+    }).catch(function (e) { console.warn("[JIDB feed]", e.message); if (strict === true) throw e; return false; });
   }
 
   /* ── 회원 ── */
