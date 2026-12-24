@@ -3044,3 +3044,6 @@ body[data-active="community"] .filter-bar .chip-btn.on{background:var(--ink);col
   .n4-quiz .qb{width:100%;min-height:48px;font-size:16.5px}
 }
 @media (prefers-reduced-motion:reduce){.n4-quiz,.n4-quiz .qb i{transition:none}}
+/* 이웃 묶음 탭: 조금 더 크게 */
+nav.subnav.few a{padding:12px 18px;font-size:16px}
+@media (max-width:680px){nav.subnav.few a{padding:11px 2px;font-size:13.8px}}
