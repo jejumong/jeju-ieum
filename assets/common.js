@@ -340,8 +340,22 @@ function splitRelated(c) {
 function richImg(t) {
   var m = String(t).match(/^!\[([^\]\n]{1,120})\]\(https:\/\/jejuieum\.com\/(assets\/op\/[a-z0-9-]+\.webp)\)$/); if (!m) return "";
   var d = document.createElement("div"); d.textContent = m[1]; var c = d.innerHTML.replace(/"/g, "&quot;");
-  return '<span class="op-fig"><a href="/' + m[2] + '" target="_blank" rel="noopener"><img src="/' + m[2] + '" alt="' + c + '" loading="lazy"></a><span>' + c + '</span></span>';
+  return '<span class="op-fig"><a href="/' + m[2] + '" aria-label="사진 크게 보기"><img src="/' + m[2] + '" alt="' + c + '" loading="lazy"></a><span>' + c + '</span></span>';
 }
+/* 본문 그림 누르면 화면 가득 크게, 다시 누르면(또는 바깥·Esc) 닫힘. 첨부 사진 확대 창(view.html pvZoom)과 같은 모양. 새 창으로 열지 않음 */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest(".op-fig a"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  var box = a.closest(".pv-content, .art-body") || document, L = [].slice.call(box.querySelectorAll(".op-fig a")), i = L.indexOf(a), lb = document.createElement("div");
+  lb.className = "pv-lb on" + (L.length > 1 ? " many" : ""); lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "사진 크게 보기");
+  lb.innerHTML = '<img alt=""><button type="button" class="pv-lb-x" aria-label="닫기">×</button><button type="button" class="pv-lb-nav l" aria-label="이전 사진">‹</button><button type="button" class="pv-lb-nav r" aria-label="다음 사진">›</button>' + (L.length > 1 ? '<span class="pv-lb-count"></span>' : '');
+  function paint(d) { i = (i + d + L.length) % L.length; var im = lb.querySelector("img"), n = lb.querySelector(".pv-lb-count"); im.src = L[i].href; im.alt = L[i].querySelector("img").alt; if (n) n.textContent = (i + 1) + " / " + L.length; }
+  function close() { lb.remove(); document.documentElement.classList.remove("pv-lb-open"); document.removeEventListener("keydown", key); a.focus({ preventScroll: true }); }
+  function key(ev) { if (ev.key === "Escape") close(); else if (L.length > 1 && ev.key === "ArrowLeft") paint(-1); else if (L.length > 1 && ev.key === "ArrowRight") paint(1); }
+  lb.addEventListener("click", function (ev) { var n = ev.target.closest(".pv-lb-nav"); if (n) paint(n.classList.contains("l") ? -1 : 1); else close(); });
+  document.addEventListener("keydown", key); paint(0);
+  document.body.appendChild(lb); document.documentElement.classList.add("pv-lb-open"); lb.querySelector(".pv-lb-x").focus({ preventScroll: true });
+});
 /* 표·막대그래프 (커뮤니티 글과 검색용 페이지가 같은 규칙) */
 function richKind(t) { return /^\|.*\|$/.test(t) ? "tbl" : (/^▮\s*\S/.test(t) ? "bar" : ""); }
 function richTable(rows, fmt) {

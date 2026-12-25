@@ -270,7 +270,7 @@ const opHeads = (c) => String(c || "").split("\n").filter((l) => /^■\s*/.test(
 // 표(| 줄)·막대그래프(▮ 줄)·작은 글씨(※ 줄) — 커뮤니티 글(common.js contentHtml)과 같은 규칙
 const richKind = (t) => (/^\|.*\|$/.test(t) ? "tbl" : /^▮\s*\S/.test(t) ? "bar" : /^※\s*\S/.test(t) ? "note" : IMG_RE.test(t) ? "img" : "");
 const IMG_RE = /^!\[([^\]\n]{1,120})\]\(https:\/\/jejuieum\.com\/(assets\/op\/[a-z0-9-]+\.webp)\)$/;   // 본문 그림 (common.js richImg 와 같은 규칙)
-const richImg = (t) => { const m = t.match(IMG_RE); return `<figure class="op-fig"><a href="/${m[2]}" target="_blank" rel="noopener"><img src="/${m[2]}" alt="${esc(m[1])}" loading="lazy"></a><figcaption>${esc(m[1])}</figcaption></figure>`; };
+const richImg = (t) => { const m = t.match(IMG_RE); return `<figure class="op-fig"><a href="/${m[2]}" aria-label="사진 크게 보기"><img src="/${m[2]}" alt="${esc(m[1])}" loading="lazy"></a><figcaption>${esc(m[1])}</figcaption></figure>`; };
 const richTable = (rows) => { const cells = rows.map((r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim())); const [head, ...body] = cells;
   return `<div class="tbl-scroll op-tbl"><table class="cmp${head.length <= 2 ? " two" : ""}"><thead><tr>${head.map((c) => `<th>${linkify(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, j) => (j ? `<td${c.length <= 9 ? ' class="nw"' : ""}>${linkify(c)}</td>` : `<th>${linkify(c)}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`; };
 const richBars = (rows) => { const it = rows.map((r) => { const a = r.replace(/^▮\s*/, "").split("|").map((c) => c.trim()); return { l: a[0], v: parseFloat(String(a[1] || "0").replace(/,/g, "")) || 0, s: a[2] || a[1] || "" }; });

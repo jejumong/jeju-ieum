@@ -3059,3 +3059,4 @@ body main.wrap .pv-rel{max-width:1000px!important;margin:72px auto 0!important;p
 /* 댓글 칸: 줄이 늘면 칸이 커지므로 스크롤 막대는 숨김 (아주 길 때 휠·방향키로 움직이는 것은 그대로) */
 .cmt-form textarea,.edit-box textarea{scrollbar-width:none;-ms-overflow-style:none}
 .cmt-form textarea::-webkit-scrollbar,.edit-box textarea::-webkit-scrollbar{display:none;width:0;height:0}
+.op-fig a{display:block;cursor:zoom-in}
