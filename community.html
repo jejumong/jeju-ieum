@@ -177,7 +177,7 @@ function render() {
           : p.head ? '<span class="chip ' + headCls(p.head) + '">' + esc(p.head) + '</span>'
           : !board ? '<span class="chip">' + esc(p.board) + '</span>' : '') + '</td>' +   // 말머리 없는 글은 칸을 비워 둠 (전체 보기에서만 게시판 이름)
         '<td class="title' + (IS_NOTICE ? (noticeOff(p) ? '' : ' ntc') : (isFresh(p) ? ' fresh' : '')) + '"><a href="view.html?id=' + p.id + '"><span class="tt">' + esc(p.title) + '</span>' +
-          (cmts.length ? '<span class="cmt">[' + cmts.length + ']</span>' : '') + photoMark(p) + (!IS_NOTICE && isFresh(p) ? '<span class="new-badge">새 글</span>' : '') + '</a></td>' +
+          photoMark(p) + (cmts.length ? '<span class="cmt">[' + cmts.length + ']</span>' : '') + (!IS_NOTICE && isFresh(p) ? '<span class="new-badge">새 글</span>' : '') + '</a></td>' +
         '<td class="hide-m">' + esc(p.author) + roleMark(p) + '</td>' +
         '<td>' + fmtDate(p.date) + '</td>' +
         '<td class="hide-m">' + viewsOf(p).toLocaleString() + '</td></tr>';
