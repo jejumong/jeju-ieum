@@ -23,7 +23,7 @@ function post_out($r) {
   return ['id' => $r['id'], 'board' => $r['board'], 'head' => $r['head'], 'title' => $r['title'], 'content' => $r['content'],
     'loc' => $r['loc'], 'meta' => $r['meta'], 'price' => $r['price'], 'extra' => $x ?: new stdClass(),
     'author' => $r['author'], 'author_nick' => $r['author_nick'], 'author_role' => $r['author_role'] ?? 'user', 'views' => (int)$r['views'],
-    'created_at' => iso($r['created_at']), 'updated_at' => iso($r['updated_at']), 'hidden' => !post_live($r)];
+    'created_at' => iso($r['created_at']), 'updated_at' => iso($r['updated_at']), 'hidden' => !post_live($r)] + (isset($r['pic']) ? ['pic' => $r['pic']] : []);
 }
 function likes_map() {
   $m = [];
@@ -498,7 +498,10 @@ case 'feed': {
   $rows = all("SELECT p.*, u.role author_role, u.seller_until author_until FROM ji_posts p LEFT JOIN ji_users u ON u.id = p.author ORDER BY p.created_at DESC LIMIT 600");
   $fv = me($R, false); $fmod = $fv && is_mod($fv);
   $rows = array_values(array_filter($rows, function ($r) use ($fv, $fmod) { return $fmod || ($fv && $r['author'] === $fv['id']) || post_live($r); }));   // 입점 기간이 끝난 판매 글은 본인·운영진에게만
-  foreach ($rows as &$r) if (mb_strlen($r['content']) > 400) $r['content'] = mb_substr($r['content'], 0, 400) . '…';   // 목록용: 앞부분만 (전문은 글 화면에서)
+  foreach ($rows as &$r) {
+    $r['pic'] = (bool)preg_match('~https?://[^\s<>"\']+\.(?:jpe?g|png|gif|webp|avif|heic)(?![a-z0-9])~i', $r['content']);   // 본문 어디든 사진 주소가 있는지 (목록의 사진 아이콘용, 자르기 전에 확인)
+    if (mb_strlen($r['content']) > 400) $r['content'] = mb_substr($r['content'], 0, 400) . '…';   // 목록용: 앞부분만 (전문은 글 화면에서)
+  }
   unset($r);
   $counts = [];
   foreach (all("SELECT post_id, COUNT(*) n FROM ji_comments WHERE deleted = 0 GROUP BY post_id") as $c) $counts[$c['post_id']] = (int)$c['n'];

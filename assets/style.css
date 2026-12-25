@@ -240,6 +240,11 @@ table.post tr.notice-row td.title,table.post tr.notice-row td.title b,table.post
 table.post tr.notice-row td.title a,table.post td.title.ntc a{color:inherit}
 .new-badge{display:inline-block;vertical-align:1px;margin-left:6px;font-size:10.5px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;background:var(--citrus-50);color:var(--citrus-700);box-shadow:inset 0 0 0 1px var(--citrus-100);white-space:nowrap;letter-spacing:0}
 table.post td.title a:hover{color:var(--sea)}
+/* 제목만 줄이고(…), 댓글 수·사진 아이콘·새 글 표시는 항상 보이게 */
+table.post td.title a{display:flex;align-items:center;gap:6px}
+table.post td.title .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table.post td.title .cmt,table.post td.title .new-badge,.ph-mark{flex:none;margin-left:0}
+.ph-mark{display:inline-flex;color:#e07a1f}.ph-mark svg{width:19px;height:19px}
 table.post tbody tr{transition:background .12s}
 table.post tbody tr:hover td{background:var(--bg-2)}
 table.post .cmt{display:inline-block;color:var(--citrus-700);background:var(--citrus-50);font-weight:800;font-size:11.5px;margin-left:6px;padding:1px 7px;border-radius:var(--r-pill);vertical-align:2px}
@@ -1783,7 +1788,8 @@ a.act-item:hover{border-color:var(--sea-200)}
   .pg:not(.open) .pg-more{display:block;width:100%;margin:2px 0 12px;padding:9px;border:1px dashed var(--line);border-radius:10px;background:#fafbfc;color:var(--ink-3);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
   /* 커뮤니티 글 제목은 두 줄까지 */
   table.post td.title{white-space:normal}
-  table.post td.title a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;font-size:14.5px}
+  table.post td.title a{line-height:1.4;font-size:14.5px}
+  table.post td.title .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 }
 
 /* ── 쪽지 ── */

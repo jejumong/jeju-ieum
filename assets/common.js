@@ -602,6 +602,13 @@ function viewsOf(p) {
 function fmtDate(d) { return d ? d.slice(5).replace("-", ".") : ""; }
 /* 새 글: 올린 지 24시간이 안 된 글 (게시판 목록에서 제목을 진하게) */
 var FRESH_HOURS = 24;
+/* 글에 사진이 있는지: 첨부 사진, 또는 본문에 사진 파일로 바로 가는 주소 (서버가 본문 전체를 보고 pic 을 알려 줌) */
+function hasPhoto(p) {
+  return !!p && (!!(p.extra && Array.isArray(p.extra.photos) && p.extra.photos.length) || !!p.pic || /https?:\/\/[^\s<>"']+\.(?:jpe?g|png|gif|webp|avif|heic)(?![a-z0-9])/i.test(p.content || ""));
+}
+function photoMark(p) {
+  return hasPhoto(p) ? '<span class="ph-mark" role="img" aria-label="사진 있음" title="사진이 있는 글"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.6" cy="10" r="1.6"/><path d="M4 17.5l5-4.6 3.4 3 3.2-3.4 4.6 4.6"/></svg></span>' : "";
+}
 function isFresh(p) {
   var t = p && (p.ts || Date.parse((p.date || "") + "T" + (p.time || "00:00") + ":00"));
   if (!t || isNaN(t)) return false;
