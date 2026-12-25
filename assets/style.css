@@ -2579,7 +2579,7 @@ a.lk-card:hover{border-color:var(--sea);box-shadow:0 6px 16px rgba(20,60,100,.08
 .ob-t{height:14px;background:#fff;border-radius:99px;overflow:hidden;border:1px solid var(--line-2)}
 .ob-t i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),#5fa8e6);border-radius:99px}
 .ob-v{color:var(--ink-2);font-weight:700;white-space:nowrap;font-size:13.5px}
-.op-note,.art-body p.op-note{display:block;font-size:12.5px !important;line-height:1.6;color:var(--ink-3) !important;margin:-4px 0 12px}
+.op-note,.art-body p.op-note{display:block;font-size:15.5px !important;line-height:1.65;color:var(--ink-3) !important;margin:-4px 0 12px}
 @media(max-width:720px){.ob-row{grid-template-columns:minmax(56px,7.5em) 1fr auto;gap:8px;font-size:13px}.op-bars{padding:12px 12px}}
 
 /* 오일장별 페이지 (jang/) */
@@ -3060,3 +3060,4 @@ body main.wrap .pv-rel{max-width:1000px!important;margin:72px auto 0!important;p
 .cmt-form textarea,.edit-box textarea{scrollbar-width:none;-ms-overflow-style:none}
 .cmt-form textarea::-webkit-scrollbar,.edit-box textarea::-webkit-scrollbar{display:none;width:0;height:0}
 .op-fig a{display:block;cursor:zoom-in}
+@media (max-width:680px){.op-note,.art-body p.op-note{font-size:15px !important}}
