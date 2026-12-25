@@ -3056,3 +3056,6 @@ body main.wrap .pv-rel{max-width:1000px!important;margin:72px auto 0!important;p
   .pv-rel .rc{min-height:0;padding:16px 18px;gap:5px}.pv-rel .rc strong{font-size:16.5px}
 }
 @media (min-width:681px){.pv-rel .rg:has(.rc:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.pv-rel .rg:has(.rc:nth-child(4):last-child) .rc{min-height:110px}}
+/* 댓글 칸: 줄이 늘면 칸이 커지므로 스크롤 막대는 숨김 (아주 길 때 휠·방향키로 움직이는 것은 그대로) */
+.cmt-form textarea,.edit-box textarea{scrollbar-width:none;-ms-overflow-style:none}
+.cmt-form textarea::-webkit-scrollbar,.edit-box textarea::-webkit-scrollbar{display:none;width:0;height:0}
