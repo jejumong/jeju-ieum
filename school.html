@@ -18,7 +18,9 @@
 .sc2{padding-top:22px}
 .sc-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
 .sc-top h1{font-size:clamp(34px,4.3vw,54px);line-height:1.16;letter-spacing:-.05em;font-weight:800;color:var(--ink);margin:4px 0 14px}
-.sc-top p{font-size:17px;line-height:1.65;color:var(--ink-3);margin:0 0 20px}
+.sc-top .sc-kick{font-size:16px;font-weight:700;color:var(--citrus-700);margin:10px 0 6px}
+.sc-top h1{word-break:keep-all;text-wrap:balance}
+.sc-top p:not(.sc-kick){font-size:17px;line-height:1.65;color:var(--ink-3);margin:0 0 20px}
 .sc-top img{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
 .sc-btns{display:flex;gap:8px;flex-wrap:wrap}.sc-btns .btn{padding:12px 24px;font-size:16px}
 .sc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px}
@@ -85,7 +87,7 @@
 .sc-rel a small{display:block;color:var(--ink-4);font-weight:600;font-size:12px;margin-bottom:3px}
 @media (max-width:760px){
   .sc2{padding-top:14px}
-  .sc-top{grid-template-columns:minmax(0,1fr);gap:6px}.sc-top p{font-size:16px}.sc-top img{max-width:280px}
+  .sc-top{grid-template-columns:minmax(0,1fr);gap:6px}.sc-top p:not(.sc-kick){font-size:16px}.sc-top img{max-width:280px}
   .sc-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:22px}.sc-stats b{font-size:19px}
   .sc-mapbox{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 18px;border-radius:24px;margin-top:24px}.jmap .pin text{font-size:19px}
   .sc-nav{position:static;margin:14px -16px 0;padding:9px 16px}.sc-nav a{font-size:13px;padding:8px 13px}
@@ -100,7 +102,8 @@
 <main class="wrap sc2">
   <section class="sc-top">
     <div><div class="crumb"><a href="index.html">홈</a> › 학교 연계 집</div>
-      <h1>학교 가까이<br>살 집</h1>
+      <p class="sc-kick">학교 가까이 살 집</p>
+      <h1>제주 학교살리기 주택 20곳</h1>
       <p>작은학교를 지키려고 마을이 직접 지은 집입니다. 일반 부동산에는 거의 나오지 않아서, 주소와 입주 조건, 리사무소 연락처를 한곳에 모았어요.</p>
       <div class="sc-btns"><a class="btn primary" href="#school-stay"><span>주택 <span class="sc-nb"></span>곳 보기</span></a><a class="btn ghost" href="#sc-bell" id="sc-bell-go">빈자리 알림 받기</a></div></div>
     <img src="assets/v4/house.webp" width="860" height="567" alt="돌담과 귤나무가 있는 제주 초가 모형">
@@ -171,7 +174,7 @@
   function esc(t){ var d=document.createElement("div"); d.textContent=t==null?"":String(t); return d.innerHTML.replace(/"/g, "&quot;"); }
   function q(t){ return encodeURIComponent(t); }
   var TOT = schoolHouseTotals();
-  document.getElementById("sh-n1").textContent = SCHOOL_HOUSES.filter(function(h){ return h.status !== "plan"; }).length;
+  document.getElementById("sh-n1").textContent = SCHOOL_HOUSES.length;
   document.getElementById("sh-n2").textContent = YUHAK_SCHOOLS.length;
   document.getElementById("sh-checked").textContent = SCHOOL_HOUSES_CHECKED.replace(/-/g, ".");
   document.getElementById("sh-total").textContent = TOT.villages + "개 마을 약 " + TOT.units + "세대";
@@ -228,12 +231,12 @@
   function cnt(a){ return BUILT.filter(function(h){ return area(h) === a; }).length; }
   var EAST = ["구좌읍", "성산읍", "표선면", "조천읍", "남원읍"], WEST = ["애월읍", "한림읍", "한경면", "대정읍", "안덕면"];
   function sum(L){ return L.reduce(function(s, a){ return s + cnt(a); }, 0); }
-  document.querySelectorAll(".sc-nb").forEach(function(x){ x.textContent = BUILT.length; });
+  document.querySelectorAll(".sc-nb").forEach(function(x){ x.textContent = SCHOOL_HOUSES.length; });
   document.getElementById("sc-yu-n").textContent = YUHAK_SCHOOLS.length;
   var plan = SCHOOL_HOUSES.filter(function(h){ return h.status === "plan"; })[0];
   var planN = plan ? (String(plan.units).match(/(\d+)\s*세대/) || [])[1] : "";
   document.getElementById("sc-stats").innerHTML =
-    '<div><b>' + BUILT.length + '곳</b><span>지금 있는 학교 연계 주택</span></div>' +
+    '<div><b>' + SCHOOL_HOUSES.length + '곳</b><span>' + (SCHOOL_HOUSES.length > BUILT.length ? '지금 ' + BUILT.length + '곳 + 예정 ' + (SCHOOL_HOUSES.length - BUILT.length) + '곳' : '학교살리기 주택') + '</span></div>' +
     '<div><b>약 ' + TOT.units + '세대</b><span>공식 목록·보도 기준</span></div>' +
     '<div><b>동쪽 ' + sum(EAST) + ' · 서쪽 ' + sum(WEST) + '</b><span>구좌·성산·표선 / 애월·한림·한경·대정·안덕</span></div>' +
     (plan ? '<div><b>+' + (planN || "") + '세대</b><span>' + esc(((plan.note || "").match(/(20\d\d년)[^.,]*완공/) || ["", ""])[1] + " ") + '폐교 활용 공공임대 예정</span></div>' : '');
@@ -248,7 +251,7 @@
   }
   function drawMap(){
     document.getElementById("sc-map").innerHTML = jejuMap();
-    document.getElementById("sc-cur").innerHTML = fArea ? '지금: <b>' + fArea + ' ' + cnt(fArea) + '곳</b> · <a href="#" data-clear="1">전체 보기</a>' : '전체 <b>' + BUILT.length + '곳</b>';
+    document.getElementById("sc-cur").innerHTML = fArea ? '지금: <b>' + fArea + ' ' + cnt(fArea) + '곳</b> · <a href="#" data-clear="1">전체 보기</a>' : '지금 있는 집 <b>' + BUILT.length + '곳</b>';
   }
   function pickArea(a){
     fArea = fArea === a ? "" : a; shAll = !!fArea;
