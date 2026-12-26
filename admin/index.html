@@ -483,7 +483,7 @@ button.op-main:hover b{color:#0f5680;text-decoration:underline}
 .sr-land .no{width:24px;height:24px;border-radius:8px;background:#efe9dc;color:#4a5a70;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}.sr-land .no.top{background:#0f5680;color:#fff}
 .sr-land .nm{min-width:0}.sr-land .nm a{display:block;font-weight:800;color:#12212b;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sr-land .nm small{display:block;color:#8a97a8;font-size:12px}
 .sr-land .nm .sr-bar{margin-top:5px;height:6px}.sr-land .n{font-size:13px;color:#5b6b80;white-space:nowrap}.sr-land .n b{font-size:16px;color:#12212b}
-.sr-kwh{margin-top:20px}
+.sr-kwh{margin-top:20px}.sr-col h3,.sr-kwh{flex-wrap:wrap}.sr-seg{margin-left:4px}.sr-when{font-size:12.5px;font-weight:600;color:#6b7889}
 @media (max-width:760px){ .sr-grid{grid-template-columns:1fr} .sr-kpi b{font-size:21px} .tm-sec{padding:14px 12px 2px;margin-left:-4px;margin-right:-4px} }
 .hr-tip{position:absolute;z-index:5;pointer-events:none;background:#12212b;color:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;line-height:1.45;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .hr-tip b{display:block;font-size:14px}.hr-tip span{display:block}.hr-tip em{font-style:normal;font-weight:800;color:#7cc4ff}.hr-tip small{display:block;color:#94a3b8;font-size:11.5px}
@@ -2404,6 +2404,29 @@ if (SRV) {
     }
     tmLoad();
   };
+  /* '처음 들어온 페이지'와 '검색어'는 위 기간과 따로 최근 3일·7일로 볼 수 있음 (고른 것은 이 브라우저에 기억) */
+  var srSel = { land: "7", kw: "7" }, srData = {}, srBusy = {};
+  try { srSel = Object.assign(srSel, JSON.parse(localStorage.getItem("ji_adm_sr") || "{}")); } catch (e) {}
+  function srDays(n){ var a = new Date(), b = new Date(); b.setDate(b.getDate() - (n - 1)); return { from: ymd(b), to: ymd(a) }; }
+  function srNeed(n){   // 5분마다 새로 받음
+    var c = srData[n], r = srDays(+n);
+    if (srBusy[n] || (c && c.to === r.to && Date.now() - c.t < 300000)) return;
+    srBusy[n] = 1;
+    JIDB.call("admin_traffic_more", r).then(function(x){ srData[n] = { t: Date.now(), from: r.from, to: r.to, landing: x.landing || [], kws: x.kws || [] }; },
+      function(){ srData[n] = { t: Date.now(), from: r.from, to: r.to, err: 1, landing: [], kws: [] }; })
+      .then(function(){ srBusy[n] = 0; if (view === "traffic") paintTraffic(); });
+  }
+  window.srSet = function(w, v){ srSel[w] = v; try { localStorage.setItem("ji_adm_sr", JSON.stringify(srSel)); } catch (e) {} paintTraffic(); };
+  function srPick(w, m){   // 고른 기간의 자료 (받는 중이면 null)
+    var n = srSel[w]; if (n !== "3" && n !== "7") return { from: m.from, to: m.to, landing: m.landing || [], kws: m.kws || [] };
+    srNeed(n); return srData[n] || null;
+  }
+  function srSeg(w, d){
+    var f = function(x){ return x.slice(5).replace("-", "."); };
+    return '<span class="tf-seg sr-seg">' + [["b", "위 기간"], ["3", "3일"], ["7", "7일"]].map(function(x){ return '<button class="' + (srSel[w] === x[0] ? "on" : "") + '" aria-pressed="' + (srSel[w] === x[0]) + '" onclick="srSet(\'' + w + '\',\'' + x[0] + '\')">' + x[1] + '</button>'; }).join("") + '</span>' +
+      (d ? '<small class="sr-when">' + f(d.from) + (d.from !== d.to ? " ~ " + f(d.to) : "") + '</small>' : '');
+  }
+  function srNone(d, msg){ return '<div class="empty" style="padding:14px">' + (!d ? "불러오는 중이에요…" : d.err ? "불러오지 못했어요. 잠시 뒤 다시 눌러 주세요." : msg) + '</div>'; }
   function tmPanels(daysBox){
     var d30 = '<div class="panel"><h2>최근 30일 방문자 <small style="font-weight:600;color:var(--ink-4)">막대에 마우스를 올리면 그날 숫자가 보여요</small></h2>' + (daysBox || "") + '</div>';
     var m = TM; if (!m) return d30;
@@ -2460,20 +2483,20 @@ if (SRV) {
     /* 검색 유입: 검색 사이트 → 처음 들어온 페이지 → 검색어 순서로 한눈에 */
     var SEC = { "네이버": "#03c75a", "구글": "#4285f4", "다음": "#f5b400", "빙": "#00809d", "줌": "#3d7bf7", "ChatGPT": "#10a37f" };
     var sRows = m.search || [], sTot = sRows.reduce(function(a, x){ return a + (x.n || 0); }, 0), sMax = Math.max.apply(null, sRows.map(function(x){ return x.n; }).concat([1]));
-    var lRows = m.landing || [], lMax = Math.max.apply(null, lRows.map(function(x){ return x.n; }).concat([1]));
+    var lAll = m.landing || [], lD = srPick("land", m), kD = srPick("kw", m), lRows = lD ? lD.landing : [], kRows = kD ? kD.kws : [], lMax = Math.max.apply(null, lRows.map(function(x){ return x.n; }).concat([1]));
     var srBox = '<div class="panel sr-panel"><h2>🔍 검색으로 들어온 방문자</h2>' +
-      '<div class="sr-kpi"><div><b>' + tfNum(sTot) + '<small>명</small></b><span>검색으로 온 사람</span></div><div><b>' + pct(sTot, m.uv) + '<small>%</small></b><span>전체 방문자 ' + tfNum(m.uv) + '명 중</span></div><div><b>' + tfNum(lRows.length) + '<small>곳</small></b><span>검색으로 처음 들어온 페이지</span></div></div>' +
+      '<div class="sr-kpi"><div><b>' + tfNum(sTot) + '<small>명</small></b><span>검색으로 온 사람</span></div><div><b>' + pct(sTot, m.uv) + '<small>%</small></b><span>전체 방문자 ' + tfNum(m.uv) + '명 중</span></div><div><b>' + tfNum(lAll.length) + '<small>곳</small></b><span>검색으로 처음 들어온 페이지</span></div></div>' +
       '<div class="sr-grid"><div class="sr-col"><h3><span class="sr-no">1</span>어느 검색 사이트에서 왔나</h3>' +
         (sRows.length ? sRows.map(function(x){ var c = SEC[x.k] || "#94a3b8";
           return '<div class="sr-eng"><span class="sr-dot" style="background:' + c + '"></span><span class="sr-nm">' + esc(x.k) + '</span><span class="sr-bar"><i style="width:' + Math.round(x.n / sMax * 100) + '%;background:' + c + '"></i></span><span class="sr-n"><b>' + tfNum(x.n) + '</b>명 <small>' + pct(x.n, sTot) + '%</small></span></div>'; }).join("")
           : '<div class="empty" style="padding:14px">이 기간에는 검색으로 들어온 방문자가 없어요.</div>') + '</div>' +
-      '<div class="sr-col"><h3><span class="sr-no">2</span>검색으로 처음 들어온 페이지</h3>' +
+      '<div class="sr-col"><h3><span class="sr-no">2</span>검색으로 처음 들어온 페이지' + srSeg("land", lD) + '</h3>' +
         (lRows.length ? '<ol class="sr-land">' + lRows.slice(0, 10).map(function(x, i){
           var t = (x.title || "").trim(), pth = (x.path || "").replace(/^\//, "");
           return '<li><span class="no' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span><span class="nm"><a href="' + SITE + pth + '" target="_blank">' + esc(t || pth || "첫 화면") + '</a><small>' + esc(pth.replace(/\.html/, "") || "홈") + '</small><i class="sr-bar"><i style="width:' + Math.round(x.n / lMax * 100) + '%"></i></i></span><span class="n"><b>' + tfNum(x.n) + '</b>명</span></li>'; }).join("") + '</ol>'
-          : '<div class="empty" style="padding:14px">아직 기록이 없어요.</div>') + '</div></div>' +
-      '<h3 class="tm-h3 sr-kwh"><span class="sr-no">3</span>검색어</h3>' + (m.kws.length ? tfList(m.kws, "n", function(x){ return esc(x.k) + ' <small>' + esc(x.ref) + '</small>'; }, "명") :
-        '<div class="empty" style="padding:14px">아직 잡힌 검색어가 없어요. 구글은 검색어를 알려 주지 않고, 네이버도 일부만 알려 줘요.</div>') + '</div>';
+          : srNone(lD, "이 기간에는 기록이 없어요.")) + '</div></div>' +
+      '<h3 class="tm-h3 sr-kwh"><span class="sr-no">3</span>검색어' + srSeg("kw", kD) + '</h3>' + (kRows.length ? tfList(kRows, "n", function(x){ return esc(x.k) + ' <small>' + esc(x.ref) + '</small>'; }, "명") :
+        srNone(kD, "이 기간에 잡힌 검색어가 없어요. 구글은 검색어를 알려 주지 않고, 네이버도 일부만 알려 줘요.")) + '</div>';
     return d30 +
       '<div class="tm-bar"><b>아래 통계 기간</b>' + segP + '<span class="tm-range">' + range + '</span><button class="mb tm-dl" onclick="dlTraffic()">⬇ 엑셀로 받기</button></div>' +
       dayBox(m) +
