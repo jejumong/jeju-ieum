@@ -415,6 +415,12 @@ function notify($uid, $kind, $title, $body, $link, $pushTitle = null, $pushBody 
   if ($save) q("INSERT INTO ji_notifications (id, user_id, kind, title, body, link, created_at) VALUES (?,?,?,?,?,?,?)",
     [uuid(), $uid, $kind, mb_substr($title, 0, 200), mb_substr($body, 0, 500), $link, now()]);
   if (empty($CFG['onesignal_key']) || !function_exists('curl_init')) return;
+  // 운영진은 휴대폰 콘솔 앱에서도 로그인된 채로 열리게 콘솔 쪽 주소로 보냄 (PC·일반 브라우저에서는 admin/open.html 이 원래 글로 바로 넘겨 줌)
+  $path = ltrim($link, '/');
+  if (strpos($path, 'admin/') !== 0 && !preg_match('~^https?:~i', $path)) {
+    $r = one("SELECT role FROM ji_users WHERE id = ?", [$uid]);
+    if ($r && in_array($r['role'], ['admin', 'staff'], true)) $path = 'admin/open.html?p=' . rawurlencode($path);
+  }
   $h = $pushTitle ?? ('제주이음 · ' . $title); $m = $pushBody ?? $body;
   // 같은 기기에 사이트 앱·관리자 앱·브라우저가 따로 구독돼 있어도 기기마다 한 번만 오게: 기기별 최근 구독 하나로만 보냄
   $subs = array_values(array_unique(array_filter(array_map(function ($d) { return $d['sid'] ?? ''; }, (array)setting('ps:' . $uid, [])))));
@@ -423,7 +429,7 @@ function notify($uid, $kind, $title, $body, $link, $pushTitle = null, $pushBody 
   ] + ($subs ? ['include_subscription_ids' => $subs] : ['include_aliases' => ['external_id' => [$uid]]]) + [
     'web_push_topic' => substr(md5($uid . $title . $body), 0, 16),
     'headings' => ['en' => $h, 'ko' => $h], 'contents' => ['en' => $m, 'ko' => $m],
-    'url' => rtrim($CFG['site_url'], '/') . '/' . ltrim($link, '/'),
+    'url' => rtrim($CFG['site_url'], '/') . '/' . $path,
   ], JSON_UNESCAPED_UNICODE);
   $c = curl_init('https://api.onesignal.com/notifications');
   curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $payload, CURLOPT_RETURNTRANSFER => true,
