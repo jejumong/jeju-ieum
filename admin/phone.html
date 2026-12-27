@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>휴대폰 화면으로 보기 | 제주이음 관리자</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 아이폰 13 프로 화면 크기(390x844)로 제주이음을 보는 도구. 폭이 390인 틀 안에 실제 사이트를 엽니다. */
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;background:#fcf8f1;color:#13212c;min-height:100vh}
+.pg{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
+.ctl{background:#fff;border-right:1px solid #ece5d6;padding:26px 24px;display:flex;flex-direction:column;gap:24px;height:100vh;position:sticky;top:0;overflow:auto}
+h1{font-size:21px;margin:0 0 6px;letter-spacing:-.03em}
+h2{font-size:14px;margin:0 0 10px;letter-spacing:-.02em}
+p{margin:0;font-size:14px;line-height:1.6;color:#55636f}
+.row{display:flex;flex-wrap:wrap;gap:7px}
+button,.lk{font:inherit;font-size:14px;font-weight:650;color:#13212c;background:#fff;border:1px solid #d9d2c3;border-radius:99px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button:hover,.lk:hover{border-color:#13212c}
+button.on{background:#13212c;border-color:#13212c;color:#fff}
+button:focus-visible,.lk:focus-visible,input:focus-visible{outline:3px solid #f6b26b;outline-offset:2px}
+.go{display:flex;gap:7px}.go input{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 13px;border:1px solid #d9d2c3;border-radius:12px;background:#fff;color:inherit}
+#cal{display:none;margin-top:14px}#cal.show{display:block}
+#card{border:2px solid #e07a1f;border-radius:10px;background:#fff4e8;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:650;color:#8a4a0c;margin:12px 0;text-align:center;max-width:none}
+#cal input{width:100%;accent-color:#e07a1f}
+.stage{display:flex;align-items:center;justify-content:center;padding:24px;min-width:0;overflow:auto}
+#fit{position:relative;flex:none}
+#phone{position:absolute;left:0;top:0;width:418px;height:872px;padding:14px;background:#13212c;border-radius:58px;transform-origin:0 0;box-shadow:0 30px 70px -30px rgba(19,33,44,.45)}
+#scr{position:relative;width:390px;height:844px;border-radius:45px;overflow:hidden;background:#fcf8f1;display:flex;flex-direction:column}
+#st{flex:none;height:47px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0;font-size:16px;font-weight:700}
+#st i{display:block;width:24px;height:12px;border:1.5px solid #13212c;border-radius:4px;padding:1.5px}#st i::after{content:"";display:block;height:100%;width:75%;background:#13212c;border-radius:1.5px}
+iframe{flex:1;width:390px;min-height:0;border:0;display:block;background:#fcf8f1}
+#bar{flex:none;height:133px;background:#f4f1ea;border-top:1px solid #ddd6c8;padding:9px 16px 0}
+#bar .ad{height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+#bar .tb{display:flex;justify-content:space-between;padding:4px 6px 0}
+#bar .tb button{border:0;background:none;font-size:20px;padding:4px 14px;line-height:1.2}
+.app #bar{display:none}
+@media (max-width:900px){.pg{grid-template-columns:1fr}.ctl{height:auto;position:static;border-right:0;border-bottom:1px solid #ece5d6}}
+</style>
+</head>
+<body>
+<div class="pg">
+  <aside class="ctl">
+    <div><h1>휴대폰 화면으로 보기</h1><p>아이폰 13 프로와 같은 폭(390)으로 실제 사이트를 엽니다. 안에서 누르고 넘겨 볼 수 있어요.</p></div>
+    <div><h2>페이지</h2>
+      <div class="row" id="pages"></div>
+      <form class="go" id="go" style="margin-top:10px"><input id="addr" aria-label="제주이음 안의 주소" placeholder="예: school.html"><button>열기</button></form>
+    </div>
+    <div><h2>보는 방식</h2><div class="row" id="modes">
+      <button data-m="saf">사파리</button><button data-m="app">홈 화면 앱</button></div></div>
+    <div><h2>크기</h2><div class="row" id="sizes">
+      <button data-s="fit">화면에 맞게</button><button data-s="one">100%</button><button data-s="real">실물 크기</button></div>
+      <div id="cal"><p>신용카드를 모니터에 대고, 아래 상자의 가로 길이가 카드의 <b>짧은 쪽</b>과 같아지게 막대를 움직여 주세요. 한 번만 하시면 됩니다.</p>
+        <div id="card">카드 짧은 쪽 54mm</div><input id="mm" type="range" min="2.4" max="5" step="0.01" aria-label="카드 크기 맞추기"></div>
+    </div>
+    <div class="row"><button id="back">뒤로</button><button id="re">새로고침</button><a class="lk" id="out" target="_blank" rel="noopener">PC 화면으로 열기</a></div>
+    <p style="font-size:13px">글자 줄바꿈과 배치는 거의 같지만, 글꼴 굵기와 사파리만의 움직임은 조금 다를 수 있습니다. 마지막 확인은 휴대폰에서 해 주세요.</p>
+  </aside>
+  <main class="stage" id="stage"><div id="fit"><div id="phone"><div id="scr">
+    <div id="st" aria-hidden="true"><span id="clk">9:41</span><i></i></div>
+    <iframe id="f" title="제주이음 휴대폰 화면"></iframe>
+    <div id="bar"><div class="ad">jejuieum.com</div><div class="tb"><button id="b2" aria-label="뒤로">‹</button><button id="r2" aria-label="새로고침">↻</button></div></div>
+  </div></div></div></main>
+</div>
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, SITE = new URL("../", location.href), f = $("f");
+  var o = { m: "saf", s: "fit", mm: 3.78 };
+  try { o = Object.assign(o, JSON.parse(localStorage.getItem("ji_phone_view") || "{}")); } catch (e) {}
+  function save(){ try { localStorage.setItem("ji_phone_view", JSON.stringify(o)); } catch (e) {} }
+  var P = [["index.html","메인"],["community.html","커뮤니티"],["school.html","학교살리기 주택"],["today.html","오늘"],["tide/","물때"],["calendar/","달력"],["market.html","장터"]];
+  function open(p){   // 제주이음 안의 주소만 엶
+    var u; try { u = new URL(String(p).trim().replace(/^\/+/, ""), SITE); } catch (e) { return; }
+    if (u.origin !== SITE.origin || !/^https?:$/.test(u.protocol)) { alert("제주이음 안의 주소만 열 수 있어요."); return; }
+    f.src = u.href;
+  }
+  $("pages").innerHTML = P.map(function(x){ return '<button data-p="' + x[0] + '">' + x[1] + '</button>'; }).join("");
+  $("pages").onclick = function(e){ var b = e.target.closest("button"); if (b) open(b.dataset.p); };
+  $("go").onsubmit = function(e){ e.preventDefault(); if ($("addr").value.trim()) open($("addr").value); };
+  function back(){ try { f.contentWindow.history.back(); } catch (e) {} }
+  function re(){ try { f.contentWindow.location.reload(); } catch (e) { f.src = f.src; } }
+  $("back").onclick = $("b2").onclick = back; $("re").onclick = $("r2").onclick = re;
+  // 열린 페이지마다: PC 스크롤 막대를 숨겨 폭 390을 지키고, 물때·달력은 '끼워 넣은 모습'이 아니라 원래 모습으로
+  var last = "";
+  setInterval(function(){
+    try {
+      var d = f.contentDocument; if (!d || !d.documentElement || d.URL === "about:blank") return;
+      if (d.head && !d.getElementById("ji-ph")) {
+        var s = d.createElement("style"); s.id = "ji-ph";
+        s.textContent = "*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}"; d.head.appendChild(s);
+      }
+      if (d.documentElement.classList.contains("jjm-embed")) d.documentElement.classList.remove("jjm-embed");
+      if (d.URL !== last) {
+        last = d.URL; $("out").href = last;
+        if (document.activeElement !== $("addr")) $("addr").value = decodeURI(last.replace(SITE.href, "")) || "index.html";
+        [].forEach.call($("pages").children, function(b){ b.classList.toggle("on", new URL(b.dataset.p, SITE).pathname === new URL(last).pathname); });
+      }
+    } catch (e) {}
+  }, 120);
+  function draw(){
+    var st = $("stage"), k = 1, W = 418, H = 872;
+    if (o.s === "fit") k = Math.min(1, (window.innerHeight - 48) / H, (st.clientWidth - 48) / W);
+    if (o.s === "real") k = o.mm * 64.6 / 390;   // 화면 가로 실제 길이: 1170픽셀 / 460ppi = 약 64.6mm
+    k = Math.max(.3, k);
+    $("phone").style.transform = "scale(" + k + ")"; $("fit").style.width = W * k + "px"; $("fit").style.height = H * k + "px";
+    $("scr").className = o.m === "app" ? "app" : "";
+    $("cal").className = o.s === "real" ? "show" : ""; $("card").style.width = o.mm * 54 + "px"; $("card").style.height = "70px"; $("mm").value = o.mm;
+    [].forEach.call($("modes").children, function(b){ b.classList.toggle("on", b.dataset.m === o.m); });
+    [].forEach.call($("sizes").children, function(b){ b.classList.toggle("on", b.dataset.s === o.s); });
+  }
+  $("modes").onclick = function(e){ var b = e.target.closest("button"); if (b) { o.m = b.dataset.m; save(); draw(); } };
+  $("sizes").onclick = function(e){ var b = e.target.closest("button"); if (b) { o.s = b.dataset.s; save(); draw(); } };
+  $("mm").oninput = function(){ o.mm = +this.value; save(); draw(); };
+  function clk(){ var d = new Date(); $("clk").textContent = d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); } clk(); setInterval(clk, 10000);
+  addEventListener("resize", draw); draw();
+  open(new URLSearchParams(location.search).get("p") || "index.html");
+})();
+</script>
+</body>
+</html>

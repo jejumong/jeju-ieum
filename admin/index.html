@@ -24,6 +24,7 @@ body{background:#f8f3e9;margin:0}
 .side nav button.on{background:#0f5680;color:#fff}
 .side nav .cnt{margin-left:auto;background:#f28a2e;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px}
 .side .foot{margin-top:auto;display:grid;gap:6px}
+@media (max-width:900px){.side .foot .ph-lk{display:none}}
 .side .foot a,.side .foot button{color:#9fb0c2;font-size:13px;background:none;border:0;text-align:left;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px;border-radius:8px}
 .side .foot a:hover,.side .foot button:hover{background:#18283b;color:#fff}
 .main{padding:28px 32px 60px;min-width:0}
@@ -789,7 +790,7 @@ function boot(){
         return '<button data-v="' + m[0] + '" class="' + (view===m[0] || (m[0]==="alerts" && ["backup","account"].indexOf(view) > -1) ? "on" : "") + '" onclick="go(\'' + m[0] + '\')">' + m[1] +
           (m[0]==="sellers" && pending ? '<span class="cnt">' + pending + '</span>' : '') + (m[0]==="inquiries" && newIq() ? '<span class="cnt">' + newIq() + '</span>' : '') + (m[0]==="reports" && newRep() ? '<span class="cnt">' + newRep() + '</span>' : '') + (m[0]==="reacts" && newReact() ? '<span class="cnt">' + newReact() + '</span>' : '') + '</button>';
       }).join("") + '</nav>' +
-      '<div class="foot"><a href="' + SITE + 'index.html" target="_blank">사이트 열기 ↗</a><button onclick="logoutAdmin()">로그아웃</button></div>' +
+      '<div class="foot"><a href="' + SITE + 'index.html" target="_blank">사이트 열기 ↗</a><a class="ph-lk" href="phone.html" target="_blank">휴대폰 화면 보기 ↗</a><button onclick="logoutAdmin()">로그아웃</button></div>' +
     '</aside><main class="main" id="main"></main></div>';
   var nv = document.querySelector(".side nav");
   if (nv && nv.scrollWidth > nv.clientWidth) {
