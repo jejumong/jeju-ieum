@@ -80,7 +80,7 @@ var JINotify = (function () {
   /* 로그인한 회원이면 이 기기의 푸시를 회원 계정(external_id)과 연결 → 가입 신청 알림 등을 이 기기로 받음 */
   function linkAccount() {
     var u = (typeof currentUser === "function") ? currentUser() : null;
-    if (!u || !u.id || !pushSupported()) return Promise.resolve(false);
+    if (!u || !u.id || window.JI_IN_ADM || !pushSupported()) return Promise.resolve(false);   // 콘솔 안에서는 콘솔이 이미 연결함
     return loadPush().then(function (OneSignal) {
       if (!OneSignal) return false;
       try { OneSignal.login(u.id); } catch (e) {}
@@ -213,7 +213,7 @@ var JINotify = (function () {
   function snoozed(k) { var t = +ls(k) || 0; return Date.now() < t; }
   function snooze(k, days) { ls(k, String(Date.now() + days * 864e5)); }
   function autoPrompt() {
-    if (!cfg.onesignalAppId) return;
+    if (!cfg.onesignalAppId || window.JI_IN_ADM) return;
     if (document.getElementById("ji-a2hs")) { setTimeout(autoPrompt, 4000); return; }   // 홈 화면 안내 팝업이 떠 있으면 닫힌 뒤에
     if (/\/(login|signup)\.html$/.test(location.pathname)) return;
     var u = (typeof currentUser === "function") ? currentUser() : null;

@@ -145,7 +145,7 @@ html.jjm-embed .jjm-bar{display:none}
 html.jjm-embed,html.jjm-embed body{overflow:hidden!important;height:auto!important}
 html.jjm-embed .wrap{max-width:none;padding-left:24px;padding-right:24px}
 </style>
-<script>/* 제주이음 등 다른 사이트 안에 넣어 보여 줄 때는 제주몽 홈 버튼 숨김 */try{if(window.self!==window.top||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("jjm-embed")}catch(e){document.documentElement.classList.add("jjm-embed")}</script>
+<script>/* 제주이음 등 다른 사이트 안에 넣어 보여 줄 때는 제주몽 홈 버튼 숨김 */try{if((window.self!==window.top&&!(window.frameElement&&window.frameElement.hasAttribute("data-ji-adm")))||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("jjm-embed")}catch(e){document.documentElement.classList.add("jjm-embed")}</script>
 <script>/* 다른 사이트 안에 넣어 보여 줄 때: 내용 높이를 바깥 페이지에 알려 틀 높이를 맞춤 */
 (function(){try{if(window.self===window.top)return;}catch(e){}
 var last=0;function send(){var b=document.body,h=Math.max(document.documentElement.scrollHeight,b?b.scrollHeight:0,b?Math.ceil(b.getBoundingClientRect().bottom+window.scrollY):0)+2;if(Math.abs(h-last)>4){last=h;parent.postMessage({jjmHeight:h},"*");}}

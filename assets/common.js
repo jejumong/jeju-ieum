@@ -102,15 +102,27 @@ var JIShare = (function () {
   return { open: open, close: close };
 })();
 
+/* 관리자 콘솔 안에서 연 사이트 화면인지 (콘솔이 만든 틀에만 표시가 있음, 다른 사이트에서는 만들 수 없음)
+   이때는 콘솔 로그인을 그대로 써서, 휴대폰에서도 로그인된 상태로 보임 */
+var JI_IN_ADM = (function () { try { return !!(window.frameElement && window.frameElement.hasAttribute("data-ji-adm")); } catch (e) { return false; } })();
 var JI = {
+  _k: function (k) { return "ji_" + (JI_IN_ADM && (k === "session" || k === "auth") ? k + "_admin" : k); },
   get: function (k, d) {
-    try { var v = localStorage.getItem("ji_" + k); return v ? JSON.parse(v) : d; }
+    try { var v = localStorage.getItem(JI._k(k)); return v ? JSON.parse(v) : d; }
     catch (e) { return d; }
   },
   set: function (k, v) {
-    try { localStorage.setItem("ji_" + k, JSON.stringify(v)); } catch (e) {}
+    try { localStorage.setItem(JI._k(k), JSON.stringify(v)); } catch (e) {}
   }
 };
+
+/* 콘솔 안에서는 새 창으로 나가면 로그인이 끊기므로 같은 화면에서 엶 (바깥 사이트만 새 창) */
+if (JI_IN_ADM) document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href]"); if (!a || !/^https?:$/.test(a.protocol)) return;
+  if (a.origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; }
+  else if (/\/admin\//.test(a.pathname)) { e.preventDefault(); window.top.location.href = a.href; }
+  else a.removeAttribute("target");
+}, true);
 
 /* ── 인증 ── */
 function currentUser() { return JI.get(window.JI_AUTH_NS === "admin" ? "session_admin" : "session", null); }

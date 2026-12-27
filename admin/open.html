@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>제주이음</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+body{margin:0;background:#fcf8f1;font-family:system-ui,sans-serif}
+#w{position:fixed;inset:0;display:flex;flex-direction:column}
+#b{flex:none;display:flex;align-items:center;justify-content:space-between;background:#13212c;color:#fff;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
+#b a,#b button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:none;border:0;min-height:44px;padding:0 12px;display:flex;align-items:center;text-decoration:none;cursor:pointer}
+iframe{flex:1;min-height:0;width:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<script>
+/* 알림을 눌렀을 때 들르는 곳
+   - 휴대폰 콘솔 앱: 콘솔 로그인을 그대로 써서 글을 엶
+   - PC, 또는 사이트에 이미 로그인된 곳: 원래 글로 바로 넘어감 */
+(function(){
+  var SITE = new URL("../", location.href), u;
+  try { u = new URL(String(new URLSearchParams(location.search).get("p") || "").replace(/^\/+/, ""), SITE); } catch (e) { u = SITE; }
+  if (u.origin !== SITE.origin || /\/admin\//.test(u.pathname)) u = SITE;   // 제주이음 안의 주소만
+  function has(k){ try { return !!JSON.parse(localStorage.getItem("ji_" + k) || "null"); } catch (e) { return false; } }
+  var app = navigator.standalone === true || matchMedia("(display-mode: standalone) and (pointer: coarse)").matches;
+  var mob = app || /iPhone|iPod|Android.*Mobile/.test(navigator.userAgent);
+  if (!(mob && has("auth_admin") && (app || !has("auth")))) { location.replace(u.href); return; }
+  document.body.insertAdjacentHTML("beforeend", '<div id="w"><div id="b"><a href="index.html">‹ 콘솔로</a><b>제주이음</b><button id="r">새로고침</button></div><iframe id="f" data-ji-adm title="제주이음 사이트"></iframe></div>');
+  var f = document.getElementById("f"); f.src = u.href;
+  document.getElementById("r").onclick = function(){ f.contentWindow.location.reload(); };
+})();
+</script>
+</body>
+</html>

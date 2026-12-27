@@ -13,7 +13,7 @@
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; var b = document.getElementById("a2hs-install"); if (b) b.hidden = false; });
 
   function blocked() {
-    if (!(ios || android) || standalone) return true;
+    if (!(ios || android) || standalone || window.JI_IN_ADM) return true;
     if (/\/admin\/|\/(login|signup|write|find-pw|reset)\.html$/.test(location.pathname)) return true;
     if (ls("ji_a2hs_never") === "1") return true;
     return Date.now() < (+ls("ji_a2hs_until") || 0);
