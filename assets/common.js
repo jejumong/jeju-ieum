@@ -105,6 +105,18 @@ var JIShare = (function () {
 /* 관리자 콘솔 안에서 연 사이트 화면인지 (콘솔이 만든 틀에만 표시가 있음, 다른 사이트에서는 만들 수 없음)
    이때는 콘솔 로그인을 그대로 써서, 휴대폰에서도 로그인된 상태로 보임 */
 var JI_IN_ADM = (function () { try { return !!(window.frameElement && window.frameElement.hasAttribute("data-ji-adm")); } catch (e) { return false; } })();
+/* 관리자 '휴대폰 화면 보기'의 처음 온 방문자 모드: 이 탭에서만 쓰는 빈 저장소를 써서 로그인·연속 방문 같은 내 기록이 안 보이게 */
+var JI_GUEST = (function () {
+  try {
+    if (!(window.frameElement && window.frameElement.hasAttribute("data-ji-guest"))) return false;
+    var P = "guest!", ss = window.sessionStorage;
+    var keys = function () { var r = []; for (var i = 0; i < ss.length; i++) { var k = ss.key(i); if (k.indexOf(P) === 0) r.push(k.slice(P.length)); } return r; };
+    var shim = { getItem: function (k) { return ss.getItem(P + k); }, setItem: function (k, v) { ss.setItem(P + k, v); }, removeItem: function (k) { ss.removeItem(P + k); },
+      clear: function () { keys().forEach(function (k) { ss.removeItem(P + k); }); }, key: function (i) { var k = keys()[i]; return k === undefined ? null : k; }, get length() { return keys().length; } };
+    Object.defineProperty(window, "localStorage", { configurable: true, get: function () { return shim; } });
+    return true;
+  } catch (e) { return false; }
+})();
 var JI = {
   _k: function (k) { return "ji_" + (JI_IN_ADM && (k === "session" || k === "auth") ? k + "_admin" : k); },
   get: function (k, d) {
@@ -845,6 +857,7 @@ document.addEventListener("click", function (e) {
     var api = (window.SITE_CFG || {}).apiUrl;
     if (!api || /\/admin\//.test(location.pathname) || /^(localhost|127\.)/.test(location.hostname)) return;
     if (navigator.webdriver || /bot|crawl|spider|slurp|headless|preview|lighthouse/i.test(navigator.userAgent)) return;
+    if (JI_GUEST) return;   // 관리자가 미리 보는 화면은 방문으로 세지 않음
     var s = JI.get("session", null); if (s && s.role === "admin") return;
     var vid = "", nw = 0;
     try { vid = localStorage.getItem("ji_vid") || ""; } catch (e) {}
