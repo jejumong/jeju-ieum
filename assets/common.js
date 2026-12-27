@@ -720,7 +720,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
   document.body.insertAdjacentHTML("afterbegin", top);
   document.body.insertAdjacentHTML("beforeend", foot);
   /* '참여·문의' 묶음 페이지(설문·이벤트, 문의·제보 등) 위쪽에 같은 묶음 메뉴를 탭으로 — 휴대폰처럼 펼침 메뉴가 없을 때도 다 보이게 */
-  if (active === "contact") {
+  if (active === "contact" && !/\/quiz(\.html)?$/.test(location.pathname)) {   // 퀴즈 페이지는 퀴즈만 보이게
     var here = location.pathname.split("/").pop() || "", ty = new URLSearchParams(location.search).get("type") || "";
     var SUB = [["📝", "설문·이벤트", "events.html", here === "events.html" || here === "survey.html", "설문에 참여하고 결과 보기"],
       ["🧩", "오늘의 퀴즈", "quiz.html", here === "quiz.html", "하루 한 문제, 내일 정답"],
