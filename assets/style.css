@@ -3071,3 +3071,23 @@ body main.wrap .pv-rel{max-width:1000px!important;margin:72px auto 0!important;p
 .cmt-form textarea::-webkit-scrollbar,.edit-box textarea::-webkit-scrollbar{display:none;width:0;height:0}
 .op-fig a{display:block;cursor:zoom-in}
 @media (max-width:680px){.op-note,.art-body p.op-note{font-size:15px !important}}
+
+/* ── 유입이 많은 세 페이지(물때표·요일표·학교살리기 주택) 공통 (2026-12-28) ── */
+.p3{color:var(--ink)}
+.p3 .crumb{background:none;border:0;padding:0;font-size:15px;font-weight:500;color:var(--ink-3)}.p3 .crumb a{color:var(--ink-3)}
+.p3 h1{font-size:clamp(30px,4.2vw,52px);line-height:1.18;font-weight:800;letter-spacing:-.05em;color:var(--ink);word-break:keep-all;text-wrap:balance;margin:0}
+.p3 h2{font-size:clamp(24px,2.6vw,32px);line-height:1.25;font-weight:800;letter-spacing:-.045em;color:var(--ink);margin:64px 0 0}
+.p3-sub{font-size:16.5px;line-height:1.65;color:var(--ink-3);margin:8px 0 0;word-break:keep-all}
+.p3-note{font-size:15.5px;line-height:1.7;color:var(--ink-3);margin:26px 0 0;word-break:keep-all}.p3-note a{color:var(--citrus-700);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.p3-pills{display:flex;gap:8px;flex-wrap:wrap}
+.p3-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:0 19px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;text-decoration:none}
+.p3-pill:hover{border-color:var(--ink)}.p3-pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.p3-pill:focus-visible{outline:3px solid var(--citrus);outline-offset:2px}
+.p3-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.p3-3>div{border-top:2px solid var(--ink);padding-top:16px;min-width:0}.p3-3 h3{font-size:19px;font-weight:800;letter-spacing:-.035em;margin:0 0 6px;color:var(--ink)}
+.p3-3 p,.p3-3 li{font-size:16px;line-height:1.65;color:var(--ink-3);word-break:keep-all}.p3-3 p{margin:0 0 8px}
+@media (max-width:760px){
+  .p3 .crumb{font-size:14px}.p3 h1{font-size:30px}.p3 h2{margin-top:46px}
+  .p3-pill{min-height:44px;padding:0 16px;font-size:15.5px}.p3-sub{font-size:15.5px}
+  .p3-3{grid-template-columns:minmax(0,1fr);gap:22px}
+}

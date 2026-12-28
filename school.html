@@ -11,70 +11,44 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261228c">
+<link rel="stylesheet" href="assets/style.css?v=20261228d">
 <meta name="description" content="제주 학교살리기 주택 20곳(마을 공동주택·빈집 정비·건립 예정)의 주소·입주 조건·비용·문의처를 정리했어요. 더럭초·한동초·신산초 등 학교별로 보고, 빈자리 무료 알림도 받을 수 있습니다.">
 <style>
-/* 학교 연계 집 (2026-12 개편) */
-.sc2{padding-top:22px}
-.sc-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
-.sc-top h1{font-size:clamp(34px,4.3vw,54px);line-height:1.16;letter-spacing:-.05em;font-weight:800;color:var(--ink);margin:4px 0 14px}
-.sc-top .sc-kick{font-size:16px;font-weight:700;color:var(--citrus-700);margin:10px 0 6px}
-.sc-top h1{word-break:keep-all;text-wrap:balance}
-.sc-top p:not(.sc-kick){font-size:17px;line-height:1.65;color:var(--ink-3);margin:0 0 20px}
-.sc-top img{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
-.sc-btns{display:flex;gap:8px;flex-wrap:wrap}.sc-btns .btn{padding:12px 24px;font-size:16px}
-.sc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:34px}
-.sc-stats div{border-top:2px solid var(--ink);padding-top:12px}
-.sc-stats b{display:block;font-size:23px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}.sc-stats span{font-size:14.5px;color:var(--ink-3)}
-.sc-mapbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:34px;background:var(--n4-green);border-radius:32px;padding:34px 40px}
-.jmap{scroll-margin-top:90px;min-width:0}.jmap svg{display:block;width:100%;height:auto}
-.jmap .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;color:var(--ink-3);margin-bottom:12px}
-.jmap .cap b{color:var(--ink)}.jmap .cap a{color:#a8470a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.jmap .isl{fill:#fff;stroke:#12212b;stroke-width:2.4}.jmap .mt{fill:none;stroke:#12212b;stroke-width:2}
-.jmap .pin{cursor:pointer;outline:none}.jmap .pin rect{fill:transparent}.jmap .pin text{font-size:17px;font-weight:700;fill:#12212b;text-anchor:middle}
+/* 학교살리기 주택 (2026-12-28 새 디자인) */
+.sc2{padding-top:28px}
+.sc-top{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:30px;align-items:center}
+.sc-top img{display:block;width:100%;height:auto}
+.sc-main{display:grid;grid-template-columns:minmax(0,386px) minmax(0,1fr);gap:42px;align-items:start;margin-top:26px;scroll-margin-top:90px}
+.jmap{background:var(--n4-green);border-radius:30px;padding:28px 24px 24px;position:sticky;top:calc(var(--hdr-h,64px) + 16px);scroll-margin-top:90px;min-width:0}
+.p3 .jmap h2{font-size:21px;margin:0}.jmap .cap{font-size:15.5px;color:var(--ink-3);margin:4px 0 14px;min-height:24px}.jmap .cap b{color:var(--ink)}.jmap .cap a{color:var(--citrus-700);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.jmap svg{display:block;width:100%;height:auto}.jmap .isl{fill:var(--bg);stroke:#12212b;stroke-width:2.4}.jmap .mt{fill:none;stroke:#12212b;stroke-width:2}
+.jmap .pin{cursor:pointer;outline:none}.jmap .pin rect{fill:transparent}.jmap .pin text{font-size:19px;font-weight:700;fill:#12212b;text-anchor:middle}
 .jmap .pin:hover rect,.jmap .pin:focus-visible rect{fill:#fbe0c3}.jmap .pin.on rect{fill:#12212b}.jmap .pin.on text{fill:#fff}
-.sc-step{border-top:1px solid rgba(18,33,43,.2);padding:16px 0;scroll-margin-top:150px;transition:background .3s}
-.sc-step:first-child{border-top:2px solid var(--ink)}.sc-step.hi{background:#fbe9d4;box-shadow:0 0 0 10px #fbe9d4}
-.sc-step h3{margin:0 0 3px;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}.sc-step p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink-3)}
-.sc-nav{position:sticky;top:var(--hdr-h,64px);z-index:20;background:rgba(252,249,242,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin:18px -4px 0;padding:10px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.sc-nav::-webkit-scrollbar{display:none}
-.sc-nav a{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none}
-.sc-nav a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
-.sc-nav small{opacity:.7;font-weight:800}
-.sc-sec{margin-top:24px;scroll-margin-top:130px}
-.sc-sec>h2{font-size:22px;letter-spacing:-.04em;margin:0 0 4px}.sc-sd{color:var(--ink-3);font-size:14px;margin:0 0 14px}
-.shf2{display:flex;gap:8px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
-.shf2-n{font-size:14px;color:var(--ink-2)}.shf2-n b{font-size:17px}.shf2 .sp{flex:1}
-.tg2{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink-3);cursor:pointer;font-family:inherit}
-.tg2.on{background:#fff4e8;border-color:#ffe2c2;color:#b35604}
-.sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.hc2{background:#fff;border-radius:18px;border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.hc2:hover,.hc2:focus{border-color:#b9b3a6;box-shadow:0 6px 18px rgba(60,45,20,.08);outline:none}
-.hc2-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.hc2 .pl{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
-.p-check{background:#f0eadd;color:#5b6774}.p-wait{background:#fff4e8;color:#b35604}.p-open{background:#e3f6ee;color:#17a06a}.p-plan{background:#ebe3fb;color:#6142b3}
-.hc2 .pl.yu{background:var(--sea-50);color:var(--sea-600)}
-.hc2 .ar{margin-left:auto;font-size:12px;color:var(--ink-4)}
-.hc2 h3{margin:0;font-size:19px;letter-spacing:-.04em}.hc2 h3 small{font-size:13px;color:var(--ink-3);font-weight:600;margin-left:6px;letter-spacing:-.02em}
-.hc2 .facts{display:flex;gap:6px;flex-wrap:wrap}
-.hc2 .facts span{font-size:12.5px;background:#f8f3e8;border-radius:8px;padding:5px 9px;color:var(--ink-2)}
-.hc2 .facts em{font-style:normal;color:var(--ink-4);margin-right:4px}
-.hc2 .rule{font-size:12.5px;background:var(--sea-50);color:#12212b;border-radius:10px;padding:7px 10px;line-height:1.5}
-.hc2 .cost{font-size:13px;background:#fff4e8;color:#8a4a06;border-radius:10px;padding:8px 10px;line-height:1.5}
-.hc2 .ft{display:flex;gap:6px;margin-top:auto}
-.hc2 .ft>*{flex:1;text-align:center;border-radius:10px;padding:9px 0;font-size:13px;font-weight:800;border:0;text-decoration:none;font-family:inherit;cursor:pointer;white-space:nowrap}
-.hc2 .f1{background:var(--sea-50);color:#12212b}.hc2 .f2{background:#f8f3e8;color:var(--ink-2)}
-.hc2 .f3{background:#fff;border:1px solid #ffe2c2!important;color:#b35604}.hc2 .f3.on{background:#fff4e8}
-.sc-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;margin:18px auto 0;background:var(--ink);border:0;border-radius:16px;padding:16px 24px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;font-size:16px;transition:transform .15s,box-shadow .15s}
-.sc-more:hover{transform:translateY(-2px);background:#294453}
-.sc-more .ar{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22);font-size:13px}
-.sc-fade{position:relative}.sc-fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(252,249,242,0),var(--bg,#fcf9f2));pointer-events:none;border-radius:0 0 18px 18px}
+.sc-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.sc-stats div{border-top:2px solid var(--ink);padding-top:10px}
+.sc-stats b{display:block;font-size:23px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}.sc-stats span{font-size:14.5px;color:var(--ink-3)}
+.sc-list{min-width:0;scroll-margin-top:90px}.sc-list>.p3-pills{margin-bottom:16px}
+.sh-rows{border-top:2px solid var(--ink)}
+.sr{border-bottom:1px solid var(--line)}.sr[hidden]{display:none}
+.sr summary{display:grid;grid-template-columns:minmax(0,1.42fr) 92px minmax(0,1.32fr) 22px;gap:14px;align-items:center;padding:17px 0;cursor:pointer;list-style:none}
+.sr summary::-webkit-details-marker{display:none}.sr summary:hover .sr-n b{text-decoration:underline;text-underline-offset:5px}.sr summary:focus-visible{outline:3px solid var(--citrus);outline-offset:3px;border-radius:8px}
+.sr-n b{font-size:20px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}.sr-n small{display:block;font-size:15px;color:var(--ink-3);margin-top:3px;word-break:keep-all}
+.sr-t{display:inline-block;vertical-align:2px;margin-left:8px;font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;background:var(--n4-peach);color:#8a3a06}.sr-t.g{background:var(--n4-green);color:#24452b}.sr-t.b{background:var(--n4-sky);color:#0f4560}
+.sr-u{font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.sr-c b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}.sr-c span{font-size:14.5px;color:var(--ink-3)}
+.sr-x{font-size:0}.sr-x::after{content:"+";font-size:24px;line-height:1;color:var(--ink-3)}.sr[open] .sr-x::after{content:"\2212"}
+.sr-in{background:#fff;border-radius:22px;padding:22px 24px;margin:0 0 20px}
+.sr-in dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin:0 0 18px}.sr-in dt{font-size:14.5px;color:var(--ink-3)}.sr-in dd{margin:3px 0 0;font-size:16px;line-height:1.55;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.sr-in p{margin:0 0 16px;font-size:16px;line-height:1.6;color:var(--ink-3)}
+.sc-more{display:block;margin:24px auto 0;min-height:50px;padding:0 28px}
+.sc-sec{margin-top:24px;scroll-margin-top:130px}.sc-sd{color:var(--ink-3);font-size:16px;margin:6px 0 18px}
+.sc-num{font-size:16px;font-weight:800;color:var(--citrus-700)}
+#sc-bell{scroll-margin-top:150px}
 .sc2 .sh-note{margin-top:14px}
 .sc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sc-tz{border:0;text-align:left;border-radius:20px;padding:20px 22px;color:#fff;cursor:pointer;font-family:inherit}
 .sc-tz h3{margin:0 0 6px;font-size:18px}.sc-tz p{margin:0 0 12px;font-size:14px;opacity:.92;line-height:1.55}.sc-tz b{font-size:13.5px}
 .sc-tz.a{background:#e2eef2;color:#12212b}.sc-tz.b{background:#fbe9d4;color:#12212b}
-.sc-tz.on{box-shadow:0 0 0 4px rgba(18,33,43,.25)}
+.sc-tz.on{box-shadow:0 0 0 3px var(--ink)}
 .sc-panel{display:none;margin-top:14px;scroll-margin-top:130px}.sc-panel.on{display:block}
 .sc-faq{background:#fff;border-radius:18px;border:1px solid var(--line)}
 .sc-faq details{border-bottom:1px solid #f0eadd;padding:15px 20px}.sc-faq details:last-child{border:0}
@@ -85,47 +59,46 @@
 .sc-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .sc-rel a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.45}
 .sc-rel a small{display:block;color:var(--ink-4);font-weight:600;font-size:12px;margin-bottom:3px}
+@media (max-width:980px){.sc-main{grid-template-columns:minmax(0,1fr);gap:24px}.jmap{position:static}}
 @media (max-width:760px){
-  .sc2{padding-top:14px}
-  .sc-top{grid-template-columns:minmax(0,1fr);gap:6px}.sc-top p:not(.sc-kick){font-size:16px}.sc-top img{max-width:280px}
-  .sc-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:22px}.sc-stats b{font-size:19px}
-  .sc-mapbox{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 18px;border-radius:24px;margin-top:24px}.jmap .pin text{font-size:19px}
-  .sc-nav{position:static;margin:14px -16px 0;padding:9px 16px}.sc-nav a{font-size:13px;padding:8px 13px}
-  .sc-grid,.sc-two,.sc-rel{grid-template-columns:minmax(0,1fr)}
-  .hc2 h3{font-size:17px}.hc2 h3 small{display:block;margin:3px 0 0}
-  .sc-sec>h2{font-size:19px}
+  .sc2{padding-top:20px}
+  .sc-top{grid-template-columns:minmax(0,1fr);gap:8px}.sc-top img{width:230px;margin:0 auto}
+  .sc-main{margin-top:12px}.jmap{border-radius:24px;padding:22px 18px}.sc-stats{display:none}.jmap .pin text{font-size:20px}
+  .sc-list>.p3-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter)*-1) 14px;padding:3px var(--gutter)}.sc-list>.p3-pills::-webkit-scrollbar{display:none}
+  .sr summary{grid-template-columns:minmax(0,1fr) auto 20px;gap:4px 12px;padding:16px 0}.sr-n{grid-row:1}.sr-c{grid-column:1/-1;grid-row:2}.sr-c b{display:inline;font-size:16px}.sr-c b+span::before{content:" · "}.sr-u{font-size:17px}
+  .sr-in{padding:20px 18px;border-radius:20px}.sr-in dl{grid-template-columns:minmax(0,1fr);gap:14px}
+  .sc-two,.sc-rel{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body data-active="school">
 
-<main class="wrap sc2">
+<main class="wrap sc2 p3">
   <section class="sc-top">
     <div><div class="crumb"><a href="index.html">홈</a> › 학교 연계 집</div>
-      <p class="sc-kick">학교 가까이 살 집</p>
       <h1>제주 학교살리기 주택 20곳</h1>
-      <p>작은학교를 지키려고 마을이 직접 지은 집입니다. 일반 부동산에는 거의 나오지 않아서, 주소와 입주 조건, 리사무소 연락처를 한곳에 모았어요.</p>
-      <div class="sc-btns"><a class="btn primary" href="#school-stay"><span>주택 <span class="sc-nb"></span>곳 보기</span></a><a class="btn ghost" href="#sc-bell" id="sc-bell-go">빈자리 알림 받기</a></div></div>
+      <p class="p3-sub">작은학교를 지키려고 마을이 직접 지은 집입니다. 일반 부동산에는 거의 나오지 않아서, 주소와 입주 조건, 비용, 리사무소 연락처를 한곳에 모았어요.</p></div>
     <img src="assets/v4/house.webp" width="860" height="567" alt="돌담과 귤나무가 있는 제주 초가 모형">
   </section>
-  <div class="sc-stats" id="sc-stats"></div>
-  <section class="sc-mapbox">
-    <div class="jmap"><div class="cap"><span>동네를 누르면 그 동네 주택만 보여요</span><span id="sc-cur"></span></div><div id="sc-map"></div></div>
-    <div class="sc-steps">
-      <div class="sc-step"><h3>어떤 집인가요?</h3><p>학생이 줄어든 마을이 아이 있는 가족을 부르려고 지은 공동주택과 빈집 정비 주택이에요.</p></div>
-      <div class="sc-step"><h3>누가 살 수 있나요?</h3><p>대부분 그 학교로 전학하는 가족이 대상입니다. 다자녀 우선 같은 조건은 마을마다 달라요.</p></div>
-      <div class="sc-step" id="sc-bell"><h3>어떻게 들어가나요?</h3><p>빈자리는 리사무소가 알려 줍니다. 주택마다 알림을 켜 두면 소식이 확인될 때 바로 알려 드려요.</p></div>
-    </div>
-  </section>
-  <nav class="sc-nav" aria-label="이 페이지 바로가기"><a href="#school-stay">주택 <small id="sh-n1"></small></a><a href="#sc-map-top" id="sc-nav-map">지역별</a><a href="#sh-yuhak" data-open="yuhak">농어촌유학 <small id="sh-n2"></small></a><a href="#sh-support" data-open="support">체류형 지원</a><a href="#sc-faq">자주 묻는 질문</a></nav>
 
   <!-- 학교 연계·체류형 집 (데이터: assets/school-housing-data.js, programs-data.js) -->
-  <section class="sc-sec" id="school-stay">
-    <div id="watch-note"></div>
-    <div class="shf2" id="sh-filter"></div>
-    <div class="sc-grid" id="sh-list"></div>
-    <div id="sh-pager"></div>
-    <p class="sh-note">공식 목록·보도 기준 <b id="sh-total"></b>. 출처: <a id="src-jj" target="_blank" rel="noopener"></a> · <a id="src-sg" target="_blank" rel="noopener"></a>. 입주 조건·임대료는 마을마다 다르고 바뀔 수 있어요 · 마지막 정리 <b id="sh-checked"></b> · <a href="house/index.html">전체 목록 한눈에</a> · <a href="contact.html?type=%ED%95%99%EA%B5%90%20%EC%97%B0%EA%B3%84%20%EC%A3%BC%ED%83%9D%20%EC%A0%9C%EB%B3%B4">우리 학교 주택 제보</a></p>
+  <div id="watch-note"></div>
+  <div class="sc-main" id="school-stay">
+    <section class="jmap"><h2>동네를 눌러 보세요</h2><p class="cap" id="sc-cur"></p><div id="sc-map"></div><div class="sc-stats" id="sc-stats"></div></section>
+    <section class="sc-list" id="sc-list" aria-label="학교살리기 주택 목록">
+      <div class="p3-pills" id="sh-filter" role="group" aria-label="목록 좁히기"></div>
+      <div class="sh-rows" id="sh-list"></div>
+      <div id="sh-pager"></div>
+    <p class="p3-note">공식 목록·보도 기준 <b id="sh-total"></b>. 출처: <a id="src-jj" target="_blank" rel="noopener"></a> · <a id="src-sg" target="_blank" rel="noopener"></a>. 입주 조건·임대료는 마을마다 다르고 바뀔 수 있어요 · 마지막 정리 <b id="sh-checked"></b> · <a href="house/index.html">전체 목록 한눈에</a> · <a href="contact.html?type=%ED%95%99%EA%B5%90%20%EC%97%B0%EA%B3%84%20%EC%A3%BC%ED%83%9D%20%EC%A0%9C%EB%B3%B4">우리 학교 주택 제보</a></p>
+    </section>
+  </div>
+
+  <section class="sc-sec" id="sc-how"><h2>들어가는 순서</h2>
+    <div class="p3-3">
+      <div><span class="sc-num">1</span><h3>학교와 동네를 고르세요</h3><p>학생이 줄어든 마을이 아이 있는 가족을 부르려고 지은 공동주택과 빈집 정비 주택이에요. 대부분 그 학교로 전학하는 가족이 대상입니다.</p></div>
+      <div><span class="sc-num">2</span><h3>리사무소에 전화하세요</h3><p>빈자리와 지금 비용은 리사무소가 가장 정확해요. 다자녀 우선 같은 조건은 마을마다 다릅니다.</p></div>
+      <div id="sc-bell"><span class="sc-num">3</span><h3>자리가 없으면 알림을 켜세요</h3><p>목록에서 주택을 누르고 빈자리 알림을 켜 두면, 소식이 확인될 때 이 기기로 바로 알려 드려요.</p></div>
+    </div>
   </section>
 
   <section class="sc-sec">
@@ -150,7 +123,7 @@
       <details open><summary>비용은 얼마나 하나요?</summary><p>마을마다 달라요. 보도·후기로 확인된 곳은 일반 연세보다 낮은 편이지만, 오래된 기사가 많아 지금 금액은 리사무소에 꼭 확인해야 해요. 확인된 곳만 모은 글: <a href="info/edu-school-house-cost.html">입주 조건·비용 정리</a></p></details>
       <details><summary>아무나 들어갈 수 있나요?</summary><p>대부분 그 학교로 아이를 전학시키는 가족이 대상이에요. 다자녀 우선, 가족 전체 전입, 마을 면접 같은 조건이 붙기도 해요.</p></details>
       <details><summary>언제까지 살 수 있나요?</summary><p>보통 자녀가 그 학교를 졸업할 때까지예요. 졸업하면 다음 가족에게 집을 넘겨요. 마을마다 다르니 입주 전에 꼭 확인하세요.</p></details>
-      <details><summary>빈자리는 어떻게 알 수 있나요?</summary><p>리사무소에 직접 묻는 게 가장 빨라요. 주택마다 🔔 빈자리 알림을 켜 두면 모집 소식이 확인될 때 알려 드려요.</p></details>
+      <details><summary>빈자리는 어떻게 알 수 있나요?</summary><p>리사무소에 직접 묻는 게 가장 빨라요. 주택마다 빈자리 알림을 켜 두면 모집 소식이 확인될 때 알려 드려요.</p></details>
     </div>
     <div class="sc-rel">
       <a href="info/edu-school-saving-house.html"><small>함께 보면 좋은 글</small>제주 학교살리기 주택이란 — 어디에 있고 어떻게 생겼나</a>
@@ -160,22 +133,20 @@
   </section>
 </main>
 
-<script src="assets/common.js?v=20261228c"></script>
-<script src="assets/db.js?v=20261228c"></script>
-<script src="assets/seed-trade.js?v=20261228c"></script>
-<script src="assets/admin-data.js?v=20261228c"></script>
-<script src="assets/school-housing-data.js?v=20261228c"></script>
-<script src="assets/programs-data.js?v=20261228c"></script>
-<script src="assets/notify.js?v=20261228c"></script>
-<script src="assets/kmap.js?v=20261228c"></script>
+<script src="assets/common.js?v=20261228d"></script>
+<script src="assets/db.js?v=20261228d"></script>
+<script src="assets/seed-trade.js?v=20261228d"></script>
+<script src="assets/admin-data.js?v=20261228d"></script>
+<script src="assets/school-housing-data.js?v=20261228d"></script>
+<script src="assets/programs-data.js?v=20261228d"></script>
+<script src="assets/notify.js?v=20261228d"></script>
+<script src="assets/kmap.js?v=20261228d"></script>
 <script>
 /* ── 학교 연계·체류형 집 ── */
 (function(){
   function esc(t){ var d=document.createElement("div"); d.textContent=t==null?"":String(t); return d.innerHTML.replace(/"/g, "&quot;"); }
   function q(t){ return encodeURIComponent(t); }
   var TOT = schoolHouseTotals();
-  document.getElementById("sh-n1").textContent = SCHOOL_HOUSES.length;
-  document.getElementById("sh-n2").textContent = YUHAK_SCHOOLS.length;
   document.getElementById("sh-checked").textContent = SCHOOL_HOUSES_CHECKED.replace(/-/g, ".");
   document.getElementById("sh-total").textContent = TOT.villages + "개 마을 약 " + TOT.units + "세대";
   var sj = document.getElementById("src-jj"), ss = document.getElementById("src-sg");
@@ -231,18 +202,14 @@
   function cnt(a){ return BUILT.filter(function(h){ return area(h) === a; }).length; }
   var EAST = ["구좌읍", "성산읍", "표선면", "조천읍", "남원읍"], WEST = ["애월읍", "한림읍", "한경면", "대정읍", "안덕면"];
   function sum(L){ return L.reduce(function(s, a){ return s + cnt(a); }, 0); }
-  document.querySelectorAll(".sc-nb").forEach(function(x){ x.textContent = SCHOOL_HOUSES.length; });
   document.getElementById("sc-yu-n").textContent = YUHAK_SCHOOLS.length;
   var plan = SCHOOL_HOUSES.filter(function(h){ return h.status === "plan"; })[0];
   var planN = plan ? (String(plan.units).match(/(\d+)\s*세대/) || [])[1] : "";
-  document.getElementById("sc-stats").innerHTML =
-    '<div><b>' + SCHOOL_HOUSES.length + '곳</b><span>' + (SCHOOL_HOUSES.length > BUILT.length ? '지금 ' + BUILT.length + '곳 + 예정 ' + (SCHOOL_HOUSES.length - BUILT.length) + '곳' : '학교살리기 주택') + '</span></div>' +
-    '<div><b>약 ' + TOT.units + '세대</b><span>공식 목록·보도 기준</span></div>' +
-    '<div><b>동쪽 ' + sum(EAST) + ' · 서쪽 ' + sum(WEST) + '</b><span>구좌·성산·표선 / 애월·한림·한경·대정·안덕</span></div>' +
-    (plan ? '<div><b>+' + (planN || "") + '세대</b><span>' + esc(((plan.note || "").match(/(20\d\d년)[^.,]*완공/) || ["", ""])[1] + " ") + '폐교 활용 공공임대 예정</span></div>' : '');
+  document.getElementById("sc-stats").innerHTML = '<div><b>약 ' + TOT.units + '세대</b><span>공식 목록·보도 기준</span></div>' +
+    (plan ? '<div><b>+' + (planN || "") + '세대</b><span>' + esc(((plan.note || "").match(/20\d\d년(?=[^.,]*완공)/) || [""])[0] + " 예정") + '</span></div>' : '');
 
   // 디자인 지도 (위치는 대략)
-  var fArea = "", fYuhak = false, fWatch = false, shAll = false, SH_FIRST = 6;
+  var fArea = "", fSet = "", shAll = false, SH_FIRST = 7;
   function jejuMap(){
     var Z = [["애월",190,115,"애월읍"],["한림",128,156,"한림읍"],["한경",98,210,"한경면"],["대정",134,264,"대정읍"],["안덕",206,246,"안덕면"],["구좌",444,76,"구좌읍"],["성산",490,122,"성산읍"],["표선",434,200,"표선면"],["조천",352,88,"조천읍"],["남원",340,240,"남원읍"]];
     return '<svg viewBox="36 18 526 300" role="group" aria-label="제주 동네별 학교 연계 주택 수"><path class="isl" d="M50,224 C48,210 56,194 61,182 C67,171 75,162 84,154 C92,145 102,139 112,131 C123,123 132,112 144,105 C157,97 174,91 189,85 C204,79 219,73 234,68 C249,64 263,62 279,59 C295,57 314,56 330,53 C346,50 359,46 375,42 C391,38 409,30 426,30 C443,30 461,36 477,42 C493,48 510,55 522,65 C534,74 544,89 548,99 C551,108 552,113 544,122 C537,130 513,134 503,148 C493,162 494,192 484,205 C473,219 456,220 439,228 C422,236 399,244 381,251 C363,258 347,265 330,270 C313,274 296,277 279,277 C262,278 244,274 228,274 C212,274 196,274 183,277 C170,281 161,288 151,293 C140,297 127,306 119,306 C110,306 107,299 100,293 C92,286 82,277 74,266 C66,255 52,238 50,224Z"/>' +
@@ -251,12 +218,12 @@
   }
   function drawMap(){
     document.getElementById("sc-map").innerHTML = jejuMap();
-    document.getElementById("sc-cur").innerHTML = fArea ? '지금: <b>' + fArea + ' ' + cnt(fArea) + '곳</b> · <a href="#" data-clear="1">전체 보기</a>' : '지금 있는 집 <b>' + BUILT.length + '곳</b>';
+    document.getElementById("sc-cur").innerHTML = fArea ? '지금 <b>' + fArea + ' ' + cnt(fArea) + '곳</b>만 보는 중. <a href="#" data-clear="1">전체 보기</a>' : '지금 있는 집 ' + BUILT.length + '곳' + (SCHOOL_HOUSES.length > BUILT.length ? ', 예정 ' + (SCHOOL_HOUSES.length - BUILT.length) + '곳' : '');
   }
   function pickArea(a){
-    fArea = fArea === a ? "" : a; shAll = !!fArea;
+    fArea = fArea === a ? "" : a; fSet = ""; shAll = false;
     drawMap(); drawFilter(); drawList();
-    document.getElementById("school-stay").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (fArea && matchMedia("(max-width:980px)").matches) document.getElementById("sc-list").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   var mapBox = document.querySelector(".jmap");
   mapBox.addEventListener("click", function(e){
@@ -264,52 +231,60 @@
     if (e.target.closest("[data-clear]")) { e.preventDefault(); pickArea(fArea); }
   });
   mapBox.addEventListener("keydown", function(e){ var g = e.target.closest(".pin"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickArea(g.getAttribute("data-area")); } });
-  document.getElementById("sc-nav-map").addEventListener("click", function(e){ e.preventDefault(); mapBox.scrollIntoView({ behavior: "smooth", block: "center" }); });
-  document.getElementById("sc-bell-go").addEventListener("click", function(e){ e.preventDefault(); fWatch = false; drawFilter(); drawList(); document.getElementById("sc-bell").classList.add("hi"); document.getElementById("sc-bell").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function(){ document.getElementById("sc-bell").classList.remove("hi"); }, 2400); });
 
-  // 필터
+  // 목록 좁히기
+  function known(v){ return v && !/문의|확인 필요|공개된 .*없|공고 예정/.test(v); }
+  function inSet(h, k){ return !k || (k === "cost" ? known(h.cost) : h.status !== "plan" && (k === "east" ? EAST : WEST).indexOf(area(h)) > -1); }
+  function match(h){ return fArea ? h.status !== "plan" && area(h) === fArea : inSet(h, fSet); }
   function drawFilter(){
-    document.getElementById("sh-filter").innerHTML =
-      '<span class="shf2-n" id="sh-count"></span>' + (fArea ? '<button type="button" class="tg2 on" data-area-x="1">📍 ' + fArea + ' ✕</button>' : '');
+    document.getElementById("sh-filter").innerHTML = (fArea ? '<button type="button" class="p3-pill on" data-area-x="1" aria-label="' + fArea + ' 고르기 풀기">' + fArea + ' ' + cnt(fArea) + ' ✕</button>' : '') + [["", "전체"], ["east", "동쪽"], ["west", "서쪽"], ["cost", "비용이 알려진 곳"]].map(function(x){
+      var on = !fArea && fSet === x[0];
+      return '<button type="button" class="p3-pill' + (on ? " on" : "") + '" data-set="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + ' ' + SCHOOL_HOUSES.filter(function(h){ return inSet(h, x[0]); }).length + '</button>'; }).join("");
   }
   document.getElementById("sh-filter").addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.areaX) { fArea = ""; drawMap(); }
-    if (b.dataset.yuhak) fYuhak = !fYuhak;
-    if (b.dataset.watch) fWatch = !fWatch;
-    drawFilter(); drawList();
+    fArea = ""; fSet = b.dataset.set || ""; shAll = false;
+    drawMap(); drawFilter(); drawList();
   });
 
-  // 카드
-  var ORDER = { open: 0, wait: 1, check: 2, plan: 3 };
-  var PILL = { open: "p-open", wait: "p-wait", check: "p-check", plan: "p-plan" };
-  function known(v){ return v && !/문의|확인 필요|공개된 .*없/.test(v); }
-  function drawList(){
-    var list = SCHOOL_HOUSES.filter(function(h){
-      return (!fArea || area(h) === fArea) && (!fYuhak || isYuhak(h)) && (!fWatch || JINotify.isOn(topic(h)));
-    }).sort(function(a,b){ return ORDER[a.status] - ORDER[b.status] || (area(a) < area(b) ? -1 : area(a) > area(b) ? 1 : 0); });
-    var cEl = document.getElementById("sh-count"); if (cEl) var pn = list.filter(function(h){ return h.status === "plan"; }).length; cEl.innerHTML = "<b>" + list.length + "곳</b>" + (fArea || fYuhak || fWatch ? " 찾았어요" : "의 학교 연계 주택") + (pn ? " <small style=\"color:var(--ink-4)\">(건립 예정 " + pn + "곳 포함)</small>" : "");
-    var shown = shAll ? list : list.slice(0, SH_FIRST);
-    document.getElementById("sh-list").innerHTML = shown.map(function(h){
-      var st = SCHOOL_HOUSE_STATUS[h.status], on = JINotify.isOn(topic(h)), f = [], m = String(h.units).match(/(\d+)\s*세대/);
-      if (m) f.push('<span><em>규모</em>' + (/약/.test(h.units) ? "약 " : "") + m[1] + '세대</span>');
-      if (h.built) f.push('<span><em>준공</em>' + h.built + '년</span>');
-      if (known(h.stay)) f.push('<span><em>기간</em>' + esc(h.stay.split("(")[0].trim()) + '</span>');
-      return '<article class="hc2" data-id="' + h.id + '" tabindex="0" role="button" aria-label="' + esc(h.name) + ' 자세히 보기">' +
-        '<div class="hc2-top"><span class="pl ' + PILL[h.status] + '">' + st[0] + '</span>' + (isYuhak(h) ? '<span class="pl yu">농어촌유학</span>' : '') + '<span class="ar">📍 ' + esc(h.village) + '</span></div>' +
-        '<h3>' + esc(h.school) + '<small>' + esc(h.name) + '</small></h3>' +
-        (f.length ? '<div class="facts">' + f.join("") + '</div>' : '') +
-        (known(h.rule) ? '<div class="rule">📋 ' + esc(h.rule.split("—")[0].trim()) + '</div>' : '') +
-        (known(h.cost) ? '<div class="cost">💰 ' + esc(h.cost) + '</div>' : '') +
-        '<div class="ft"><span class="f1">자세히 · 지도</span>' + (h.tel ? '<a class="f2" href="tel:' + h.tel.replace(/[^0-9]/g, "") + '">📞 ' + esc(h.telLabel || "문의") + '</a>' : '') +
-        '<button type="button" class="f3' + (on ? " on" : "") + '" data-bell="' + h.id + '">' + (on ? "🔔 알림 켜짐" : "🔔 빈자리 알림") + '</button></div></article>';
-    }).join("") || '<div class="card" style="text-align:center;color:var(--ink-3);padding:30px;grid-column:1/-1">조건에 맞는 주택이 없어요.</div>';
-    var rest = list.length - shown.length;
-    document.getElementById("sh-list").classList.toggle("sc-fade", rest > 0);
-    document.getElementById("sh-pager").innerHTML = rest > 0 ? '<button type="button" class="sc-more" data-more="1">나머지 ' + rest + '곳 더 보기 <span class="ar">▼</span></button>' : '';
+  // 비교 목록: 줄을 누르면 조건·전화가 펼쳐짐. 20곳 모두 문서에 넣어 두고(검색용) 처음엔 7곳만 보임
+  var ORDER = { open: 0, wait: 1, check: 2, plan: 4 }, TAG = { open: "g", wait: "", plan: "b" }, OPEN = {};
+  function rank(h){ return ORDER[h.status] + (h.status === "check" && !known(h.cost) ? 1 : 0); }
+  var ROWS = SCHOOL_HOUSES.map(function(h, i){ return { h: h, i: i }; }).sort(function(a, b){ return rank(a.h) - rank(b.h) || a.i - b.i; }).map(function(x){ return x.h; });
+  function dash(t){ return String(t || "").replace(/ — /g, ". "); }
+  function units(h){ var m = String(h.units).match(/(\d+)\s*세대/); return m ? (/^약/.test(h.units) ? "약 " : "") + m[1] + "세대" : h.units; }
+  function cost(h){   // "금액 (출처 연도)" → 금액과 출처를 나눠 보여 줌
+    if (!known(h.cost)) return '<span>' + (h.status === "plan" ? "비용은 공고 예정" : "비용은 리사무소 문의") + '</span>';
+    var m = h.cost.match(/^(.*?)\s*\(([^()]*)\)\s*$/), t = m ? m[1] : h.cost, src = m ? m[2].replace(/ 기준$/, "") : "", L = t.split(" · ");
+    if (t.length > 32) t = L[0] + (L.length > 1 ? " 등" : "");
+    return '<b>' + esc(t) + '</b>' + (src ? '<span>' + esc(src) + '</span>' : '');
   }
+  function rowHtml(h){
+    var st = SCHOOL_HOUSE_STATUS[h.status], on = JINotify.isOn(topic(h)), d = [];
+    if (known(h.rule) || h.status === "plan") d.push(["누가 들어가나요", h.rule]);
+    if (known(h.stay)) d.push(["언제까지 사나요", h.stay]);
+    if (known(h.cost)) d.push(["비용", h.cost]);
+    if (h.address) d.push(["주소", h.address]);
+    if (h.built || areaText(h)) d.push(["집", [h.built ? h.built + "년 신축" : "", areaText(h)].filter(Boolean).join(", ")]);
+    return '<details class="sr" data-id="' + h.id + '"' + (OPEN[h.id] ? " open" : "") + '><summary><span class="sr-n"><b>' + esc(h.school) + '</b>' + (h.status !== "check" ? '<em class="sr-t ' + TAG[h.status] + '" style="font-style:normal">' + st[0] + '</em>' : '') +
+      '<small>' + esc(h.village) + ' · ' + esc(h.name) + '</small></span><span class="sr-u">' + esc(units(h)) + '</span><span class="sr-c">' + cost(h) + '</span><span class="sr-x" aria-hidden="true"></span></summary>' +
+      '<div class="sr-in">' + (d.length ? '<dl>' + d.map(function(x){ return '<div><dt>' + x[0] + '</dt><dd>' + esc(dash(x[1])) + '</dd></div>'; }).join("") + '</dl>' : '') +
+      (known(h.rule) || h.status === "plan" ? '' : '<p>입주 조건은 공개된 자료가 없어요. ' + esc(h.telLabel || "리사무소") + '에 물어보는 것이 가장 정확합니다.</p>') +
+      '<div class="p3-pills">' + (h.tel ? '<a class="p3-pill on" href="tel:' + h.tel.replace(/[^0-9]/g, "") + '">' + esc(h.telLabel || "리사무소") + ' 전화</a>' : '') +
+      '<a class="p3-pill" href="house/' + h.id + '.html" data-detail="' + h.id + '">지도와 자세히</a><button type="button" class="p3-pill" data-bell="' + h.id + '">' + (on ? "알림 켜짐" : "빈자리 알림") + '</button></div></div></details>';
+  }
+  function drawList(){
+    var n = 0, hit = ROWS.filter(match).length, lim = shAll || hit <= SH_FIRST + 2 ? 99 : SH_FIRST;
+    document.getElementById("sh-list").innerHTML = ROWS.map(function(h){ var ok = match(h); if (ok) n++;
+      return ok && n <= lim ? rowHtml(h) : rowHtml(h).replace("<details ", "<details hidden "); }).join("");
+    var rest = Math.max(0, hit - lim);
+    document.getElementById("sh-pager").innerHTML = rest ? '<button type="button" class="p3-pill sc-more" data-more="1">나머지 ' + rest + '곳 더 보기</button>' : '';
+  }
+  document.getElementById("sh-list").addEventListener("toggle", function(e){ if (e.target.dataset.id) { if (e.target.open) OPEN[e.target.dataset.id] = 1; else delete OPEN[e.target.dataset.id]; } }, true);
   document.getElementById("sh-pager").addEventListener("click", function(e){
-    if (e.target.closest("[data-more]")) { shAll = true; drawList(); }
+    if (!e.target.closest("[data-more]")) return;
+    shAll = true; drawList();
+    var nx = document.querySelectorAll(".sr:not([hidden]) summary")[SH_FIRST]; if (nx) nx.focus({ preventScroll: true });
   });
   drawMap();
   function hdrH(){ var h = document.querySelector("header"); if (h) document.documentElement.style.setProperty("--hdr-h", h.offsetHeight + "px"); }
@@ -318,7 +293,7 @@
   function bell(h){
     JINotify.openSheet({ topic: topic(h), label: h.name, status: h.status,
       title: h.name + " 빈자리 알림",
-      desc: h.school + " · " + h.village + " — 빈자리나 입주자 모집 소식이 확인되면 이 기기로 바로 알려 드려요.",
+      desc: h.school + " · " + h.village + ". 빈자리나 입주자 모집 소식이 확인되면 이 기기로 바로 알려 드려요.",
       onChange: function(){ drawList(); var m = document.querySelector(".hm-back"); if (m) openDetail(h.id); } });
   }
 
@@ -331,7 +306,7 @@
       ? '<div class="hm-gal">' + h.photos.map(function(p){ return '<img src="' + p + '" alt="' + esc(h.name) + ' 사진" loading="lazy">'; }).join("") + '</div>'
       : '';
     var rows = [
-      ["주소", h.address ? h.address + (h.near ? " · " + h.near : "") : "공개된 번지 없음 — " + (h.telLabel || "리사무소") + " 문의"],
+      ["주소", h.address ? h.address + (h.near ? " · " + h.near : "") : "공개된 번지 없음. " + (h.telLabel || "리사무소") + " 문의"],
       ["규모", h.units], ["면적", areaText(h) || "공개 자료 없음"], ["신축", h.built ? h.built + "년" : "—"],
       ["입주", h.rule], ["기한", h.stay], ["비용", h.cost], ["통학", h.school]
     ];
@@ -361,12 +336,9 @@
   document.getElementById("sh-list").addEventListener("click", function(e){
     var b = e.target.closest("[data-bell]");
     if (b) { e.stopPropagation(); bell(SCHOOL_HOUSES.filter(function(x){ return x.id === b.dataset.bell; })[0]); return; }
-    if (e.target.closest("a[href^='tel:']")) return;
-    var c = e.target.closest(".hc2"); if (c) openDetail(c.dataset.id);
+    var c = e.target.closest("[data-detail]"); if (c && !e.ctrlKey && !e.metaKey) { e.preventDefault(); openDetail(c.dataset.detail); }
   });
-  document.getElementById("sh-list").addEventListener("keydown", function(e){
-    if (e.key === "Enter" && e.target.classList.contains("hc2")) openDetail(e.target.dataset.id);
-  });
+  OPEN[ROWS[0].id] = 1;   // 어떤 정보가 있는지 보이도록 첫 줄은 펼쳐 둠
 
   drawFilter(); drawList();
   var deep = new URLSearchParams(location.search).get("house");

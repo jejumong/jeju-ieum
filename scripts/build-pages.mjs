@@ -95,10 +95,43 @@ function guideStatic(g) {
     ${g.id === "living-cost" ? `<a class="sv-banner" href="survey.html" style="margin:22px 0 0"><span class="sb-ico">📝</span><div><b>여러분의 한 달 생활비를 알려 주세요</b><p>제주 사는 분들의 실제 생활비를 모아 이 글보다 더 정확한 '제주 실제 생활비'로 공개할게요.</p></div><em>설문 참여하기 ›</em></a>` : ""}
 <div class="src-box"><h4>출처 · 참고</h4><ul>${(g.sources || []).map((s) => `<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join("")}</ul></div>`;
 }
+/* ── 쓰레기 요일표 전용 화면: 화면은 scripts/waste-page.html, 내용은 guide-data.js 의 waste 글에서 ── */
+function wastePage(g, file) {
+  const eb = (t) => esc(t).replace(/&lt;(\/?)b&gt;/g, "<$1b>");
+  const sec = (h) => g.sections.find((s) => s.h === h) || (() => { throw new Error("요일표 글에 '" + h + "' 항목이 없어요"); })();
+  const W = ["월", "화", "수", "목", "금", "토", "일"], rows = sec("품목별로 보면").table.rows;
+  const days = (k) => { const r = rows.find((x) => x[0].indexOf(k) === 0); if (!r) throw new Error("요일표 품목 없음: " + k); return W.filter((d) => r[1].split("·").map((x) => x.trim()).includes(d)); };
+  const K = [["플라스틱", "투명 페트병 따로"], ["종이", ""], ["비닐", ""], ["불연성", "깨진 유리·도자기"]].map(([k, s]) => ({ k, s, d: days(k) }));
+  const matrix = `<table class="ws-m"><thead><tr><td></td>${W.map((d) => `<th scope="col" data-d="${d}">${d}</th>`).join("")}</tr></thead><tbody>` +
+    K.map((r) => `<tr><th scope="row">${r.k}${r.s ? `<small>${r.s}</small>` : ""}</th>${W.map((d) => `<td data-d="${d}">${r.d.includes(d) ? '<i></i><span class="n4-hid">버리는 날</span>' : ""}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+  const txt = (s) => (s.p || []).map((t) => `<p>${eb(t)}</p>`).join("") + (s.list ? `<ul class="dots">${s.list.map((t) => `<li>${eb(t)}</li>`).join("")}</ul>` : "");
+  const F = {
+    TITLE: esc(g.title.split(" — ")[0]), MATRIX: matrix, WORDS: K.map((r) => `<b>${r.k}</b> ${r.d.join("·")}`).join(", "),
+    DATA: JSON.stringify(Object.fromEntries(K.map((r) => [r.k, r.d.join("")]))),
+    RULES: txt(sec("버리는 시간과 기본 규칙")), LATE: txt(sec("요일을 놓쳤다면")), TOWN: txt(sec("동네별로 다른 점")), SOON: txt(sec("앞으로 바뀔 수 있어요")),
+    TIP: esc(g.tip || ""), DATE: g.updated.replace(/-/g, "."), GTITLE: encodeURIComponent(g.title),
+    SRC: (g.sources || []).map((s) => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")
+  };
+  return page({
+    file, title: `${g.title} — 제주이음`, desc: cut(g.lead, 150), active: "article",
+    jsonld: { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: strip(g.lead), dateModified: g.updated,
+      author: { "@type": "Organization", name: "제주이음" }, publisher: { "@type": "Organization", name: "제주이음" }, mainEntityOfPage: SITE + file, inLanguage: "ko" },
+    body: rd("scripts/waste-page.html").replace(/\{\{([A-Z]+)\}\}/g, (m, k) => F[k]).trim(),
+    extraScripts: `<script src="assets/guide-data.js?v=${VER}"></script>
+<script>
+(function(){
+  var g = guideById("waste"), readMap = JI.get("guide_read", {}) || {}; readMap.waste = 1; JI.set("guide_read", readMap);
+  var rel = GUIDES.filter(function(x){ return x.id !== g.id && (x.cat === g.cat || (x.stage||[]).some(function(s){ return (g.stage||[]).indexOf(s) > -1; })); }).slice(0,3);
+  document.getElementById("related").innerHTML = '<div class="sec-title"><div><h2>함께 읽으면 좋은 가이드</h2></div><a class="more" href="guide.html">전체 가이드 →</a></div><div class="g-grid">' + rel.map(function(x){ return guideCardHtml(x); }).join("") + '</div>';
+})();
+</script>`
+  });
+}
 const articleTpl = rd("article.html");
 const artScript = (articleTpl.match(/<script>\n\(function\(\)\{[\s\S]*?<\/script>/) || [""])[0];
 for (const g of GUIDES) {
   const file = `guide/${g.id}.html`;
+  if (g.id === "waste") { wr(file, wastePage(g, file)); continue; }   // 요일표는 전용 화면 (2026-12-28)
   const html = page({
     file, title: `${g.title} — 제주이음`, desc: cut(g.lead, 150), active: "article",
     jsonld: { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: strip(g.lead), dateModified: g.updated,

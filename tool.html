@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261228c">
+<link rel="stylesheet" href="assets/style.css?v=20261228d">
 </head>
 <body data-active="tools">
 
@@ -20,19 +20,19 @@
   <div class="tl-frame-box"><iframe id="tl-frame" scrolling="no" title="생활도구" allow="geolocation; clipboard-write" loading="eager"></iframe></div>
 </main>
 
-<script src="assets/common.js?v=20261228c"></script>
-<script src="assets/db.js?v=20261228c"></script>
-<script src="assets/notify.js?v=20261228c"></script>
+<script src="assets/common.js?v=20261228d"></script>
+<script src="assets/db.js?v=20261228d"></script>
+<script src="assets/notify.js?v=20261228d"></script>
 <script>
 (function(){
-  /* 생활도구는 제주이음 안의 각 폴더(/calendar/, /near/, /tide/)에 있고, 여기서는 틀(iframe)에 넣어 보여 줍니다.
+  /* 생활도구는 제주이음 안의 각 폴더(/calendar/, /near/)에 있고, 여기서는 틀(iframe)에 넣어 보여 줍니다.
      도구 페이지는 틀 안에서 열리면 '제주몽 홈' 버튼을 스스로 숨깁니다. */
   var TOOLS = [
     { k: "cal",  ico: "🗓️", name: "열두 달 달력", url: SITE_CFG.tools.calendar },
-    { k: "near", ico: "📍", name: "내 근처 찾기", url: SITE_CFG.tools.near },
-    { k: "tide", ico: "🌊", name: "물때 시간표", url: SITE_CFG.tools.tide }
+    { k: "near", ico: "📍", name: "내 근처 찾기", url: SITE_CFG.tools.near }
   ];
   var cur = new URLSearchParams(location.search).get("t") || "cal";
+  if (cur === "tide") { location.replace("tide/"); return; }   // 물때표는 제주이음 화면으로 따로 만들어 바로 엶 (2026-12-28)
   var t = TOOLS.filter(function(x){ return x.k === cur; })[0] || TOOLS[0];
   document.title = t.name + " — 제주이음";
   var f = document.getElementById("tl-frame");

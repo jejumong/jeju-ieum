@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261228c">
+<link rel="stylesheet" href="assets/style.css?v=20261228d">
 <style>
 .sr-posts{background:var(--card,#fff);border:1px solid var(--line,#e5e9f0);border-radius:var(--r,14px);padding:6px 4px;margin:0 0 18px}
 .sr-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 6px;font-size:15px}
@@ -54,15 +54,15 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261228c"></script>
-<script src="assets/db.js?v=20261228c"></script>
-<script src="assets/notify.js?v=20261228c"></script>
-<script src="assets/seed-trade.js?v=20261228c"></script>
-<script src="assets/seed-extra.js?v=20261228c"></script>
-<script src="assets/festivals-data.js?v=20261228c"></script>
-<script src="assets/seed-new.js?v=20261228c"></script>
-<script src="assets/admin-data.js?v=20261228c"></script>
-<script src="assets/guide-data.js?v=20261228c"></script>
+<script src="assets/common.js?v=20261228d"></script>
+<script src="assets/db.js?v=20261228d"></script>
+<script src="assets/notify.js?v=20261228d"></script>
+<script src="assets/seed-trade.js?v=20261228d"></script>
+<script src="assets/seed-extra.js?v=20261228d"></script>
+<script src="assets/festivals-data.js?v=20261228d"></script>
+<script src="assets/seed-new.js?v=20261228d"></script>
+<script src="assets/admin-data.js?v=20261228d"></script>
+<script src="assets/guide-data.js?v=20261228d"></script>
 <script>
 (function(){
   var P = new URLSearchParams(location.search);
@@ -83,7 +83,7 @@
     ["일·돈", "job", "일과 수입 만들기, 생활비"],
     ["마을·관계", "people", "이웃·마을과 잘 지내는 법"]
   ];
-  var TOOLS = [["cal", "열두 달 달력", "tool.html?t=cal"], ["pin", "내 근처 찾기", "tool.html?t=near"], ["wave", "물때 시간표", "tool.html?t=tide"],
+  var TOOLS = [["cal", "열두 달 달력", "tool.html?t=cal"], ["pin", "내 근처 찾기", "tool.html?t=near"], ["wave", "물때 시간표", "tide/"],
     ["basket", "오일장 달력", "jangnal.html"], ["rain", "비구름·태풍 지도", "rain.html"]];
   function stageUrl(id){ return "guide.html" + (id ? "?stage=" + encodeURIComponent(id) : ""); }
   function catUrl(c){ return "guide.html?cat=" + encodeURIComponent(c); }

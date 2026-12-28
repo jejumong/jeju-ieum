@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="제주이음">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=2">
-<link rel="stylesheet" href="assets/style.css?v=20261228c">
+<link rel="stylesheet" href="assets/style.css?v=20261228d">
 </head>
 <body data-active="home">
 
@@ -85,20 +85,20 @@
   </div>
 </main>
 
-<script src="assets/common.js?v=20261228c"></script>
-<script src="assets/db.js?v=20261228c"></script>
-<script src="assets/notify.js?v=20261228c"></script>
-<script src="assets/seed-trade.js?v=20261228c"></script>
-<script src="assets/seed-extra.js?v=20261228c"></script>
-<script src="assets/festivals-data.js?v=20261228c"></script>
-<script src="assets/seed-new.js?v=20261228c"></script>
-<script src="assets/seed-comments.js?v=20261228c"></script>
-<script src="assets/admin-data.js?v=20261228c"></script>
-<script src="assets/quiz-data.js?v=20261228c"></script>
-<script src="assets/guide-data.js?v=20261228c"></script>
-<script src="assets/programs-data.js?v=20261228c"></script>
-<script src="assets/school-housing-data.js?v=20261228c"></script>
-<script src="assets/jangnal-data.js?v=20261228c"></script>
+<script src="assets/common.js?v=20261228d"></script>
+<script src="assets/db.js?v=20261228d"></script>
+<script src="assets/notify.js?v=20261228d"></script>
+<script src="assets/seed-trade.js?v=20261228d"></script>
+<script src="assets/seed-extra.js?v=20261228d"></script>
+<script src="assets/festivals-data.js?v=20261228d"></script>
+<script src="assets/seed-new.js?v=20261228d"></script>
+<script src="assets/seed-comments.js?v=20261228d"></script>
+<script src="assets/admin-data.js?v=20261228d"></script>
+<script src="assets/quiz-data.js?v=20261228d"></script>
+<script src="assets/guide-data.js?v=20261228d"></script>
+<script src="assets/programs-data.js?v=20261228d"></script>
+<script src="assets/school-housing-data.js?v=20261228d"></script>
+<script src="assets/jangnal-data.js?v=20261228d"></script>
 <script>
 (function(){ var n = noticesFor(null)[0]; if (n) document.getElementById("home-notice").innerHTML = noticeStripHtml(n); })();
 
@@ -157,7 +157,7 @@
       ["오일장", open.length ? open.map(function(x){ return short(x.n); }).join(", ") : "오늘은 쉬어요", openT.length ? "내일은 " + openT.map(function(x){ return short(x.n); }).join(", ") : "내일은 장이 없어요", "jangnal.html"],
       ["버리는 날", trash, "캔·병·음식물은 매일", "guide/waste.html"],
       ["축제", fest.length ? fest.length + "곳 진행 중" : "지금은 없어요", fest[0] ? fest[0].title.split(" — ")[0].replace(/^\d{4} /, "") + (fest.length > 1 ? " 외" : "") : "축제 달력 보기", "festivals.html"],
-      ["바다", "물때 시간표", "만조와 간조 보기", "tool.html?t=tide"]];
+      ["바다", "물때 시간표", "만조와 간조 보기", "tide/"]];
     var fourHtml = function(x){ return '<a href="' + x[3] + '"><b>' + x[0] + '</b><strong>' + esc(x[1]) + '</strong><small>' + esc(x[2]) + '</small></a>'; };
     /* 오늘의 퀴즈 띠: 오늘 문제를 그대로 보여 주고 바로 풀러 가게. 이미 풀었으면 결과 보기 */
     var qz = typeof quizFor === "function" ? quizFor(key) : null, solved = false;

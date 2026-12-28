@@ -305,6 +305,7 @@ function linkCardInner(url, info, loading) {
 var SITE_LINKS = {
   "rain.html": ["제주 비구름·태풍 지도", "제주 주변 비구름과 태풍을 지도에서 바로 확인해요"],
   "tool.html?t=cal": ["제주 열두 달 달력", "1월부터 12월까지 축제·풍경·제철 먹거리를 날짜별로"],
+  "tide/": ["제주 물때표", "오늘의 만조·간조 시간과 이번 주 물때를 확인해요"],
   "tool.html?t=tide": ["제주 물때 시간표", "오늘의 만조·간조 시간과 바다 물때를 확인해요"],
   "tools.html": ["제주 생활도구", "물때·달력·비구름 지도 등 제주 생활에 필요한 도구 모음"],
   "school.html": ["학교 연계·체류형 집", "제주 작은학교 마을 공동주택과 농어촌유학 정보"],
@@ -651,7 +652,7 @@ var LOGOMARK = '<svg class="logomark" viewBox="0 0 120 100" fill="none" xmlns="h
   function bd(n) { return [n, "community.html?board=" + encodeURIComponent(n)]; }
   var MENU = [
     { k: "오늘", href: "today.html", on: ["today", "tools", "tool"], items: [["오일장 달력", "jangnal.html"], ["축제정보", "festivals.html"], ["버리는 날", "guide/waste.html"],
-      ["물때 시간표", "tool.html?t=tide"], ["비구름·태풍 지도", "rain.html"], ["열두 달 달력", "tool.html?t=cal"], ["내 근처 찾기", "tool.html?t=near"], ["생활도구 모음", "tools.html"]] },
+      ["물때 시간표", "tide/"], ["비구름·태풍 지도", "rain.html"], ["열두 달 달력", "tool.html?t=cal"], ["내 근처 찾기", "tool.html?t=near"], ["생활도구 모음", "tools.html"]] },
     { k: "이주", href: "guide.html", on: ["guide", "article", "stay"], items: [["상황별 가이드", "guide.html?view=stage"], ["주제별 가이드", "guide.html?view=topic"],
       ["한달살기·이주", "stay.html"], ["지원 프로그램", "stay.html#programs-top"], ["내 이주 계획", "plan.html"], bd("제주살이 기록")] },
     { k: "집", href: "school.html", on: ["school", "realestate"], items: [["학교 연계 집", "school.html"], ["농어촌유학", "school.html#sh-yuhak"], ["부동산 매물", "realestate.html"], ["매물 등록", "write.html?board=" + encodeURIComponent("부동산")], ["주거비 지원", "school.html#sh-support"]] },
