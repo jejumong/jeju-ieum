@@ -2474,7 +2474,11 @@ main.wrap > section > ul.dots a:hover{background:var(--sea-50);color:var(--sea-7
 .side a .side-new{margin-left:6px;margin-right:auto;display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#fdeedd;color:#d9741c;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:0}
 .side a.on .side-new{background:rgba(255,255,255,.22);color:#fff}
 .side a:has(.side-new)::after{margin-left:8px}
-body[data-active="community"] .side a .side-new{margin-left:3px;min-width:14px;height:14px;font-size:9.5px;padding:0 3px}
+/* 휴대폰: N 은 버튼 오른쪽 위 모서리에 얹어 게시판 이름이 늘 가운데에 오게 */
+@media (max-width:680px){
+  body[data-active="community"] .side a{position:relative}
+  body[data-active="community"] .side a .side-new,body[data-active="community"] .side a.on .side-new{position:absolute;top:-5px;right:-3px;margin:0;min-width:17px;width:17px;height:17px;padding:0;font-size:10px;background:#e07a1f;color:#fff;box-shadow:0 0 0 2px #fff}
+}
 
 /* 글쓰기 링크 넣기 */
 .ed-tools{display:flex;align-items:center;gap:10px;margin:2px 0 8px;flex-wrap:wrap}
