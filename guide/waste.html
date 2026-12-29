@@ -31,7 +31,7 @@
 .ws-big{font-size:clamp(42px,6.4vw,80px);line-height:1.14;font-weight:800;letter-spacing:-.06em;color:var(--ink);margin:6px 0 20px;word-break:keep-all}.ws-big span{display:block}
 .ws-st{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:16.5px;font-weight:700;margin:0}.ws-st::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--citrus);flex:none}.ws-st.off::before{background:#8d989e}
 .ws-b{background:#f6d9ba;padding:36px;display:flex;flex-direction:column;justify-content:center}
-.ws-b div+div{border-top:1px solid rgba(18,33,43,.18);margin-top:20px;padding-top:20px}.ws-b span{display:block;font-size:15.5px;font-weight:600;color:#6b4a2a}.ws-b b{font-size:25px;font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+.ws-b span{display:block;font-size:15.5px;font-weight:600;color:#6b4a2a}.ws-b b{font-size:25px;font-weight:800;letter-spacing:-.045em;color:var(--ink)}
 .ws-m{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin-top:18px}
 .ws-m thead td,.ws-m tbody th{width:25%}.ws-m thead th{height:54px;font-size:17px;font-weight:700;color:var(--ink-3)}
 .ws-m tbody th,.ws-m tbody td{border-top:1px solid var(--line);height:68px;text-align:center}.ws-m tbody tr:last-child>*{border-bottom:1px solid var(--line)}
@@ -49,7 +49,7 @@
 .ws-src{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;font-size:15.5px;line-height:1.7;color:var(--ink-3)}.ws-src h2{font-size:18px;margin:0 0 8px;letter-spacing:-.03em}.ws-src ul{margin:0 0 12px;padding:0;list-style:none}.ws-src a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){
   .ws-now{grid-template-columns:minmax(0,1fr);border-radius:24px;margin-top:20px}.ws-a{padding:26px 22px 24px}.ws-k{font-size:17px}.ws-big{font-size:42px;margin:4px 0 18px}.ws-st{font-size:15px;padding:11px 16px}
-  .ws-b{padding:20px 22px 22px}.ws-b div+div{margin-top:13px;padding-top:13px}.ws-b b{font-size:20px}
+  .ws-b{padding:20px 22px 22px}.ws-b b{font-size:20px}
   .ws-m thead td,.ws-m tbody th{width:29%}.ws-m tbody th{font-size:16px}.ws-m small{font-size:12.5px;letter-spacing:-.05em}.ws-m tbody>tr>*{height:60px}.ws-m i{width:20px;height:20px}
   .ws-e{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}.ws-e b{font-size:16.5px}.ws-e span{font-size:14.5px}
   .ws-f{padding:22px 20px;border-radius:24px}.ws-f input{height:54px;font-size:16.5px;padding:0 20px}.ws-r{grid-template-columns:minmax(0,1fr);margin-top:16px}.ws-r li{font-size:16px}
@@ -61,7 +61,7 @@
   <p class="p3-sub">제주 쓰레기 배출 요일과 시간은 전 지역이 같습니다. 오늘 버릴 수 있는 것부터 확인하세요.</p>
   <section class="ws-now" aria-label="오늘 버릴 수 있는 것">
     <div class="ws-a"><p class="ws-k" id="ws-k">쓰레기 버리는 시간</p><p class="ws-big" id="ws-big"><span>오후 3시부터</span> <span>새벽 4시까지</span></p><p class="ws-st" id="ws-st">품목마다 버리는 요일이 달라요</p></div>
-    <div class="ws-b"><div><span id="ws-nk">매일 버리는 것</span><b id="ws-nb">캔, 병, 스티로폼</b></div><div><span>버리는 시간</span><b>오후 3시~새벽 4시</b></div></div>
+    <div class="ws-b"><div><span>버리는 시간</span><b>오후 3시~새벽 4시</b></div></div>
   </section>
   <section><h2>한 주 요일표</h2>
     <table class="ws-m"><thead><tr><td></td><th scope="col" data-d="월">월</th><th scope="col" data-d="화">화</th><th scope="col" data-d="수">수</th><th scope="col" data-d="목">목</th><th scope="col" data-d="금">금</th><th scope="col" data-d="토">토</th><th scope="col" data-d="일">일</th></tr></thead><tbody><tr><th scope="row">플라스틱<small>투명 페트병 따로</small></th><td data-d="월"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="화"></td><td data-d="수"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="목"></td><td data-d="금"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="토"></td><td data-d="일"><i></i><span class="n4-hid">버리는 날</span></td></tr><tr><th scope="row">종이</th><td data-d="월"></td><td data-d="화"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="수"></td><td data-d="목"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="금"></td><td data-d="토"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="일"></td></tr><tr><th scope="row">비닐</th><td data-d="월"></td><td data-d="화"></td><td data-d="수"></td><td data-d="목"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="금"></td><td data-d="토"></td><td data-d="일"><i></i><span class="n4-hid">버리는 날</span></td></tr><tr><th scope="row">불연성<small>깨진 유리·도자기</small></th><td data-d="월"></td><td data-d="화"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="수"></td><td data-d="목"></td><td data-d="금"></td><td data-d="토"><i></i><span class="n4-hid">버리는 날</span></td><td data-d="일"></td></tr></tbody></table>
@@ -93,12 +93,11 @@
   var D = {"플라스틱":"월수금일","종이":"화목토","비닐":"목일","불연성":"화토"}, W = "일월화수목금토", $ = function(id){ return document.getElementById(id); };
   function kinds(d){ var L = []; for (var k in D) if (D[k].indexOf(d) > -1) { L.push(k); if (k === "플라스틱") L.push("투명 페트병"); } return L; }
   function draw(){
-    var n = new Date(Date.now() + 324e5), h = n.getUTCHours(), i = (n.getUTCDay() + (h < 4 ? 6 : 0)) % 7, d = W[i], t = W[(i + 1) % 7];
+    var n = new Date(Date.now() + 324e5), h = n.getUTCHours(), i = (n.getUTCDay() + (h < 4 ? 6 : 0)) % 7, d = W[i];
     $("ws-k").textContent = h < 4 ? d + "요일 밤에 이어서" : "오늘, " + d + "요일";
     $("ws-big").innerHTML = kinds(d).map(function(x){ return "<span>" + x + "</span>"; }).join(" ");
     $("ws-st").textContent = h < 4 ? "지금 버릴 수 있어요. 새벽 4시까지" : h < 15 ? "오늘 오후 3시부터 버릴 수 있어요" : "지금 버릴 수 있어요. 내일 새벽 4시까지";
     $("ws-st").className = "ws-st" + (h >= 4 && h < 15 ? " off" : "");
-    $("ws-nk").textContent = (h < 4 ? "오늘 " : "내일 ") + t + "요일"; $("ws-nb").textContent = kinds(t).filter(function(x){ return x !== "투명 페트병"; }).join(", ");
     document.querySelectorAll(".ws-m [data-d]").forEach(function(c){ c.classList.toggle("t", c.dataset.d === d); });
   }
   draw(); setInterval(draw, 60000); document.addEventListener("visibilitychange", function(){ if (!document.hidden) draw(); });
