@@ -291,6 +291,14 @@ small.zero{color:#b42318;font-weight:700}
 .rep-who{font-size:13px;margin:6px 0}.rep-who summary{cursor:pointer;color:#0f5680;font-weight:700}.rep-who ul{margin:6px 0 0;padding-left:18px}.rep-who li{margin:4px 0}.rep-who li span{color:var(--ink-3)}
 .rep-card .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .mem-tools{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 8px}
+.mem-cnt{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 18px}
+.mem-cnt>div{flex:1 1 130px;min-width:0;border-radius:22px;padding:18px 22px;background:#e2eef2;color:#12212b}
+.mem-cnt .all{flex:1.7 1 210px;background:#12212b;color:#fff}.mem-cnt .r-user{background:#fbe9d4}.mem-cnt .r-staff{background:#e8f0e2}
+.mem-cnt dt{font-size:15.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.mem-cnt dd{margin:4px 0 0;font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-.05em;white-space:nowrap}.mem-cnt dd small{font-size:18px;font-weight:700;letter-spacing:0;margin-left:3px}
+.mem-cnt .all dd{color:#ffb26b}.mem-cnt .all dd small{color:#fff}.mem-cnt .zero dd{color:#6b7479}
+.mem-cnt.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mem-cnt.many .all{grid-column:span var(--sp)}
+@media (max-width:760px){.mem-cnt,.mem-cnt.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 14px}.mem-cnt>div{border-radius:18px;padding:13px 14px}.mem-cnt .all,.mem-cnt.many .all{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}.mem-cnt .all dd{margin:0;font-size:38px}.mem-cnt dt{font-size:14px;letter-spacing:-.05em}.mem-cnt .all dt{font-size:16.5px}.mem-cnt dd{font-size:29px}.mem-cnt dd small{font-size:14.5px}}
 .sl-h{margin:18px 0 6px;font-size:14px}
 .sl-list{list-style:none;margin:0;padding:0;font-size:13.5px}.sl-list li{padding:8px 2px;border-bottom:1px solid #efe9dc;line-height:1.6}
 .sl-at{color:var(--ink-4);margin-right:8px;font-size:12.5px}.sl-r{color:var(--ink-2)}
@@ -2235,6 +2243,13 @@ if (SRV) {
       nums.map(function(v){ return v === "…" ? '<span>…</span>' : '<button onclick="memPage(' + v + ')"' + (v === MEM_P ? ' class="on" aria-current="page"' : '') + '>' + v + '</button>'; }).join("") +
       '<button onclick="memPage(' + (MEM_P + 1) + ')"' + (MEM_P === pages ? ' disabled' : '') + ' aria-label="다음 페이지">›</button></div>';
   }
+  /* 맨 위 회원 수: 전체는 크게, 역할별은 나란히 (일반·스텝·관리자는 0명이어도 보임) */
+  function memCount(cnt){
+    var keys = ["user", "realtor", "shop", "dealer", "staff", "admin"].concat(Object.keys(cnt).filter(function(k){ return ["user", "realtor", "shop", "dealer", "staff", "admin"].indexOf(k) < 0; }))
+      .filter(function(k){ return cnt[k] || k === "user" || k === "staff" || k === "admin"; });
+    return '<dl class="mem-cnt' + (keys.length > 3 ? ' many' : '') + '"><div class="all" style="--sp:' + (4 - keys.length % 4) + '"><dt>가입한 회원</dt><dd>' + USERS.length.toLocaleString() + '<small>명</small></dd></div>' + keys.map(function(k){
+      return '<div class="r-' + esc(k) + (cnt[k] ? '' : ' zero') + '"><dt>' + esc(ROLE_LABEL[k] || k) + '</dt><dd>' + (cnt[k] || 0).toLocaleString() + '<small>명</small></dd></div>'; }).join("") + '</dl>';
+  }
   window.drawMembers = function(){
     var R = { user: "일반", realtor: "부동산 중개인", shop: "상점판매자", dealer: "공구판매자", staff: "스텝" };
     var me = JIDB.me(), boss = me && me.role === "admin";
@@ -2259,7 +2274,7 @@ if (SRV) {
     LIST = LIST.slice((MEM_P - 1) * MEM_PER, MEM_P * MEM_PER);
     var MTABS = '<div class="op-tabs mem-grp">' + MG.map(function(g){ var n = USERS.filter(function(u){ return inG(u, g); }).length; return '<button class="' + (mg === g[0] ? 'on' : '') + '" onclick="memGroup(\'' + g[0] + '\')">' + g[1] + '<b>' + n + '</b></button>'; }).join("") + '</div>';
     var TH = function(l, k){ return thSort(l, k, srt, dir, "sortMembers"); };
-    M().innerHTML = '<h1>회원 관리</h1><div class="mem-tools"><button class="mb" onclick="dlMembers()">⬇ 엑셀로 받기</button><button class="mb" onclick="showSuspLog()">⛔ 활동정지 기록</button></div><p class="sub">가입한 회원 ' + USERS.length + '명 · ' + Object.keys(ROLE_LABEL).filter(function(k){ return cnt[k]; }).map(function(k){ return ROLE_LABEL[k] + ' ' + cnt[k]; }).join(" · ") + '</p>' +
+    M().innerHTML = '<h1>회원 관리</h1><div class="mem-tools"><button class="mb" onclick="dlMembers()">⬇ 엑셀로 받기</button><button class="mb" onclick="showSuspLog()">⛔ 활동정지 기록</button></div>' + memCount(cnt) +
       '<div class="panel role-help"><b>역할별 권한</b><ul>' +
         '<li><b>일반</b> — 커뮤니티·거래 글쓰기, 댓글, 쪽지</li>' +
         '<li><b>부동산 중개인</b> — 일반 권한 + 중개인으로 구분 (부동산 글은 누구나 쓸 수 있어요)</li>' +
